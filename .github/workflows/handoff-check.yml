@@ -1,0 +1,45 @@
+name: Handoff stays current
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-handoff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Require HANDOFF.md with project changes
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            base="$BASE_SHA"
+          elif [[ -n "${BEFORE_SHA:-}" && ! "$BEFORE_SHA" =~ ^0+$ ]]; then
+            base="$BEFORE_SHA"
+          else
+            base="$(git rev-parse HEAD^)"
+          fi
+
+          changed="$(git diff --name-only "$base" HEAD)"
+          project_changes="$(printf '%s\n' "$changed" | grep -Ev '^(HANDOFF\.md|\.github/workflows/handoff-check\.yml)$' || true)"
+
+          if [[ -n "$project_changes" ]] && ! printf '%s\n' "$changed" | grep -qx 'HANDOFF.md'; then
+            echo "Project files changed without updating HANDOFF.md:"
+            printf '%s\n' "$project_changes"
+            exit 1
+          fi
+
+          echo "HANDOFF.md is current for this change."
