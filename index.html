@@ -41,7 +41,8 @@ button,select,input{font:inherit;color:inherit}
 @media(max-width:640px){.cr{grid-template-columns:1fr}}
 .cr input{width:100%;min-width:0;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--in);font-size:1.05rem}
 .cr small{grid-column:1/-1;color:var(--mut)}
-.dlo label{display:block;margin:7px 0}.dlo select,.img select,.vrow select,#bg{border:1px solid var(--ln);border-radius:8px;background:var(--in);padding:4px 8px;margin:0 6px}
+.dlo label{display:block;margin:7px 0}.dlo select,.img select,.vrow select,#bg,#ef,.cr select{border:1px solid var(--ln);border-radius:8px;background:var(--in);padding:4px 8px;margin:0 6px;color:var(--fg)}
+.dlo select option,.img select option,.vrow select option,#bg option,#ef option,.cr select option{background:var(--bg);color:var(--fg)}
 .hint{color:var(--mut);font-size:.9rem;margin:.4rem 0 1rem}
 .szhint{display:block;color:var(--mut);font-size:.85rem;line-height:1.5;margin:-2px 0 8px}
 fieldset{border:1px solid var(--ln);border-radius:10px;margin:0 0 12px;padding:8px 12px}
@@ -323,7 +324,7 @@ function corr(){var c=$('cr'),t=L();c.textContent='';if(!words.length)return;
   var vars=nameVariants(w.ar,w.en);
   if(vars.length){
    var vs=document.createElement('label');vs.style.gridColumn='1/-1';vs.style.display='flex';vs.style.gap='8px';vs.style.alignItems='center';vs.style.flexWrap='wrap';
-   var vsLab=document.createElement('small');vsLab.textContent=t.lsp+':';
+   var vsLab=document.createElement('span');vsLab.style.fontSize='.9rem';vsLab.style.color='var(--fg)';vsLab.textContent=t.lsp+':';
    var sel=document.createElement('select');sel.style.maxWidth='320px';
    var oOwn=document.createElement('option');oOwn.value='self';oOwn.textContent=t.spOwn+' ('+(w.lkA?w.ar:w.en)+')';sel.appendChild(oOwn);
    vars.forEach(function(v){var op=document.createElement('option');op.value=v.id;op.textContent=t.spDict+': '+v.label;sel.appendChild(op)});
