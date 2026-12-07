@@ -31,7 +31,8 @@ body[data-l=en] h1{font-family:Cinzel,Georgia,serif;font-size:1.3rem;letter-spac
 button,select,input{font:inherit;color:inherit}
 .lg{border:1px solid var(--ln);background:var(--in);border-radius:8px;padding:4px 12px;cursor:pointer;min-height:36px}
 #n,#n2{width:100%;padding:14px;font-size:1.3rem;border:2px solid var(--lap);border-radius:10px;background:var(--in)}
-#msg,#mdate,#batchIn{border:1px solid var(--ln);border-radius:8px;background:var(--in);color:var(--fg);padding:8px 10px;font-size:1rem}
+#msg,#mdate,#batchIn{border:1px solid var(--ln);border-radius:8px;background:var(--in);color:var(--fg);padding:8px 10px;font-size:1rem;-webkit-text-fill-color:var(--fg);opacity:1}
+#msg::placeholder,#batchIn::placeholder{color:var(--mut);-webkit-text-fill-color:var(--mut);opacity:1}
 #msg,#mdate{color-scheme:dark}
 #n2{margin-top:8px}
 .inp{display:flex;gap:8px;align-items:stretch}
