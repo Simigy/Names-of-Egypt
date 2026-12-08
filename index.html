@@ -274,6 +274,15 @@ function selfTest(){var savedOV=OV,savedS=S,savedAll=all,checks=[];
   all=conv('شريف','1');var svg=merchSvg('',null);eq('Merch SVG root',String(/^<svg[^>]+viewBox=/.test(svg)),'true');eq('Merch SVG has text',String(svg.indexOf('<text')>=0),'true');eq('Merch SVG has no script',String(svg.indexOf('<script')<0),'true');
   S=Object.assign({},S,{pst:'p'});svg=merchSvg('','data:image/png;base64,AA==');eq('Merch SVG embeds portrait',String(svg.indexOf('<image')>=0),'true');eq('Merch SVG clips portrait',String(svg.indexOf('clipPath')>=0),'true');
  }finally{OV=savedOV;S=savedS;all=savedAll}
+  // Step 1: Name only button follows UI language (§2)
+  var _savedL=S.l,_savedHIST=HIST.slice(),_savedN=$('n').value,_savedN2=$('n2').value;
+  HIST=[{n1:'TestName',n2:'',dual:0,ov:{},st:{},v:1}];
+  S.l='ar';renderHist();
+  eq('Name only button Arabic',document.getElementById('histList').children[0]?.children[1]?.textContent,'\u0627\u0644\u0627\u0633\u0645 \u0641\u0642\u0637');
+  S.l='en';renderHist();
+  eq('Name only button English',document.getElementById('histList').children[0]?.children[1]?.textContent,'Name only');
+  HIST=_savedHIST;S.l=_savedL;$('n').value=_savedN;$('n2').value=_savedN2;
+
  if(checks.length)throw Error('Self-test failed:\n'+checks.join('\n'));
  document.documentElement.dataset.tests='passed'}
 var cap=function(s){return s.charAt(0).toUpperCase()+s.slice(1)};
@@ -295,7 +304,7 @@ function ui(){var t=L();document.documentElement.lang=S.l;document.documentEleme
  $('ldl').textContent=t.ldl;$('lfm').textContent=t.lfm;$('lsz').textContent=t.lsz;$('lsy').textContent=t.lsy;$('lsl').textContent=t.lsl;$('zp').textContent=t.zp;$('rs').textContent=t.rs;$('pv').textContent='👁 '+t.pv;$('pvn').textContent=t.vd;$('pt').textContent=t.pt;$('pd').textContent=t.dl;$('ps').textContent=t.sh;$('lim').textContent=t.lim;$('lbf').textContent=t.lbf;$('lpf').textContent=t.lpf;$('bc').textContent=t.bcl;$('lps').textContent=t.lps;var pso=$('pst');pso.textContent='';t.pst.forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];pso.appendChild(e)});pso.value=S.pst||'n';$('pst').parentNode.style.display='';$('lbd').textContent=t.lbd;var bdo=$('bd');bdo.textContent='';t.bd.forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];bdo.appendChild(e)});bdo.value=S.bd||'x';$('an').textContent=t.an;$('lqr').textContent=t.lqr;$('lwm').textContent=t.lwm;$('wm').checked=!!S.wm;$('lpc').textContent=t.lpc;$('csh').textContent=t.csh;imgGate();$('ldu').textContent=t.ldu;$('n2').placeholder=t.ph2;$('n2').hidden=!S.dual;$('du').checked=!!S.dual;$('qr').checked=!!S.qr;$('sl').checked=S.sl===undefined?['pl','bc','bn','plh'].indexOf(S.z||'auto')>=0:!!S.sl;
  [['fm',t.fm,S.f||'png'],['sz',t.sz,S.z||'auto'],['sy',t.sy,S.y||'c'],['bd',t.bd,S.bd||'eg']].forEach(function(a){var sl=$(a[0]);sl.textContent='';a[1].forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];sl.appendChild(e)});sl.value=a[2]});
  $('cs').hidden=S.z!=='cus';$('cw').value=S.cw||769;$('ch').value=S.ch||1280;szHint();
- $('mir').parentNode.style.display=S.d==='v'?'none':'';draw()}
+ $('mir').parentNode.style.display=S.d==='v'?'none':'';draw();renderHist()}
 function save(){try{localStorage.setItem('noe',JSON.stringify(S))}catch(e){}}
 var HIST=[];
 function histLoad(){try{var h=JSON.parse(localStorage.getItem('noe-hist')||'[]');if(Array.isArray(h))HIST=h.filter(function(x){return x&&typeof x==='object'&&(x.v===1||x.v===undefined)&&typeof x.n1==='string'}).slice(0,12);else HIST=[]}catch(e){HIST=[]}}
