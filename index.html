@@ -186,6 +186,7 @@ var D=[['مينا','mina mena meena','ⲘⲎⲚⲀ','Mina'],['ميخائيل','m
 var nA=function(s){return s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')};
 var DM={};D.forEach(function(d){d[4]=d[3];DM[nA(d[0])]=d;d[1].split(' ').forEach(function(v){DM[v]=d})});
 function DF(){return{v:1,l:/^ar/i.test(navigator.language||'ar')?'ar':'en',o:{h:1,c:1,cb:0,e:1,a:1},d:'h',cart:0,mir:0,bd:'x',cw:769,ch:1280,sz:'auto',sy:'p',fm:'png',bg:'p',bgc:'#ecd9a6',ef:'cinzel',sl:1,qr:0,wm:0,dc:1,msg:'',mdate:'',dual:0,mf:'naskh',ms:'m'}}var S=DF(),SITE=location.href.split('#')[0];
+var OV={},OVP={};
 try{var sv=JSON.parse(localStorage.getItem('noe')||'null');if(sv&&typeof sv==='object'&&!Array.isArray(sv)){if(sv.v===undefined||sv.v===1){for(var k in sv)if(Object.prototype.hasOwnProperty.call(S,k))S[k]=sv[k];S.v=1}}}catch(e){}
 if(['x','eg','co'].indexOf(S.bd)<0)S.bd='x';
 if(['n','e','p','c'].indexOf(S.pst)<0)S.pst='n';
@@ -299,6 +300,40 @@ function selfTest(){var savedOV=OV,savedS=S,savedAll=all,checks=[];
   S.l='en';renderHist();
   eq('Name only button English',document.getElementById('histList').children[0]?.children[1]?.textContent,'Name only');
   HIST=_savedHIST;S.l=_savedL;$('n').value=_savedN;$('n2').value=_savedN2;
+  // Step 4: OVP park/restore
+  (function(){
+    var _ov=JSON.parse(JSON.stringify(OV||{})), _ovp=JSON.parse(JSON.stringify(OVP||{})), _n=$('n').value, _n2=$('n2').value, _dual=S.dual, _dc=S.dc;
+    S.dc=1; S.dual=0; OV={}; OVP={}; $('n').value='\u064a\u0648\u062d\u0646\u0627'; $('n2').value='';
+    build();
+    var k1=all[0].k;
+    OV[k1]=Object.assign({},OV[k1]||{},{vsp:'self'});
+    build();
+    eq('OVP keep present', !!OV[k1], true);
+    $('n').value='\u0645\u0631\u064a\u0645';
+    build();
+    eq('OVP parked after edit', Object.prototype.hasOwnProperty.call(OV,k1), false);
+    eq('OVP has parked', Object.prototype.hasOwnProperty.call(OVP,k1), true);
+    eq('OVP parked value', (OVP[k1]||{}).vsp, 'self');
+    $('n').value='\u064a\u0648\u062d\u0646\u0627';
+    build();
+    var k1b=all[0].k;
+    eq('OVP restored key same', k1b, k1);
+    eq('OVP restored', !!OV[k1b] && OV[k1b].vsp==='self', true);
+    eq('OVP removed after restore', Object.prototype.hasOwnProperty.call(OVP,k1b), false);
+    // cap 12 FIFO
+    OV={};OVP={};$('n').value='A B C D E F G H I J K L M N';
+    build();
+    // add overrides for each
+    all.forEach(function(w,i){if(!w.sep){OV[w.k]={vsp:'self',i:i};}});
+    // now drop first by changing name
+    $('n').value='B C D E F G H I J K L M N O';
+    build();
+    var ovpKeys=Object.keys(OVP);
+    eq('OVP cap <=12', ovpKeys.length<=12, true);
+    // clear on restoreHist is handled in code (OVP={} in restoreHist)
+    S.dc=_dc;S.dual=_dual;$('n').value=_n;$('n2').value=_n2;OV=_ov;OVP=_ovp;build();
+  })();
+
   // Step 2: Picker display matches actual output (§1.4 DOM assertions)
   var _dL=S.l,_dDc=S.dc,_dOV={};
   for(var _dk in OV)if(Object.prototype.hasOwnProperty.call(OV,_dk))_dOV[_dk]=Object.assign({},OV[_dk]);
@@ -325,7 +360,15 @@ function selfTest(){var savedOV=OV,savedS=S,savedAll=all,checks=[];
 var cap=function(s){return s.charAt(0).toUpperCase()+s.slice(1)};
 var CNAVY='#1b2a86',CGOLD='#f0b429',CCREAM='#fdf8ea',CRED='#c8402f',EGLY=['𓂀','𓋹','𓆣','𓇳','𓅓','𓆓','𓊽','𓈖','𓁹','𓏏'];
 var cBg=null,cBgU='',port=null,portU='',words=[],OV={},words2=[],all=[],SEP={sep:1,ar:'و',en:'&',c:'&',h:[String.fromCodePoint(0x132F9)],k:'§',dk:1,lkA:1,lkE:1};
-function build(){words=conv($('n').value,'1');words2=S.dual?conv($('n2').value,'2'):[];all=words.concat(words2.length?[SEP]:[],words2);var keep={};all.forEach(function(w){if(!w.sep)keep[w.k]=1});Object.keys(OV).forEach(function(k){if(!keep[k])delete OV[k]})}
+function build(){
+  function rawKeys(raw,slot){return raw.trim().split(/\s+/).filter(Boolean).map(function(w0,wi){return slot+':'+wi+':'+w0});}
+  var keys1=rawKeys($('n').value,'1'),keys2=S.dual?rawKeys($('n2').value,'2'):[];
+  var keep0={};keys1.concat(keys2).forEach(function(k){keep0[k]=1;if(!Object.prototype.hasOwnProperty.call(OV,k)&&Object.prototype.hasOwnProperty.call(OVP,k)){OV[k]=OVP[k];delete OVP[k];}});
+  words=conv($('n').value,'1');words2=S.dual?conv($('n2').value,'2'):[];all=words.concat(words2.length?[SEP]:[],words2);
+  var keep={};all.forEach(function(w){if(!w.sep)keep[w.k]=1});
+  Object.keys(OV).forEach(function(k){if(!keep[k]){OVP[k]=OV[k];delete OV[k];}});
+  var pks=Object.keys(OVP);while(pks.length>12){delete OVP[pks[0]];pks.shift();}
+}
 function L(){return TX[S.l]}
 function ui(){var t=L();document.documentElement.lang=S.l;document.documentElement.dir=S.l==='ar'?'rtl':'ltr';document.body.dataset.l=S.l;
  $('t').textContent=t.t;$('s').textContent=t.s;$('n').placeholder=t.ph;$('h').textContent=t.h;$('lo').textContent=t.lo;$('ld').textContent=t.ld;
@@ -351,7 +394,7 @@ function snapOV(){var o={};Object.keys(OV||{}).forEach(function(k){var v=OV[k];i
 function histKey(x){try{return JSON.stringify([x.n1,x.n2,x.dual,x.ov,x.st])}catch(e){return ''}}
 function histPush(){var n1=$('n').value.trim(),n2=S.dual?$('n2').value.trim():'';if(!n1)return;var e={v:1,n1:n1,n2:n2,dual:!!S.dual,ov:snapOV(),st:snapStyle(),ts:Date.now()};var k=histKey(e);HIST=HIST.filter(function(x){return histKey(x)!==k});HIST.unshift(e);if(HIST.length>12)HIST=HIST.slice(0,12);histSave();renderHist()}
 function applySnap(st){if(!st||typeof st!=='object')return;var keys=['bg','bgc','ef','d','cart','pst','msg','mdate','mf','ms'];keys.forEach(function(k){if(st[k]!==undefined)S[k]=st[k]});if(st.sy!==undefined)S.y=st.sy;if(st.bd!==undefined)S.bd=st.bd;if(st.sl!==undefined)S.sl=st.sl;if(['x','eg','co'].indexOf(S.bd)<0)S.bd='x';if(['n','e','p','c'].indexOf(S.pst)<0)S.pst='n';}
-function restoreHist(idx,styleToo){var e=HIST[idx];if(!e)return;$('n').value=e.n1||'';S.dual=!!e.dual;$('n2').value=e.n2||'';$('n2').hidden=!S.dual;OV={};var ov=e.ov&&typeof e.ov==='object'?e.ov:{};Object.keys(ov).forEach(function(k){if(ov[k]&&typeof ov[k]==='object')OV[k]=Object.assign({},ov[k])});if(styleToo&&e.st)applySnap(e.st);save();ui();draw();if(!$('pm').hidden)pvGo()}
+function restoreHist(idx,styleToo){var e=HIST[idx];if(!e)return;$('n').value=e.n1||'';S.dual=!!e.dual;$('n2').value=e.n2||'';$('n2').hidden=!S.dual;OV={};OVP={};var ov=e.ov&&typeof e.ov==='object'?e.ov:{};Object.keys(ov).forEach(function(k){if(ov[k]&&typeof ov[k]==='object')OV[k]=Object.assign({},ov[k])});if(styleToo&&e.st)applySnap(e.st);save();ui();draw();if(!$('pm').hidden)pvGo()}
 function clearHist(){HIST=[];histSave();renderHist()}
 function renderHist(){var box=$('hist'),list=$('histList');if(!box||!list)return;list.textContent='';if(!HIST.length){box.hidden=true;return}box.hidden=false;var t=L();
  HIST.forEach(function(e,idx){var wrap=document.createElement('span');wrap.style.display='inline-flex';wrap.style.gap='4px';wrap.style.alignItems='center';
@@ -629,7 +672,7 @@ $('sl').onchange=function(){S.sl=this.checked?1:0;save();if(!$('pm').hidden)pvGo
 $('qr').onchange=function(){S.qr=this.checked?1:0;save();if(!$('pm').hidden)pvGo()};
 $('wm').onchange=function(){S.wm=this.checked?1:0;save();if(!$('pm').hidden)pvGo()};
 $('du').onchange=function(){S.dual=this.checked?1:0;$('n2').hidden=!S.dual;save();draw();if(!$('pm').hidden)pvGo()};$('n2').addEventListener('input',function(){draw();if(!$('pm').hidden)pvGo()});
-$('rs').onclick=function(){S=DF();OV={};$('pc').checked=false;try{localStorage.removeItem('noe')}catch(e){}ui();if(!$('pm').hidden)pvGo()};
+$('rs').onclick=function(){S=DF();OV={};OVP={};$('pc').checked=false;try{localStorage.removeItem('noe')}catch(e){}ui();if(!$('pm').hidden)pvGo()};
 $('zp').onclick=function(){var Z=window.JSZip;if(!Z||!words.length)return;var zb=$('zp'),keep=S.z,ids=['sq','c57','a4','plh'],zip=new Z(),i=0;zb.disabled=true;
   function nx(){if(i>=ids.length)return zip.generateAsync({type:'blob'}).then(function(b){saveBlob(b,'name-egypt-pack'+(S.wm?'-preview':'')+'.zip')});S.z=ids[i];return blob().then(function(r){zip.file('name-egypt-'+ids[i]+(S.wm?'-preview':'')+'.'+r.ext,r.b);i++;return nx()})}
   nx().then(function(){S.z=keep;zb.disabled=false},function(){S.z=keep;zb.disabled=false;exportError()})};
@@ -674,7 +717,7 @@ $('pst').onchange=function(){S.pst=this.value;save();draw();if(!$('pm').hidden)p
 $('pcl').onclick=function(){$('pm').hidden=true};$('pm').onclick=function(e){if(e.target===this)this.hidden=true};
 $('pd').onclick=function(){$('dl').click()};$('ps').onclick=function(){$('sh').click()};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')$('pm').hidden=true});
-$('an').onclick=function(){$('n').value='';$('n2').value='';S.dual=0;S.msg='';S.mdate='';OV={};$('msg').value='';$('mdate').value='';$('n2').hidden=true;save();ui();draw();$('n').focus();window.scrollTo(0,0)};
+$('an').onclick=function(){$('n').value='';$('n2').value='';S.dual=0;S.msg='';S.mdate='';OV={};OVP={};$('msg').value='';$('mdate').value='';$('n2').hidden=true;save();ui();draw();$('n').focus();window.scrollTo(0,0)};
 $('histClr').onclick=function(){clearHist()};
 function rndPick(a){return a[Math.floor(Math.random()*a.length)]}
 function rndPastel(){var h=Math.floor(Math.random()*360),s=35+Math.floor(Math.random()*25),l=78+Math.floor(Math.random()*10);function hsl2rgb(h,s,l){s/=100;l/=100;var k=function(n){return (n+h/30)%12};var a=s*Math.min(l,1-l);var f=function(n){return l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)))};return [Math.round(255*f(0)),Math.round(255*f(8)),Math.round(255*f(4))]}var rgb=hsl2rgb(h,s,l);return '#'+rgb.map(function(v){return ('0'+v.toString(16)).slice(-2)}).join('')}
@@ -696,14 +739,14 @@ $('batchGo').onclick=async function(){
  var st=$('batchSt'),btn=$('batchGo'),t=L();
  if(!names.length){st.textContent=t.batchFail+': no names';return}
  batchBusy=true;btn.disabled=true;st.textContent=t.batchWorking+' 0/'+names.length;
- var snap={n1:$('n').value,n2:$('n2').value,dual:!!S.dual,ov:JSON.parse(JSON.stringify(OV||{}))};
+ var snap={n1:$('n').value,n2:$('n2').value,dual:!!S.dual,ov:JSON.parse(JSON.stringify(OV||{})),ovp:JSON.parse(JSON.stringify(OVP||{}))};
  var ok=0,fail=0,firstFail='';
  try{
-  S.dual=0;$('n2').value='';$('n2').hidden=true;
+  S.dual=0;$('n2').value='';$('n2').hidden=true;OVP={};
   var zip=new JSZip();var used={};
   for(var i=0;i<names.length;i++){
    st.textContent=t.batchWorking+' '+(i+1)+'/'+names.length;
-   $('n').value=names[i];OV={};build();
+   $('n').value=names[i];OV={};OVP={};build();
    try{
     var r=await render();
     var fname=safeFileName(all.map(function(w){return w.en||w.ar}).join('-')||names[i],i+1,used)+'.'+r.ext;
@@ -716,7 +759,7 @@ $('batchGo').onclick=async function(){
  }catch(e){
   st.textContent=t.batchFail+(firstFail?' ('+firstFail+')':'');
  }finally{
-  $('n').value=snap.n1;$('n2').value=snap.n2;S.dual=snap.dual;$('n2').hidden=!S.dual;OV=snap.ov;batchBusy=false;btn.disabled=false;save();ui();draw();
+  $('n').value=snap.n1;$('n2').value=snap.n2;S.dual=snap.dual;$('n2').hidden=!S.dual;OV=snap.ov;OVP=snap.ovp||{};batchBusy=false;btn.disabled=false;save();ui();draw();
  }
 };
 var DEEPLINK=false;try{var qs=new URLSearchParams(location.search);if(qs.get('n')){$('n').value=qs.get('n').slice(0,60);if(qs.get('n2')){S.dual=1;$('n2').value=qs.get('n2').slice(0,60)}}}catch(e){}
