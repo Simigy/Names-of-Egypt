@@ -228,3 +228,10 @@ git status --short
 - إضافة `renderHist();` في نهاية `ui()` (بعد `draw()`) لإعادة بناء أزرار السجل عند تبديل اللغة داخل الجلسة.
 - إضافة اختبار `?test=1`: زراعة مدخل في HIST، تبديل اللغة ar/en، استدعاء `renderHist()`، والتحقق من أن نص زر "Name only" والـ tooltip يتبعان اللغة فوراً بدون reload.
 - التحقق: `node --check` PASS، self-test (`?test=1`) PASS في Node وفي متصفح حقيقي (`dataset.tests=passed`، console نظيف).
+
+### خطوة 2: قاعدة التهجئة (الكنسي مقابل اللفظي)
+- `conv()` سطر 243: استبدال `dictCopt` بـ `autoDict` + `dictCopt = autoDict && !cpUse` بحيث يعتمد القبطي على اختيار التهجئة (الكنسي مع 'dict'، اللفظي مع 'self'، والـ checkbox الافتراضي عندما لا يوجد اختيار مخزّن).
+- `corr()` عرض الـ picker: الافتراضي صار `(w.dk?'dict':'self')` بدلا من `'self'` الصريح، عشان العرض يطابق الناتج الفعلي (الـ checkbox بتقرر عندما لا يوجد اختيار مخزّن).
+- تحديثات `?test=1`: تحديث سطور self pick/alef restored لتصبح القبطي مشتق، بالإضافة لبيانات جديدة (dc OFF/ON × untouched/self/dict) + Assertions DOM لعرض الـ picker عبر `<select>` value.
+- الافتراضي بلا تغيير: القبطي الكنسي عند dc ON، اللفظي عند dc OFF، ما لم يختار المستخدم صراحةً.
+- التحقق: `node --check` PASS، self-test (`?test=1`) PASS في Node وفي متصفح حقيقي.
