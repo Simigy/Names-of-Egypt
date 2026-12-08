@@ -241,7 +241,8 @@ function conv(raw,slot){return raw.trim().split(/\s+/).filter(Boolean).map(funct
  if(!en)en=cap(autoEn);
  d=DM[nA(ar)]||DM[en.toLowerCase()];
  var vsp=(o.ar||o.en)?undefined:o.vsp;
- var dictCopt = !!(d && !cpUse && (vsp==='dict' || vsp==='self' || (vsp!=='self' && S.dc!==0 && !o.ar && !o.en)));
+ var autoDict = !!(d && (vsp==='dict' || (vsp!=='self' && S.dc!==0 && !o.ar && !o.en)));
+ var dictCopt = autoDict && !cpUse;
  if(vsp==='self')useD=false;
  else if(vsp==='dict')useD=!!(d&&!cpUse);
  else useD=!!(d&&S.dc!==0&&!o.ar&&!o.en&&!cpUse);
@@ -266,9 +267,11 @@ function selfTest(){var savedOV=OV,savedS=S,savedAll=all,checks=[];
   S.dc=0;OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{vsp:'dict'}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc0 dict pick EN',w.en,'John');eq('Yohanna dc0 dict pick Coptic',w.c,'\u2c92\u2cb0\u03e8\u2c80\u2c9a\u2c9a\u2c8e\u2ca4');
   OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{vsp:'dict',ar:'\u064a\u0648\u062d\u0646'}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc0 dict alef deleted EN',w.en,'Yuhan');eq('Yohanna dc0 dict alef deleted Coptic',w.c,'\u2c92\u2c9e\u2ca8\u03e8\u2c80\u2c9a');
   OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{vsp:'dict'}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc0 dict alef restored EN',w.en,'John');eq('Yohanna dc0 dict alef restored Coptic',w.c,'\u2c92\u2cb0\u03e8\u2c80\u2c9a\u2c9a\u2c8e\u2ca4');
-  OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{vsp:'self'}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc0 self pick EN',w.en,'Yuhana');eq('Yohanna dc0 self pick Coptic',w.c,'\u2c92\u2cb0\u03e8\u2c80\u2c9a\u2c9a\u2c8e\u2ca4');
+  OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{vsp:'self'}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc0 self pick EN',w.en,'Yuhana');eq('Yohanna dc0 self pick Coptic',w.c,'\u2c92\u2c9e\u2ca8\u03e8\u2c80\u2c9a\u2c80');
   OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{vsp:'self',ar:'\u064a\u0648\u062d\u0646'}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc0 self alef deleted EN',w.en,'Yuhan');eq('Yohanna dc0 self alef deleted Coptic',w.c,'\u2c92\u2c9e\u2ca8\u03e8\u2c80\u2c9a');
-  OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{vsp:'self'}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc0 self alef restored EN',w.en,'Yuhana');eq('Yohanna dc0 self alef restored Coptic',w.c,'\u2c92\u2cb0\u03e8\u2c80\u2c9a\u2c9a\u2c8e\u2ca4');S.dc=1;OV={};
+  OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{vsp:'self'}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc0 self alef restored EN',w.en,'Yuhana');eq('Yohanna dc0 self alef restored Coptic',w.c,'\u2c92\u2c9e\u2ca8\u03e8\u2c80\u2c9a\u2c80');  OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc0 untouched EN',w.en,'Yuhana');eq('Yohanna dc0 untouched Coptic',w.c,'\u2c92\u2c9e\u2ca8\u03e8\u2c80\u2c9a\u2c80');
+  S.dc=1;OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{vsp:'self'}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc1 self pick EN',w.en,'Yuhana');eq('Yohanna dc1 self pick Coptic',w.c,'\u2c92\u2c9e\u2ca8\u03e8\u2c80\u2c9a\u2c80');
+  OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc1 untouched EN',w.en,'John');eq('Yohanna dc1 untouched Coptic',w.c,'\u2c92\u2cb0\u03e8\u2c80\u2c9a\u2c9a\u2c8e\u2ca4');S.dc=1;OV={};
    OV={'1:0:Ibrahim':{cp:'\u2C80\u2C82\u2CA2\u2C80\u03E8\u2C92\u2C98'}};w=conv('Ibrahim','1')[0];eq('Ibrahim coptic override',w.c,'\u2C80\u2C82\u2CA2\u2C80\u03E8\u2C92\u2C98');eq('Ibrahim EN kept',w.en,'Ibrahim');eq('Ibrahim hieroglyphs kept',w.h.join(''),'𓃀𓂋𓉔𓅓');eq('Ibrahim override flag',String(w.cpUse),'true');
    OV={'1:0:ابراهيم':{cp:'ABC'}};w=conv('ابراهيم','1')[0];eq('Invalid coptic fallback',String(w.cpBad),'true');eq('Invalid coptic keeps auto',String(w.c!=='ABC'),'true');
   all=conv('شريف','1');var svg=merchSvg('',null);eq('Merch SVG root',String(/^<svg[^>]+viewBox=/.test(svg)),'true');eq('Merch SVG has text',String(svg.indexOf('<text')>=0),'true');eq('Merch SVG has no script',String(svg.indexOf('<script')<0),'true');
@@ -282,6 +285,26 @@ function selfTest(){var savedOV=OV,savedS=S,savedAll=all,checks=[];
   S.l='en';renderHist();
   eq('Name only button English',document.getElementById('histList').children[0]?.children[1]?.textContent,'Name only');
   HIST=_savedHIST;S.l=_savedL;$('n').value=_savedN;$('n2').value=_savedN2;
+  // Step 2: Picker display matches actual output (§1.4 DOM assertions)
+  var _dL=S.l,_dDc=S.dc,_dOV={};
+  for(var _dk in OV)if(Object.prototype.hasOwnProperty.call(OV,_dk))_dOV[_dk]=Object.assign({},OV[_dk]);
+  var _dN=$('n').value;
+  function _findSel(el){if(!el)return null;if(el.style&&el.style.maxWidth==='320px')return el;for(var i=0;i<el.children.length;i++){var r=_findSel(el.children[i]);if(r)return r;}return null;}
+  // (a) dc ON, no stored vsp → w.dk=true → picker shows dict
+  S.l='en';S.dc=1;OV={};$('n').value='\u064a\u0648\u062d\u0646\u0627';build();corr();
+  var _sA=_findSel($('cr'));eq('Picker dcON untouched shows dict',_sA?_sA.value:null,'dict');
+  // (b) dc OFF, no stored vsp → w.dk=false → picker shows self
+  S.dc=0;OV={};build();corr();
+  var _sB=_findSel($('cr'));eq('Picker dcOFF untouched shows self',_sB?_sB.value:null,'self');
+  // (c) dc ON, explicit vsp=self → picker shows self
+  OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{vsp:'self'}};S.dc=1;build();corr();
+  var _sC=_findSel($('cr'));eq('Picker dcON explicit self shows self',_sC?_sC.value:null,'self');
+  // (d) dc OFF, explicit vsp=dict → picker shows dict
+  OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{vsp:'dict'}};S.dc=0;build();corr();
+  var _sD=_findSel($('cr'));eq('Picker dcOFF explicit dict shows dict',_sD?_sD.value:null,'dict');
+  // restore state
+  S.l=_dL;S.dc=_dDc;OV=_dOV;$('n').value=_dN;
+
 
  if(checks.length)throw Error('Self-test failed:\n'+checks.join('\n'));
  document.documentElement.dataset.tests='passed'}
@@ -350,7 +373,7 @@ function corr(){var c=$('cr'),t=L();c.textContent='';if(!words.length)return;
    var sel=document.createElement('select');sel.style.maxWidth='320px';
    var oOwn=document.createElement('option');oOwn.value='self';oOwn.textContent=t.spOwn+' ('+(w.lkA?w.ar:w.en)+')';sel.appendChild(oOwn);
    vars.forEach(function(v){var op=document.createElement('option');op.value=v.id;op.textContent=t.spDict+': '+v.label;sel.appendChild(op)});
-   var cur=(OV[w.k]&&OV[w.k].vsp)||'self'; sel.value=cur; if(sel.value!==cur) sel.value='self';
+   var cur=(OV[w.k]&&OV[w.k].vsp)||(w.dk?'dict':'self'); sel.value=cur; if(sel.value!==cur) sel.value='self';
    sel.onchange=function(){var ov=OV[w.k]=OV[w.k]||{};ov.vsp=sel.value; if(sel.value==='self'){/* keep manual fields */} build();var nw=all[i];if(!(nw.lkA))a.value=nw.ar;if(!(nw.lkE))e.value=nw.en;tg(nw);syncCp(nw);res()};
    vs.appendChild(vsLab);vs.appendChild(sel);row.appendChild(vs);
   }
