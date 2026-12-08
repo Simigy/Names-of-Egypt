@@ -181,7 +181,7 @@ git status --short
 ### إصلاحات مراجعة (B1-B5)
 - B1: نقل efFamily/efCSS/mfFamily/msScale إلى نطاق أعلى (قبل `render`) لإصلاح ReferenceError في merchSvg().
 - B2: استدعاء histLoad(); renderHist(); عند بدء الصفحة.
-- B3: تصحيح قيم Randomize إلى `bd: x,eg,co` و`pst: n,e,p,c.
+- B3: تصحيح قيم Randomize إلى `bd: x,eg,co` و`pst: n,e,p,c`.
 - B4: تصحيح اختبار إبراهيم ليستخدم إدخالًا إنجليزيًا Ibrahim ويتوقع الهيروغليفية 𓃀𓂋𓉔𓅓 مع الحفاظ على تحقق override القبطي.
 - B5: إعادة كتابة هذا القسم بعربي سليم وتحديث تاريخ آخر تحديث.
 - تعقيم `bd/pst` عند التحميل وفي `applySnap()` (أي قيمة خارج المسموح ترجع للافتراضي) لمنع حالة قائمة فارغة من بيانات قديمة.
