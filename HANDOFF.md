@@ -255,3 +255,10 @@ git status --short
 - كان `batchGo` يستدعي `render()` (يرجع `{cv,w,h}`) بدلاً من `blob()` (يرجع `{b,ext,type}`) فنتج ملفات 0-byte باسم `....undefined`.
 - الإصلاح: استخدام `blob()` لاحترام الصيغة الحالية، وإعادة تسمية ناتج `zip.generateAsync` من `blob` إلى `zipBlob` لمنع تظليل دالة `blob()` (hoisting).
 - التحقق: `?test=1` PASS (متصفح حقيقي) + فحص حي: 3 أسماء (Mina/Sarah/John) أنتجت ZIP به 3 ملفات PNG غير فارغة بأسماء صحيحة.
+
+### تحسين Batch: إعادة استخدام تصحيحات الأسماء المحفوظة
+- Batch كان يمسح OV لكل اسم فيفقد تصحيحات المستخدم.
+- الآن قبل توليد كل اسم: يبحث في HIST (الأحدث أولاً) عن تطابق `n1` بنفس تطبيع batch (trim/collapse spaces/case-insensitive). عند وجود تطابق يطبّق نسخة عميقة من `ov` لمفاتيح slot-1 فقط (`1:`) ويتجاهل مفاتيح `2:`. بدون تطابق: OV={} كما كان.
+- لا يطبّق snapshot الستايل (`st`) من السجل؛ batch يحافظ على إعدادات/رسالة/تاريخ الحالية. OVP كما هو (snapshot/restore).
+- دالة نقية: `batchOvFor(name)` + `?test=1` يغطي: exact match، case/extra-space match، no match=null، وتصفية مفاتيح `2:`.
+- تحقق حي: Mina Mohsen Ibrahim (تصحيح محسن عربي إلى محسن + Preview للحفظ) ثم Batch نفس الاسم => ZIP بطاقة تظهر محسن والإنجليزي Mohsen.
