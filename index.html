@@ -334,6 +334,26 @@ function selfTest(){var savedOV=OV,savedS=S,savedAll=all,checks=[];
     S.dc=_dc;S.dual=_dual;$('n').value=_n;$('n2').value=_n2;OV=_ov;OVP=_ovp;build();
   })();
 
+  // Batch: reuse saved corrections from HIST
+  (function(){
+    var _hist=HIST.slice();
+    HIST=[
+      {v:1,n1:'Mina Mohsen Ibrahim',n2:'',dual:false,ov:{'1:1:\u0645\u0648\u062d\u0633\u0646':{ar:'\u0645\u062d\u0633\u0646'}},st:null,ts:Date.now()},
+      {v:1,n1:'Other',n2:'',dual:false,ov:{'1:0:\u0627\u062e\u0631':{ar:'\u0627\u062e\u0631'}},st:null,ts:Date.now()}
+    ];
+    var ov1=batchOvFor('Mina Mohsen Ibrahim');
+    eq('batchOvFor exact match', !!(ov1 && ov1['1:1:\u0645\u0648\u062d\u0633\u0646'] && ov1['1:1:\u0645\u0648\u062d\u0633\u0646'].ar==='\u0645\u062d\u0633\u0646'), true);
+    var ov2=batchOvFor('  MINA   MOHSEN   IBRAHIM  ');
+    eq('batchOvFor case/space match', !!(ov2 && ov2['1:1:\u0645\u0648\u062d\u0633\u0646']), true);
+    var ov3=batchOvFor('No Match Name');
+    eq('batchOvFor no match null', ov3===null, true);
+    HIST=[{v:1,n1:'Mina Mohsen Ibrahim',n2:'Sara',dual:true,ov:{'1:1:\u0645\u0648\u062d\u0633\u0646':{ar:'\u0645\u062d\u0633\u0646'},'2:0:\u0633\u0627\u0631\u0629':{ar:'\u0633\u0627\u0631\u0647'}},st:null,ts:Date.now()}];
+    var ov4=batchOvFor('Mina Mohsen Ibrahim');
+    eq('batchOvFor keeps slot1', !!(ov4 && ov4['1:1:\u0645\u0648\u062d\u0633\u0646']), true);
+    eq('batchOvFor drops slot2', !!(ov4 && ov4['2:0:\u0633\u0627\u0631\u0629']), false);
+    HIST=_hist;
+  })();
+
   // Step 2: Picker display matches actual output (§1.4 DOM assertions)
   var _dL=S.l,_dDc=S.dc,_dOV={};
   for(var _dk in OV)if(Object.prototype.hasOwnProperty.call(OV,_dk))_dOV[_dk]=Object.assign({},OV[_dk]);
@@ -730,11 +750,30 @@ function safeFileName(name,idx,used){var s=(name||'').trim().replace(/\s+/g,'-')
  while(used[key]){s=base+'-'+n;key=s.toLowerCase();n++}
  used[key]=1;return s}
 var batchBusy=false;
+function normBatchName(s){return String(s||'').trim().replace(/\s+/g,' ').toLowerCase()}
+function batchOvFor(name){
+ var key=normBatchName(name);
+ if(!key) return null;
+ for(var i=0;i<(HIST||[]).length;i++){
+  var e=HIST[i];
+  if(!e||normBatchName(e.n1)!==key) continue;
+  var ov=e.ov&&typeof e.ov==='object'?e.ov:null;
+  if(!ov) return null;
+  var out={},any=false;
+  Object.keys(ov).forEach(function(k){
+   if(k.indexOf('1:')!==0) return;
+   var v=ov[k]; if(!v||typeof v!=='object') return;
+   out[k]=Object.assign({},v); any=true;
+  });
+  return any?out:null;
+ }
+ return null;
+}
 $('batchGo').onclick=async function(){
  if(batchBusy)return;
  var raw=$('batchIn').value||'';
  var lines=raw.split(/\r?\n/).map(function(x){return x.trim().replace(/\s+/g,' ')}).filter(Boolean);
- var seen={},names=[];lines.forEach(function(n){var k=n.toLowerCase();if(!seen[k]){seen[k]=1;names.push(n)}});
+ var seen={},names=[];lines.forEach(function(n){var k=normBatchName(n);if(!seen[k]){seen[k]=1;names.push(n)}});
  names=names.slice(0,50);
  var st=$('batchSt'),btn=$('batchGo'),t=L();
  if(!names.length){st.textContent=t.batchFail+': no names';return}
@@ -746,7 +785,7 @@ $('batchGo').onclick=async function(){
   var zip=new JSZip();var used={};
   for(var i=0;i<names.length;i++){
    st.textContent=t.batchWorking+' '+(i+1)+'/'+names.length;
-   $('n').value=names[i];OV={};OVP={};build();
+   $('n').value=names[i];OV=batchOvFor(names[i])||{};OVP={};build();
    try{
     var r=await blob();
     var fname=safeFileName(all.map(function(w){return w.en||w.ar}).join('-')||names[i],i+1,used)+'.'+r.ext;
