@@ -1,6 +1,6 @@
 # Names of Egypt — Project Handoff
 
-آخر تحديث: 8 ديسمبر 2026 — إضافة Coptic override/رسالة-تاريخ/لون وخط/سجل/دفعة + إصلاحات مراجعة (B1-B5)
+آخر تحديث: 8 ديسمبر 2026 — إصلاح override مطابق للأصل + إصلاح i18n العربية/الإنجليزية للمفاتيح الجديدة
 المستودع: <https://github.com/Simigy/Names-of-Egypt>
 الموقع: <https://simigy.github.io/Names-of-Egypt/>
 المجلد المحلي: `D:\coptic project`
@@ -197,3 +197,13 @@ git status --short
 - لم تُلمس المجلدات غير المتتبعة الخاصة بالمستخدم.
 - M2 اتقبل جزئيًا في هذا الإصدار: الافتراضي "تهجئتك". الصيغ الفردية والجدول العربي تتأجل لمتابعة لاحقة.
 - إصلاحات المراجعة (B1-B5) + استكمال README دُفعت على فرع `fix/review-fixes` (وليس main) بانتظار فحص المتصفح الحقيقي لـ `?test=1` ثم الدمج.
+
+## 12. تحديث 8 ديسمبر 2026 (إصلاح override مطابق للأصل + i18n)
+
+### ما تغير
+- إصلاح حفظ التصحيح اليدوي في `corr()/inp()`: إذا كانت القيمة المدخلة مطابقة للكلمة الأصلية التي كتبها المستخدم في حقل الاسم (case-insensitive للإنجليزي) يتم حذف الـ override (`delete ov[s]`) بدل تخزينه. هذا يمنع تعطيل القاموس بصمت عندما يعيد المستخدم نفس النص (كان يغيّر القبطي من صيغة القاموس إلى الاشتقاق بدون إشارة).
+- إصلاح i18n: إضافة 27 مفتاحًا ناقصًا إلى `TX.ar` بقيم عربية، وإزالة المكرر العربي من `TX.en` وإرجاع القيم الإنجليزية الصحيحة (`cco,cch,ccb,lsp,spOwn,spDict,bgcst,lbgc,bgcR,lef,lmsg,lmsgt,lmdt,lmf,lms,msgHint,histT,histClr,histRestore,histNameOnly,lbatch,batchHint,batchGo,batchWorking,batchDone,batchFail,rnd`). هذا يمنع ظهور `undefined` في الواجهة العربية والعناوين العربية الخاطئة في الواجهة الإنجليزية.
+
+### اختبارات منفذة
+- `node --check` على script المستخرج من `index.html`: PASS.
+- self-test (`?test=1`) عبر Node harness: PASS.
