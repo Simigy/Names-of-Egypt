@@ -14,13 +14,30 @@ on a canvas card you can download, print or share. No server, no account, no tra
 ## المزايا · Features
 
 - تحويل صوتي موحّد: القبطية تتبع النطق الكامل، والهيروغليفية تتبع الأصوات الساكنة، مع قاموس منسّق للأسماء المعروفة.
-- تصحيح يدوي لكل كلمة (عربي/إنجليزي) والنتيجة تتحدّث فوراً.
-- أربع بطاقات عرض + خيارات: رأسي/أفقي، خرطوش، قراءة من اليسار، صيغ القاموس.
-- خلفيات: بردي، ذهبي، فضي، لازوردي، أو صورة خاصة.
+- تصحيح يدوي لكل كلمة (عربي/إنجليزي) + خانة قبطي اختيارية لكل كلمة (مثال: Ibrahim → ⲀⲂⲢⲀϨⲒⲘ) مع تحذير واضح عند إدخال رموز غير مدعومة والرجوع للاشتقاق التلقائي.
+- رسالة/إهداء اختياري + تاريخ اختياري + تحكم في خط/حجم الرسالة.
+- أربع بطاقات عرض + خيارات: رأسي/أفقي، خرطوش، قراءة من اليسار، صيغ القاموس، واختيار تهجئة للأسماء المعروفة.
+- خلفيات: بردي، ذهبي، فضي، لازوردي، لون مخصص، أو صورة خاصة.
+- خط للاسم الإنجليزي (Cinzel/Georgia/Times/Arial/Courier) مع الحفاظ على خطوط الهيروغليفية/القبطية/العربية.
 - صورة شخصية اختيارية بأربعة إطارات (مصري، حلقة هيروغليفية، قبطي).
-- تصدير PNG / PNG شفاف / **Merch SVG متجهي** / JPG / PDF، وحزمة ZIP بأربعة مقاسات.
+- تصدير PNG / PNG شفاف / **Merch SVG متجهي** / JPG / PDF، حزمة ZIP بأربعة مقاسات، ودفعة أسماء (Batch ZIP) بنفس الإعدادات.
+- سجل محلي للأسماء الحديثة (آخر 12) مع استرجاع الاسم+الستايل أو الاسم فقط، وزر عشوائي للستايل.
 - QR اختياري، علامة مائية اختيارية لنسخة المعاينة، واجهة عربية/إنجليزية، وإدخال صوتي.
-- كل شيء يعمل على الجهاز: لا رفع، لا تخزين على سيرفر، ولا APIs مدفوعة.
+- كل شيء يعمل على الجهاز: لا رفع، لا تخزين على سيرفر، ولا APIs مدفوعة. السجل محفوظ محليًا في المتصفح فقط.
+
+**English**
+
+- Unified phonetic mapping: Coptic follows full pronunciation, hieroglyphs follow consonant sounds, with a curated dictionary for known names.
+- Per-word manual correction (Arabic/English) plus an optional per-word Coptic override (e.g. `Ibrahim → ⲀⲂⲢⲀϨⲒⲘ`) with a clear warning and automatic fallback for unsupported Coptic input.
+- Optional message/dedication + optional date, with message font/size controls.
+- Four display cards and controls: vertical/horizontal, cartouche, left-to-right, dictionary forms, and known spelling variants.
+- Backgrounds: papyrus, gold, silver, lapis lazuli, custom color, or a custom image.
+- English-name font choices (Cinzel/Georgia/Times/Arial/Courier) without changing hieroglyphic/Coptic/Arabic fonts.
+- Optional personal portrait with four frame styles (Egyptian, hieroglyphic ring, Coptic).
+- Export PNG / transparent PNG / **vector merch SVG** / JPG / PDF, a ZIP bundle in four sizes, and batch ZIP generation with current settings.
+- Local recent-names history (last 12) with restore name+style or name-only, plus a Random style button.
+- Optional QR, optional preview watermark, Arabic/English UI, and voice input.
+- 100% local: no uploads, no accounts, no tracking. History is stored locally in the browser only.
 
 ---
 
