@@ -187,6 +187,8 @@ var nA=function(s){return s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإ�
 var DM={};D.forEach(function(d){d[4]=d[3];DM[nA(d[0])]=d;d[1].split(' ').forEach(function(v){DM[v]=d})});
 function DF(){return{v:1,l:/^ar/i.test(navigator.language||'ar')?'ar':'en',o:{h:1,c:1,e:1,a:1},d:'h',cart:0,mir:0,bd:'x',cw:769,ch:1280,sz:'auto',sy:'p',fm:'png',bg:'p',bgc:'#ecd9a6',ef:'cinzel',sl:1,qr:0,wm:0,dc:1,msg:'',mdate:'',dual:0,mf:'naskh',ms:'m'}}var S=DF(),SITE=location.href.split('#')[0];
 try{var sv=JSON.parse(localStorage.getItem('noe')||'null');if(sv&&typeof sv==='object'&&!Array.isArray(sv)){if(sv.v===undefined||sv.v===1){for(var k in sv)if(Object.prototype.hasOwnProperty.call(S,k))S[k]=sv[k];S.v=1}}}catch(e){}
+if(['x','eg','co'].indexOf(S.bd)<0)S.bd='x';
+if(['n','e','p','c'].indexOf(S.pst)<0)S.pst='n';
 var $=function(i){return document.getElementById(i)};
 function tokAr(w){var out=[],tash=/[\u064B-\u0650]/.test(w),i,c,t;
  for(i=0;i<w.length;i++){c=w[i];
@@ -296,7 +298,7 @@ function snapStyle(){return{bg:S.bg,bgc:S.bgc,ef:S.ef,sy:S.y||'c',bd:S.bd||'x',d
 function snapOV(){var o={};Object.keys(OV||{}).forEach(function(k){var v=OV[k];if(!v||typeof v!=='object')return;var r={};if(v.ar)r.ar=v.ar;if(v.en)r.en=v.en;if(v.cp)r.cp=v.cp;if(v.va)r.va=v.va;if(v.ve)r.ve=v.ve;if(v.vsp)r.vsp=v.vsp;if(Object.keys(r).length)o[k]=r});return o}
 function histKey(x){try{return JSON.stringify([x.n1,x.n2,x.dual,x.ov,x.st])}catch(e){return ''}}
 function histPush(){var n1=$('n').value.trim(),n2=S.dual?$('n2').value.trim():'';if(!n1)return;var e={v:1,n1:n1,n2:n2,dual:!!S.dual,ov:snapOV(),st:snapStyle(),ts:Date.now()};var k=histKey(e);HIST=HIST.filter(function(x){return histKey(x)!==k});HIST.unshift(e);if(HIST.length>12)HIST=HIST.slice(0,12);histSave();renderHist()}
-function applySnap(st){if(!st||typeof st!=='object')return;var keys=['bg','bgc','ef','d','cart','pst','msg','mdate','mf','ms'];keys.forEach(function(k){if(st[k]!==undefined)S[k]=st[k]});if(st.sy!==undefined)S.y=st.sy;if(st.bd!==undefined)S.bd=st.bd;if(st.sl!==undefined)S.sl=st.sl;}
+function applySnap(st){if(!st||typeof st!=='object')return;var keys=['bg','bgc','ef','d','cart','pst','msg','mdate','mf','ms'];keys.forEach(function(k){if(st[k]!==undefined)S[k]=st[k]});if(st.sy!==undefined)S.y=st.sy;if(st.bd!==undefined)S.bd=st.bd;if(st.sl!==undefined)S.sl=st.sl;if(['x','eg','co'].indexOf(S.bd)<0)S.bd='x';if(['n','e','p','c'].indexOf(S.pst)<0)S.pst='n';}
 function restoreHist(idx,styleToo){var e=HIST[idx];if(!e)return;$('n').value=e.n1||'';S.dual=!!e.dual;$('n2').value=e.n2||'';$('n2').hidden=!S.dual;OV={};var ov=e.ov&&typeof e.ov==='object'?e.ov:{};Object.keys(ov).forEach(function(k){if(ov[k]&&typeof ov[k]==='object')OV[k]=Object.assign({},ov[k])});if(styleToo&&e.st)applySnap(e.st);save();ui();draw();if(!$('pm').hidden)pvGo()}
 function clearHist(){HIST=[];histSave();renderHist()}
 function renderHist(){var box=$('hist'),list=$('histList');if(!box||!list)return;list.textContent='';if(!HIST.length){box.hidden=true;return}box.hidden=false;var t=L();
