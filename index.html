@@ -142,7 +142,7 @@ function palFor(key){if(key==='c')return mkPal(S.bgc||'#ecd9a6');return PAL[key]
 var BR='اسمك في مصر القديمة · Names of Egypt';
 var TX={ar:{t:'اسمك في مصر القديمة',s:'هيروغليفية وقبطية وإنجليزية وعربية، لكل كلمة في الاسم.',ph:'اكتب الاسم بالعربية أو الإنجليزية',
 h:'للأسماء المركّبة اكتب الاسم الكامل (مثل: مينا محسن إبراهيم). للدقة في القبطية اكتب الاسم مشكولاً أو بحروف لاتينية.',lo:'عرض النتائج',
-o:{h:'الهيروغليفية',c:'القبطية',e:'الإنجليزية',a:'العربية'},ld:'الشكل',dh:'أفقي',dv:'رأسي',lc:'إطار الخرطوش',lm:'القراءة من اليسار',
+o:{h:'الهيروغليفية',c:'القبطية',cb:'أظهر القبطي الثاني أيضاً',cCh:'قبطي (كنسي)',cPh:'قبطي (لفظي)',e:'الإنجليزية',a:'العربية'},ld:'الشكل',dh:'أفقي',dv:'رأسي',lc:'إطار الخرطوش',lm:'القراءة من اليسار',
 dl:'تحميل صورة',sh:'مشاركة',mic:'تسجيل صوتي',ck:'تأكيد الاسم وتصحيحه',ckh:'العربية تثبّت كتابة الاسم، والإنجليزية توضّح النطق. تغيير الحركة يحدّث القبطية؛ وتغيير صوت ساكن يحدّث القبطية والهيروغليفية.',gs:'تقديري، يُراجع',ok:'صيغة من القاموس',mine:'كتابتك أنت',ldc:'استخدم صيغ القاموس للأسماء المعروفة',lbg:'الخلفية',bgp:'بردي',bgg:'ذهبي',bgs:'فضي',bgl:'لازوردي',ldl:'خيارات التحميل',csh:'العرض والارتفاع بالبكسل (200–4000)',szhAuto:'يُحدَّد تلقائيًا حسب المحتوى',svgh:'SVG شفاف قابل للتكبير؛ النص والإطار متجهان بخطوط مضمّنة، بينما الصورة وQR يظلان نقطيين.',lsl:'كل الأسماء في سطر واحد',zp:'تحميل حزمة ZIP (4 مقاسات)',rs:'استعادة الإعدادات الافتراضية',an:'اعمل بطاقة لصاحبك',pv:'معاينة',pt:'معاينة البطاقة',pwait:'جارٍ التحضير…',lim:'صور اختيارية (تبقى على جهازك ولا تُرفع)',lpc:'أوافق على استخدام هذه الصورة في بطاقتي. تُعالَج على جهازك فقط ولا تُرفع إلى أي سيرفر، وأقرّ بأن لي حق استخدامها أو أن معي إذن صاحبها.',lbf:'خلفية من صورتك:',lpf:'صورة شخصية (يفضّل PNG شفاف):',bcl:'مسح الصور',lps:'شكل الصورة الشخصية:',pst:[['n','بدون'],['e','إطار مصري'],['p','حلقة هيروغليفية + عنخ'],['c','إطار قبطي']],lbd:'إطار الزينة',bd:[['x','بدون'],['eg','هيروغليفي'],['co','قبطي — صليب']],dlfb:'تم تنزيل الصورة، أرفقها يدوياً في تطبيق المشاركة',big:'الصورة كبيرة (أكثر من 8MB)',bad:'تعذّر فتح الصورة',er2:'تعذّر إنشاء الملف. جرّب صيغة PNG أو أعد تحميل الصفحة.',lqr:'رمز QR للموقع في ركن الصورة',lwm:'نسخة معاينة بعلامة مائية (لكل التنزيلات)',ldu:'بطاقة مزدوجة (اسمان)',ph2:'الاسم الثاني',lfm:'الصيغة',lsz:'المقاس',lsy:'شكل البطاقة',
  fm:[['png','PNG'],['pngt','PNG شفاف بلا خلفية'],['svg','Merch SVG متجهي شفاف'],['jpg','JPG'],['pdf','PDF للطباعة']],
 sz:[['auto','تلقائي حسب المحتوى'],['sq','مربع للسوشيال 1080×1080'],['st','ستوري 1080×1920'],['ig','بوست إنستجرام 1080×1350'],['wq','خلفية موبايل 1440×3120'],['pxv','769×1280 بكسل'],['pxh','1280×769 بكسل'],['cus','مقاس مخصص بالبكسل'],['c57','بطاقة معايدة 13×18 سم'],['a5','A5'],['a4','A4 غلاف أو بوستر'],['a4p','A4 طباعة 2480×3508 (300 DPI)'],['bc','كارت شخصي 9×5 سم'],['pl','خرطوشة أو ميدالية 5×10 سم'],['plh','خرطوشة أفقية 10×5 سم'],['fold','بطاقة معايدة مطوية A4 أفقي'],['bn','بانر عريض 3:1']],
@@ -150,7 +150,7 @@ sy:[['c','كلاسيكي بعناوين'],['n','نظيف بلا عناوين'],[
 nt:'نقل صوتي تقريبي وليس ترجمة رسمية. القبطية تتبع النطق الكامل، والهيروغليفية تتبع الأصوات الساكنة؛ لذلك لا تغيّر الحركة وحدها الهيروغليفية. الحروف المفخمة والحلقية لها أقرب مقابل فقط، وليست الصيغ اعتماداً رسمياً من أي جهة كنسية.'},
 en:{t:'Your Name in Ancient Egypt',s:'Hieroglyphs, Coptic, English and Arabic — one block per word of your name.',ph:'Type a name in English or Arabic',
 h:'Write the full name for multi-word names (e.g. Mina Mohsen Ibrahim). For best Coptic accuracy, spell it phonetically.',lo:'Show results',
-o:{h:'Hieroglyphs',c:'Coptic',e:'English',a:'Arabic'},ld:'Layout',dh:'Horizontal',dv:'Vertical',lc:'Cartouche frame',lm:'Read left to right',
+o:{h:'Hieroglyphs',c:'Coptic',cb:'Show the second Coptic too',cCh:'Coptic (church)',cPh:'Coptic (phonetic)',e:'English',a:'Arabic'},ld:'Layout',dh:'Horizontal',dv:'Vertical',lc:'Cartouche frame',lm:'Read left to right',
 dl:'Download image',sh:'Share',mic:'Voice input',ck:'Check and correct the name',ckh:'Arabic fixes the written name; English clarifies pronunciation. A vowel change updates Coptic, while a consonant-sound change updates both Coptic and hieroglyphs.',gs:'guessed, please check',ok:'dictionary form',mine:'your spelling',cco:'Coptic (optional — type it yourself)',cch:'Leave empty to generate it automatically. Use this only if you want a specific Coptic form.',ccb:'Unsupported Coptic characters — using automatic Coptic.',lsp:'Spelling',spOwn:'Your spelling',spDict:'Dictionary form',ldc:'Use dictionary forms for known names',lbg:'Background',bgp:'Papyrus',bgg:'Gold',bgs:'Silver',bgl:'Lapis lazuli',bgcst:'Custom colour',lbgc:'Custom colour',bgcR:'Reset colour',lef:'English name font',lmsg:'Message',lmsgt:'Message / dedication (optional)',lmdt:'Date (optional)',lmf:'Message font',lms:'Message size',msgHint:'Shown under the name on the card and in exports. Leave empty for no message.',histT:'Recent names',histClr:'Clear',histRestore:'Restore name + style',histNameOnly:'Name only',lbatch:'Batch',batchHint:'One name per line (max 50). Duplicates removed. Current message/date and settings apply to all cards.',batchGo:'Create ZIP',batchWorking:'Working…',batchDone:'Done',batchFail:'Failed',rnd:'Randomize',ldl:'Download options',csh:'Width and height in pixels (200–4000)',szhAuto:'Fits the content automatically',svgh:'Transparent, scalable SVG: text and frame stay vector with embedded fonts; portraits and QR codes remain raster.',lsl:'All names on one line',zp:'Download ZIP pack (4 sizes)',rs:'Reset to default settings',an:'Make a card for a friend',pv:'Preview',pt:'Card preview',pwait:'Preparing…',lim:'Optional images (stay on your device, never uploaded)',lpc:'I agree to use this image in my card. It is processed only on your device and never uploaded, and I confirm I have the right to use it or the owner\'s permission.',lbf:'Your own background:',lpf:'Portrait (transparent PNG works best):',bcl:'Clear images',lps:'Portrait style:',pst:[['n','None'],['e','Egyptian frame'],['p','Hieroglyphic ring + ankh'],['c','Coptic frame']],lbd:'Decoration frame',bd:[['x','None'],['eg','Hieroglyphic'],['co','Coptic (cross)']],dlfb:'Image downloaded. Attach it in your sharing app.',big:'Image too large (over 8MB)',bad:'Could not open the image',er2:'Could not create the file. Try PNG or reload the page.',lqr:'Site QR code in the corner',lwm:'Preview copy with watermark (applies to all downloads)',ldu:'Dual card (two names)',ph2:'Second name',lfm:'Format',lsz:'Size',lsy:'Card style',
  fm:[['png','PNG'],['pngt','Transparent PNG'],['svg','Merch SVG (transparent vector)'],['jpg','JPG'],['pdf','Print-ready PDF']],
 sz:[['auto','Auto (fit content)'],['sq','Square 1080×1080'],['st','Story 1080×1920'],['ig','Instagram post 1080×1350'],['wq','Phone wallpaper 1440×3120'],['pxv','769×1280 px'],['pxh','1280×769 px'],['cus','Custom size in pixels'],['c57','Greeting card 13×18 cm'],['a5','A5'],['a4','A4 cover / poster'],['a4p','A4 print 2480×3508 (300 DPI)'],['bc','Business card 9×5 cm'],['pl','Cartouche pendant 5×10 cm'],['plh','Cartouche plaque 10×5 cm'],['fold','Folded greeting card, A4 landscape'],['bn','Wide banner 3:1']],
@@ -185,10 +185,12 @@ var D=[['مينا','mina mena meena','ⲘⲎⲚⲀ','Mina'],['ميخائيل','m
 ['بيلاطس','pilate','ⲠⲒⲖⲀⲦⲞⲤ','Pilate'],['هيرودس','herod','ϨⲎⲢⲰⲆⲎⲤ','Herod']];
 var nA=function(s){return s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')};
 var DM={};D.forEach(function(d){d[4]=d[3];DM[nA(d[0])]=d;d[1].split(' ').forEach(function(v){DM[v]=d})});
-function DF(){return{v:1,l:/^ar/i.test(navigator.language||'ar')?'ar':'en',o:{h:1,c:1,e:1,a:1},d:'h',cart:0,mir:0,bd:'x',cw:769,ch:1280,sz:'auto',sy:'p',fm:'png',bg:'p',bgc:'#ecd9a6',ef:'cinzel',sl:1,qr:0,wm:0,dc:1,msg:'',mdate:'',dual:0,mf:'naskh',ms:'m'}}var S=DF(),SITE=location.href.split('#')[0];
+function DF(){return{v:1,l:/^ar/i.test(navigator.language||'ar')?'ar':'en',o:{h:1,c:1,cb:0,e:1,a:1},d:'h',cart:0,mir:0,bd:'x',cw:769,ch:1280,sz:'auto',sy:'p',fm:'png',bg:'p',bgc:'#ecd9a6',ef:'cinzel',sl:1,qr:0,wm:0,dc:1,msg:'',mdate:'',dual:0,mf:'naskh',ms:'m'}}var S=DF(),SITE=location.href.split('#')[0];
 try{var sv=JSON.parse(localStorage.getItem('noe')||'null');if(sv&&typeof sv==='object'&&!Array.isArray(sv)){if(sv.v===undefined||sv.v===1){for(var k in sv)if(Object.prototype.hasOwnProperty.call(S,k))S[k]=sv[k];S.v=1}}}catch(e){}
 if(['x','eg','co'].indexOf(S.bd)<0)S.bd='x';
 if(['n','e','p','c'].indexOf(S.pst)<0)S.pst='n';
+if(!S.o||typeof S.o!=='object')S.o={h:1,c:1,cb:0,e:1,a:1};
+if(S.o.cb===undefined)S.o.cb=0;
 var $=function(i){return document.getElementById(i)};
 function tokAr(w){var out=[],tash=/[\u064B-\u0650]/.test(w),i,c,t;
  for(i=0;i<w.length;i++){c=w[i];
@@ -250,8 +252,12 @@ function conv(raw,slot){return raw.trim().split(/\s+/).filter(Boolean).map(funct
  ha=/[\u0600-\u06FF]/.test(ar)?tokAr(ar):[];he=/[a-z]/i.test(en)?tokEn(en):[];
  if(isA&&o.en&&consonantSignature(tokEn(autoEn))!==consonantSignature(he))h=hieroglyphs(he);
  else h=hieroglyphs(isA?ha:he);
- if(cpUse)c=cp;else if(dictCopt && d)c=d[2];else c=(o.en||!isA?he:ha).map(function(x){return x.c}).join('');
- return{ar:ar,en:en,h:Array.from(h),c:c,k:key,dk:useD,lkA:lkA,lkE:lkE,cp:o.cp||'',cpBad:cpBad,cpUse:cpUse}})}
+ var autoPhon=(o.en||!isA?he:ha).map(function(x){return x.c}).join(''),autoChurch=(d?d[2]:''),c2='',cKind='phon',c2Kind='';
+ if(cpUse){c=cp;cKind='override';c2=autoDict?autoChurch:autoPhon;c2Kind=autoDict?'church':'phon';}
+ else if(dictCopt && d){c=d[2];cKind='church';c2=autoPhon;c2Kind='phon';}
+ else{c=autoPhon;cKind='phon';c2=autoChurch;c2Kind='church';}
+ if(!c2||c2===c){c2='';c2Kind='';}
+ return{ar:ar,en:en,h:Array.from(h),c:c,c2:c2,cKind:cKind,c2Kind:c2Kind,k:key,dk:useD,lkA:lkA,lkE:lkE,cp:o.cp||'',cpBad:cpBad,cpUse:cpUse}})}
 function selfTest(){var savedOV=OV,savedS=S,savedAll=all,checks=[];
  function eq(label,actual,expected){if(actual!==expected)checks.push(label+' expected '+expected+' but got '+actual)}
  try{S=Object.assign({},S,{dc:1});OV={};
@@ -272,6 +278,14 @@ function selfTest(){var savedOV=OV,savedS=S,savedAll=all,checks=[];
   OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{vsp:'self'}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc0 self alef restored EN',w.en,'Yuhana');eq('Yohanna dc0 self alef restored Coptic',w.c,'\u2c92\u2c9e\u2ca8\u03e8\u2c80\u2c9a\u2c80');  OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc0 untouched EN',w.en,'Yuhana');eq('Yohanna dc0 untouched Coptic',w.c,'\u2c92\u2c9e\u2ca8\u03e8\u2c80\u2c9a\u2c80');
   S.dc=1;OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{vsp:'self'}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc1 self pick EN',w.en,'Yuhana');eq('Yohanna dc1 self pick Coptic',w.c,'\u2c92\u2c9e\u2ca8\u03e8\u2c80\u2c9a\u2c80');
   OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc1 untouched EN',w.en,'John');eq('Yohanna dc1 untouched Coptic',w.c,'\u2c92\u2cb0\u03e8\u2c80\u2c9a\u2c9a\u2c8e\u2ca4');S.dc=1;OV={};
+  // Step 3: c2/cKind/c2Kind
+  S.dc=1;OV={};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna cKind church',w.cKind,'church');eq('Yohanna c2Kind phon',w.c2Kind,'phon');eq('Yohanna c2 derived',w.c2,'\u2c92\u2c9e\u2ca8\u03e8\u2c80\u2c9a\u2c80');
+  S.dc=0;OV={};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc0 cKind phon',w.cKind,'phon');eq('Yohanna dc0 c2Kind church',w.c2Kind,'church');eq('Yohanna dc0 c2 church',w.c2,'\u2c92\u2cb0\u03e8\u2c80\u2c9a\u2c9a\u2c8e\u2ca4');
+  S.dc=1;OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{cp:'\u2c92\u2cb0\u03e8\u2c80\u2c9a\u2c9a\u2c8e\u2ca4'}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna override cKind',w.cKind,'override');eq('Yohanna override c2 suppressed when same as auto',w.c2,'');eq('Yohanna override c2Kind suppressed',w.c2Kind,'');
+  S.dc=0;OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{cp:'\u2c92\u2cb0\u03e8\u2c80\u2c9a\u2c9a\u2c8e\u2ca4'}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna override dc0 c2Kind phon',w.c2Kind,'phon');eq('Yohanna override dc0 c2 derived',w.c2,'\u2c92\u2c9e\u2ca8\u03e8\u2c80\u2c9a\u2c80');
+  // Muhammad: dict vs derived differ
+  S.dc=1;OV={};w=conv('\u0645\u062d\u0645\u062f','1')[0];eq('Muhammad dict c',w.c,'\u2c98\u2cb0\u03e8\u2c80\u2c98\u2c98\u2c8e\u2c86');eq('Muhammad cKind',w.cKind,'church');eq('Muhammad c2 derived',w.c2,'\u2c98\u2c80\u03e8\u2c98\u2c80\u2c86');eq('Muhammad c2Kind',w.c2Kind,'phon');
+  S.dc=1;OV={};
    OV={'1:0:Ibrahim':{cp:'\u2C80\u2C82\u2CA2\u2C80\u03E8\u2C92\u2C98'}};w=conv('Ibrahim','1')[0];eq('Ibrahim coptic override',w.c,'\u2C80\u2C82\u2CA2\u2C80\u03E8\u2C92\u2C98');eq('Ibrahim EN kept',w.en,'Ibrahim');eq('Ibrahim hieroglyphs kept',w.h.join(''),'𓃀𓂋𓉔𓅓');eq('Ibrahim override flag',String(w.cpUse),'true');
    OV={'1:0:ابراهيم':{cp:'ABC'}};w=conv('ابراهيم','1')[0];eq('Invalid coptic fallback',String(w.cpBad),'true');eq('Invalid coptic keeps auto',String(w.c!=='ABC'),'true');
   all=conv('شريف','1');var svg=merchSvg('',null);eq('Merch SVG root',String(/^<svg[^>]+viewBox=/.test(svg)),'true');eq('Merch SVG has text',String(svg.indexOf('<text')>=0),'true');eq('Merch SVG has no script',String(svg.indexOf('<script')<0),'true');
@@ -317,7 +331,7 @@ function ui(){var t=L();document.documentElement.lang=S.l;document.documentEleme
  $('t').textContent=t.t;$('s').textContent=t.s;$('n').placeholder=t.ph;$('h').textContent=t.h;$('lo').textContent=t.lo;$('ld').textContent=t.ld;
  $('dh').textContent=t.dh;$('dv').textContent=t.dv;$('lc').textContent=t.lc;$('lm').textContent=t.lm;$('dl').textContent=t.dl;$('sh').textContent=t.sh;$('nt').textContent=t.nt;$('lg').textContent=t.lg;$('mic').textContent='🎤 '+t.mic;$('mic').setAttribute('aria-label',t.mic);$('ls').textContent='🔊 '+t.ls;$('pv').textContent=t.pv;$('vlab').textContent=t.vl;$('vl').value=S.vl||(S.l==='ar'?'ar-EG':'en-US');
  document.title=t.t;var o=$('outs');o.textContent='';
- ['h','c','e','a'].forEach(function(k){var lb=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.id='out-'+k;cb.checked=!!S.o[k];
+ ['h','c','cb','e','a'].forEach(function(k){var lb=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.id='out-'+k;cb.checked=!!S.o[k];
   cb.onchange=function(){S.o[k]=cb.checked?1:0;save();draw()};lb.appendChild(cb);lb.appendChild(document.createTextNode(t.o[k]));o.appendChild(lb)});
  document.querySelectorAll('input[name=d]').forEach(function(r){r.checked=r.value===S.d});$('cart').checked=!!S.cart;$('mir').checked=!!S.mir;$('ldc').textContent=t.ldc;$('lbg').textContent=t.lbg;$('dc').checked=S.dc!==0;var bo=$('bg').options;bo[0].text=t.bgp;bo[1].text=t.bgg;bo[2].text=t.bgs;bo[3].text=t.bgl;bo[4].text=t.bgcst;$('bg').value=S.bg||'p';$('bgcWrap').hidden=(S.bg!=='c'||!!cBg);$('bgc').value=S.bgc||'#ecd9a6';$('lbgc').textContent=t.lbgc;$('bgcR').textContent=t.bgcR;document.querySelector('main').dataset.bg=cBg?'x':(S.bg||'p');
  $('lef').textContent=t.lef;$('ef').value=S.ef||'cinzel';
@@ -383,7 +397,11 @@ function res(){var r=$('res'),t=L();r.textContent='';$('dl').disabled=$('sh').di
  if(!words.length){var e=document.createElement('p');e.className='empty';e.textContent=t.em;r.appendChild(e);return}
  if(portU){var pi=document.createElement('img');pi.src=portU;pi.alt='';pi.style.cssText='width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--lap);display:block;margin:0 auto 8px';r.appendChild(pi)}
  if(S.o.h)r.appendChild(card('hg',t.o.h,function(s,w){w.h.forEach(function(g){var i=document.createElement('i');i.textContent=g;s.appendChild(i)})}));
- if(S.o.c)r.appendChild(card('cp',t.o.c,function(s,w){s.textContent=w.c}));
+ if(S.o.c){var showC2=S.o.cb&&all.some(function(w){return !w.sep&&w.c2;});var cLabel=t.o.c;
+  if(showC2){var k0=(all.find(function(w){return !w.sep&&w.cKind;})||{}).cKind;cLabel=k0==='church'?t.o.cCh:k0==='phon'?t.o.cPh:t.o.c;}
+  r.appendChild(card('cp',cLabel,function(s,w){s.textContent=w.c;}));
+  if(showC2){var k2=(all.find(function(w){return !w.sep&&w.c2Kind;})||{}).c2Kind;var c2Label=k2==='church'?t.o.cCh:k2==='phon'?t.o.cPh:t.o.c;
+   r.appendChild(card('cp',c2Label,function(s,w){s.textContent=w.c2||'';}));}}
  if(S.o.e)r.appendChild(card('en',t.o.e,function(s,w){s.textContent=cap(w.en)}));
  if(S.o.a)r.appendChild(card('ar',t.o.a,function(s,w){s.textContent=w.ar}))}
 var PRE={auto:[0,0],sq:[1080,1080,1],st:[1080,1920,1],ig:[1080,1350,1],wq:[1440,3120,1],pxv:[769,1280,1],pxh:[1280,769,1],a4p:[2480,3508,1],c57:[127,178],a5:[148,210],a4:[210,297],bc:[90,50],pl:[50,100],plh:[100,50],fold:[297,210],bn:[300,100]};
@@ -391,11 +409,11 @@ function clampN(v,d){v=parseInt(v,10);if(!isFinite(v))return d;return Math.max(2
 function PREof(){var z=S.z||'auto',p=PRE[z]||PRE.auto;if(z==='cus')p=[clampN(S.cw,769),clampN(S.ch,1280),1];return p}
 function xml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function merchDims(){var p=PREof(),w,h;if(!p[0])return[1200,1200];if(p[2])return[p[0],p[1]];w=1200;h=Math.max(240,Math.round(w*p[1]/p[0]));return[w,h]}
-function merchText(k){return all.map(function(w){if(k==='h')return w.h.join('');if(k==='c')return w.c;if(k==='e')return cap(w.en);return w.ar}).join('   ')}
-function merchFont(k,size){if(k==='h')return size+'px "Noto Sans Egyptian Hieroglyphs"';if(k==='c')return size+'px "Noto Sans Coptic"';if(k==='e')return'600 '+size+'px Cinzel';return'700 '+size+'px "Noto Naskh Arabic"'}
+function merchText(k){return all.map(function(w){if(k==='h')return w.h.join('');if(k==='c')return w.c||'';if(k==='c2')return w.c2||'';if(k==='e')return cap(w.en);return w.ar}).join('   ')}
+function merchFont(k,size){if(k==='h')return size+'px "Noto Sans Egyptian Hieroglyphs"';if(k==='c'||k==='c2')return size+'px "Noto Sans Coptic"';if(k==='e')return'600 '+size+'px Cinzel';return'700 '+size+'px "Noto Naskh Arabic"'}
 function fittedFont(k,text,maxWidth,maxHeight){var x=document.createElement('canvas').getContext('2d'),size=Math.floor(maxHeight);for(;size>18;size-=2){x.font=merchFont(k,size);if(x.measureText(text).width<=maxWidth)break}return size}
 function merchSvg(fontCss,portraitData,qrData){var d=merchDims(),W=d[0],H=d[1],pad=Math.max(28,Math.round(Math.min(W,H)*.055));
- var style=S.y||'c',sections=style==='o'?['h']:['h','c','e','a'].filter(function(k){return S.o[k]});if(!sections.length)sections=['h'];
+ var style=S.y||'c',sections=style==='o'?['h']:['h','c','e','a'].filter(function(k){return S.o[k]});if(style!=='o'&&S.o.c&&S.o.cb&&all.some(function(w){return !w.sep&&w.c2;})){var _ci=sections.indexOf('c');if(_ci>=0)sections.splice(_ci+1,0,'c2');else sections.push('c2');}if(!sections.length)sections=['h'];
  var palette=palFor(S.bg),ink=palette[2],accent=palette[3],gold='#d4af37',frame=S.bd||'x',parts=[],portraitSpace=portraitData?Math.min(H*.32,W*.3):0;
  var top=pad+portraitSpace,bottom=H-pad-(qrData?Math.min(150,W*.13):0),band=Math.max(50,(bottom-top)/sections.length),maxTextWidth=W-2*pad-(frame!=='x'?pad:0);
  parts.push('<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-labelledby="title desc">');
@@ -412,7 +430,7 @@ function merchSvg(fontCss,portraitData,qrData){var d=merchDims(),W=d[0],H=d[1],p
  }
  sections.forEach(function(k,i){var text=merchText(k),y=top+band*(i+.58),size=fittedFont(k,text,maxTextWidth,band*.64),rtl=k==='a'||(k==='h'&&!S.mir);
   if(k==='h'&&S.cart){var rh=size*1.28;parts.push('<rect x="'+(pad*1.45)+'" y="'+(y-rh*.72)+'" width="'+(W-2.9*pad)+'" height="'+rh+'" rx="'+(rh/2)+'" fill="none" stroke="'+xml(ink)+'" stroke-width="'+Math.max(3,size*.045)+'"/>')}
-  var ff=k==='h'?'Noto Sans Egyptian Hieroglyphs':k==='c'?'Noto Sans Coptic':k==='e'?efFamily().replace(/'/g,'').replace(/"/g,''):'Noto Naskh Arabic';
+  var ff=k==='h'?'Noto Sans Egyptian Hieroglyphs':(k==='c'||k==='c2')?'Noto Sans Coptic':k==='e'?efFamily().replace(/'/g,'').replace(/"/g,''):'Noto Naskh Arabic';
   parts.push('<text x="'+(W/2)+'" y="'+y+'" text-anchor="middle" dominant-baseline="middle" fill="'+xml(ink)+'" font-family="'+xml(ff)+'" font-size="'+size+'" font-weight="'+(k==='e'?600:k==='a'?700:400)+'"'+(rtl?' direction="rtl" unicode-bidi="bidi-override"':'')+'>'+xml(text)+'</text>')});
  if(qrData){var q=Math.min(132,W*.12),qx=W-pad-q,qy=H-pad-q;parts.push('<rect x="'+(qx-6)+'" y="'+(qy-6)+'" width="'+(q+12)+'" height="'+(q+12)+'" fill="#fff"/><image href="'+xml(qrData)+'" x="'+qx+'" y="'+qy+'" width="'+q+'" height="'+q+'"/>')}
  var msgTxt=(S.msg||'').trim().slice(0,80), mdtTxt=fmtDate(S.mdate||'');
@@ -452,16 +470,18 @@ function msScale(){var v=S.ms||'m';return v==='s'?.85:v==='l'?1.2:v==='xl'?1.4:1
 function render(mw){var fm=S.f||'png',sy=S.y||'c',bdm=S.bd||'x',deco=bdm!=='x',pr=PREof(),tr=fm==='pngt'||fm==='svg',wm=!!S.wm,ex=!!(pr[0]&&pr[2]);
  return Promise.all([document.fonts.load('48px "Noto Sans Egyptian Hieroglyphs"','𓄿'),document.fonts.load('40px "Noto Sans Coptic"','Ⲁ'),document.fonts.load('40px "Noto Naskh Arabic"','م'),document.fonts.load('600 40px Cinzel','A')]).then(function(){
  var W=ex?pr[0]:1080,P=70,MW=W-2*P,GAP=46,m=document.createElement('canvas').getContext('2d'),t=L(),fold=S.z==='fold',PL=fm==='svg'?palFor(S.bg):(tr?PAL.p:(cBg?PAL.l:palFor(S.bg))),PLc=cBg?PAL.l:PL,vert=S.d==='v',mirror=!S.mir,co=!!S.cart,lab0=sy==='c'||sy==='f',
-  B={h:sy==='o'?130:84,c:66,e:62,a:72},secs=sy==='o'?['h']:['h','c','e','a'].filter(function(k){return S.o[k]}),Hl=pr[0]?(pr[2]?pr[1]:Math.round(W*pr[1]/pr[0])):0;
+  B={h:sy==='o'?130:84,c:66,c2:66,e:62,a:72},secs=sy==='o'?['h']:['h','c','e','a'].filter(function(k){return S.o[k]});
+ if(sy!=='o'&&S.o.c&&S.o.cb&&all.some(function(w){return !w.sep&&w.c2;})){var _ci=secs.indexOf('c');if(_ci>=0)secs.splice(_ci+1,0,'c2');else secs.push('c2');}
+ var Hl=pr[0]?(pr[2]?pr[1]:Math.round(W*pr[1]/pr[0])):0;
  if(!secs.length)secs=['h'];
  var Wc=fold?W/2:W,lab=lab0&&(!Hl||Hl>=900),oneL=S.sl===undefined?['pl','bc','bn','plh'].indexOf(S.z||'auto')>=0:!!S.sl;P=(Hl&&Hl<900)?36:70;MW=Wc-2*P;GAP=oneL?26:46;
 
- function F(k,px){return k==='h'?px+'px "Noto Sans Egyptian Hieroglyphs",sans-serif':k==='c'?px+'px "Noto Sans Coptic",serif':k==='e'?'600 '+px+'px '+efFamily():'700 '+px+'px "Noto Naskh Arabic",serif'}
+ function F(k,px){return k==='h'?px+'px "Noto Sans Egyptian Hieroglyphs",sans-serif':(k==='c'||k==='c2')?px+'px "Noto Sans Coptic",serif':k==='e'?'600 '+px+'px '+efFamily():'700 '+px+'px "Noto Naskh Arabic",serif'}
   function hexA(h,a){var n=parseInt(h.slice(1),16);return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')'}
   function dark(h){var n=parseInt(h.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;return(.2126*r+.7152*g+.0722*b)<120}
   var coInk=dark(PL[0])?CCREAM:CNAVY;
  function gm(g){var q=m.measureText(g),l=q.actualBoundingBoxLeft||0,r=q.actualBoundingBoxRight||0,w=l+r;return{w:w>0?w:q.width,l:w>0?l:0,r:w>0?r:q.width,a:q.actualBoundingBoxAscent||0,d:q.actualBoundingBoxDescent||0}}
- function items(k){return all.map(function(w){var a=k==='h'?w.h.slice():[k==='c'?w.c:(k==='e'?cap(w.en):w.ar)];if(w.sep)a.sep=1;return a})}
+ function items(k){return all.map(function(w){var a=k==='h'?w.h.slice():[k==='c'?w.c:(k==='c2'?(w.c2||''):(k==='e'?cap(w.en):w.ar))];if(w.sep)a.sep=1;return a})}
  function layout(fs){var tot=0,lay=secs.map(function(k){var it=items(k),px=B[k]*fs,ws,lines,cw,mx,pd,sec,hc=k==='h'&&co;
   if(k==='h'&&vert){mx=Math.max.apply(null,it.map(function(a){return a.length}));px=Math.min(B.h*fs,Math.floor(MW/(it.length*(1.3+(hc?.64:0)))),Math.floor(880/(mx*1.25+(hc?.64:0))));pd=hc?px*.32:0;sec={k:k,px:px,it:it,v:1,pd:pd,h:mx*px*1.25+2*pd+10}}
   else{for(;;){m.font=F(k,px);pd=hc?px*.32:0;ws=it.map(function(a){return a.reduce(function(sum,g){return sum+(k==='h'?gm(g).w+px*.1:m.measureText(g).width)},0)+2*pd});if((oneL?ws.reduce(function(a,b){return a+b},0)+GAP*(ws.length-1):Math.max.apply(null,ws))<=MW||px<=(oneL?10:30))break;px=Math.floor(px*.92)}
@@ -553,7 +573,12 @@ function render(mw){var fm=S.f||'png',sy=S.y||'c',bdm=S.bd||'x',deco=bdm!=='x',p
  if(sidePort){var sr=70,se=psty==='p'?48:(psty==='c'?46:psty==='e'?44:8),si=20;drawPort(P+sr+se+si,Hn-P-sr-se-si,sr)}
  if(fold)cover();
  res.lay.forEach(function(s){var k=s.k,px=s.px,pd=s.pd;
-  if(lab){x.font='700 24px "Noto Naskh Arabic",Arial';x.fillStyle=PL[3];x.textBaseline='middle';x.textAlign=S.l==='ar'?'right':'left';x.fillText(t.o[k],S.l==='ar'?Wc-P:P,y+10);y+=44}
+  if(lab){var _lab=t.o[k]||t.o.c;
+   if(k==='c'||k==='c2'){var _showC2=S.o.cb&&all.some(function(w){return !w.sep&&w.c2;});
+    if(_showC2){var _kk=k==='c'?(all.find(function(w){return !w.sep&&w.cKind;})||{}).cKind:(all.find(function(w){return !w.sep&&w.c2Kind;})||{}).c2Kind;
+     _lab=_kk==='church'?t.o.cCh:_kk==='phon'?t.o.cPh:t.o.c;}
+    else _lab=t.o.c;}
+   x.font='700 24px "Noto Naskh Arabic",Arial';x.fillStyle=PL[3];x.textBaseline='middle';x.textAlign=S.l==='ar'?'right':'left';x.fillText(_lab,S.l==='ar'?Wc-P:P,y+10);y+=44}
   x.font=F(k,px);m.font=F(k,px);x.fillStyle=PL[2];x.textAlign='left';
   if(s.v){var colW=px*1.3+2*pd,sx=(Wc+s.it.length*colW)/2-colW/2;
    s.it.forEach(function(a,ci){var cx=sx-ci*colW;a.forEach(function(gl,j){drawG(gl,cx,y+pd+j*px*1.25+px*.625,gm(gl))});if(co&&!a.sep)cart(cx-px*.62,y,px*1.24,a.length*px*1.25+2*pd,px,1)})}
