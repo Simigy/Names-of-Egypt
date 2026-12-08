@@ -1,6 +1,6 @@
 # Names of Egypt — Project Handoff
 
-آخر تحديث: 8 ديسمبر 2026 — إصلاح override مطابق للأصل + إصلاح i18n العربية/الإنجليزية للمفاتيح الجديدة
+آخر تحديث: 8 ديسمبر 2026 — إصلاح فقدان اختيار التهجئة (vsp) بعد حذف/إعادة حرف في التصحيح
 المستودع: <https://github.com/Simigy/Names-of-Egypt>
 الموقع: <https://simigy.github.io/Names-of-Egypt/>
 المجلد المحلي: `D:\coptic project`
@@ -207,3 +207,19 @@ git status --short
 ### اختبارات منفذة
 - `node --check` على script المستخرج من `index.html`: PASS.
 - self-test (`?test=1`) عبر Node harness: PASS.
+
+## 13. تحديث 8 ديسمبر 2026 (إصلاح فقدان vsp عند دورة حذف/إعادة حرف)
+
+### ما تغير
+- إصلاح فقدان اختيار التهجئة `ov.vsp` عند دورة حذف/إعادة حرف في حقل التصحيح (سيناريو يوحنا المبلغ عنه، مع `dc OFF` والمنتقي مضبوط يدويًا على Dictionary/Your spelling):
+  - `corr()/inp()`: حذف السطر الذي كان يمسح `ov.vsp` عند أي تصحيح مختلف عن الأصل (`if(q&&!sameOrig&&ov.vsp)delete ov.vsp;`).
+  - `conv()`: تغيير `var vsp=o.vsp;` إلى `var vsp=(o.ar||o.en)?undefined:o.vsp;` بحيث يظل التصحيح اليدوي ar/en متقدمًا على اختيار التهجئة أثناء نشاطه، لكن بدون تدمير الاختيار؛ فيعود الاختيار تلقائيًا بعد مسح التصحيح/إعادة الأصل.
+- إضافة اختبارات self-test (`?test=1`) لحالة dc OFF + dict/self + حذف/إعادة الألف (يوحنا) مع التأكد أن اختبار Yohanna manual Coptic السابق ما زال يمر.
+
+### اختبارات منفذة
+- `node --check` على script المستخرج من `index.html`: PASS.
+- self-test (`?test=1`) عبر Node harness: PASS.
+- فحص متصفح حقيقي محلي (`http://localhost:8766/index.html?test=1`): `dataset.tests=passed`، console بدون أخطاء؛ دورة dc OFF + Dictionary form + حذف/إعادة الألف أعادت `John / ⲒⲰϨⲀⲚⲚⲎⲤ`؛ ودورة self أعادت `Yuhana / ⲒⲰϨⲀⲚⲚⲎⲤ`.
+
+### ملاحظة متابعة (غير مدمجة هنا)
+- تعديل اسم الكلمة نفسها من حقل الاسم الأساسي (وليس حقل التصحيح) ما زال يسبب فقدان `vsp/cp` لهذا المفتاح لأن `build()` ينظف مفاتيح OV غير الموجودة حاليًا — قرار منفصل.

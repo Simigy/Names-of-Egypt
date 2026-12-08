@@ -240,7 +240,7 @@ function conv(raw,slot){return raw.trim().split(/\s+/).filter(Boolean).map(funct
  autoEn=tokAr(ar).map(function(x){return x.e}).join('');
  if(!en)en=cap(autoEn);
  d=DM[nA(ar)]||DM[en.toLowerCase()];
- var vsp=o.vsp;
+ var vsp=(o.ar||o.en)?undefined:o.vsp;
  var dictCopt = !!(d && !cpUse && (vsp==='dict' || vsp==='self' || (vsp!=='self' && S.dc!==0 && !o.ar && !o.en)));
  if(vsp==='self')useD=false;
  else if(vsp==='dict')useD=!!(d&&!cpUse);
@@ -263,6 +263,12 @@ function selfTest(){var savedOV=OV,savedS=S,savedAll=all,checks=[];
   eq('Chloe pronunciation',conv('Chloe','1')[0].h.join(''),'𓎡𓃭');
   eq('Yohanna dictionary',conv('يوحنا','1')[0].c,'ⲒⲰϨⲀⲚⲚⲎⲤ');
   OV={'1:0:يوحنا':{en:'Yohanna'}};w=conv('يوحنا','1')[0];eq('Yohanna manual Coptic',w.c,'ⲒⲞϨⲀⲚⲚⲀ');eq('Manual form badge',String(w.dk),'false');
+  S.dc=0;OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{vsp:'dict'}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc0 dict pick EN',w.en,'John');eq('Yohanna dc0 dict pick Coptic',w.c,'\u2c92\u2cb0\u03e8\u2c80\u2c9a\u2c9a\u2c8e\u2ca4');
+  OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{vsp:'dict',ar:'\u064a\u0648\u062d\u0646'}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc0 dict alef deleted EN',w.en,'Yuhan');eq('Yohanna dc0 dict alef deleted Coptic',w.c,'\u2c92\u2c9e\u2ca8\u03e8\u2c80\u2c9a');
+  OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{vsp:'dict'}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc0 dict alef restored EN',w.en,'John');eq('Yohanna dc0 dict alef restored Coptic',w.c,'\u2c92\u2cb0\u03e8\u2c80\u2c9a\u2c9a\u2c8e\u2ca4');
+  OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{vsp:'self'}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc0 self pick EN',w.en,'Yuhana');eq('Yohanna dc0 self pick Coptic',w.c,'\u2c92\u2cb0\u03e8\u2c80\u2c9a\u2c9a\u2c8e\u2ca4');
+  OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{vsp:'self',ar:'\u064a\u0648\u062d\u0646'}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc0 self alef deleted EN',w.en,'Yuhan');eq('Yohanna dc0 self alef deleted Coptic',w.c,'\u2c92\u2c9e\u2ca8\u03e8\u2c80\u2c9a');
+  OV={'1:0:\u064a\u0648\u062d\u0646\u0627':{vsp:'self'}};w=conv('\u064a\u0648\u062d\u0646\u0627','1')[0];eq('Yohanna dc0 self alef restored EN',w.en,'Yuhana');eq('Yohanna dc0 self alef restored Coptic',w.c,'\u2c92\u2cb0\u03e8\u2c80\u2c9a\u2c9a\u2c8e\u2ca4');S.dc=1;OV={};
    OV={'1:0:Ibrahim':{cp:'\u2C80\u2C82\u2CA2\u2C80\u03E8\u2C92\u2C98'}};w=conv('Ibrahim','1')[0];eq('Ibrahim coptic override',w.c,'\u2C80\u2C82\u2CA2\u2C80\u03E8\u2C92\u2C98');eq('Ibrahim EN kept',w.en,'Ibrahim');eq('Ibrahim hieroglyphs kept',w.h.join(''),'𓃀𓂋𓉔𓅓');eq('Ibrahim override flag',String(w.cpUse),'true');
    OV={'1:0:ابراهيم':{cp:'ABC'}};w=conv('ابراهيم','1')[0];eq('Invalid coptic fallback',String(w.cpBad),'true');eq('Invalid coptic keeps auto',String(w.c!=='ABC'),'true');
   all=conv('شريف','1');var svg=merchSvg('',null);eq('Merch SVG root',String(/^<svg[^>]+viewBox=/.test(svg)),'true');eq('Merch SVG has text',String(svg.indexOf('<text')>=0),'true');eq('Merch SVG has no script',String(svg.indexOf('<script')<0),'true');
@@ -321,7 +327,6 @@ function corr(){var c=$('cr'),t=L();c.textContent='';if(!words.length)return;
   function inp(s,v){var x=document.createElement('input');x.type='text';x.id='corr-'+s+'-'+i;x.value=v;x.dir=s==='ar'?'rtl':'ltr';x.maxLength=40;x.spellcheck=false;x.setAttribute('aria-label',(s==='ar'?t.o.a:t.o.e)+' '+(i+1));
    x.oninput=function(){var q=x.value.trim(),ov=OV[w.k]=OV[w.k]||{},orig=w.k.split(':').slice(2).join(':'),sameOrig=(s==='en'?q.toLowerCase()===orig.toLowerCase():q===orig);
     if(q&&!sameOrig)ov[s]=q;else delete ov[s];
-    if(q&&!sameOrig&&ov.vsp)delete ov.vsp;
     build();var nw=all[i],oth=s==='ar'?e:a;if(!(s==='ar'?nw.lkE:nw.lkA))oth.value=s==='ar'?nw.en:nw.ar;tg(nw);syncCp(nw);res()};return x}
   function syncCp(x){if(!wrn)return;wrn.hidden=!x.cpBad;cp.style.borderColor=x.cpBad?'#b42318':'';cp.title=x.cpBad?t.ccb:''}
   a=inp('ar',w.ar);e=inp('en',w.en);
