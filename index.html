@@ -748,13 +748,13 @@ $('batchGo').onclick=async function(){
    st.textContent=t.batchWorking+' '+(i+1)+'/'+names.length;
    $('n').value=names[i];OV={};OVP={};build();
    try{
-    var r=await render();
+    var r=await blob();
     var fname=safeFileName(all.map(function(w){return w.en||w.ar}).join('-')||names[i],i+1,used)+'.'+r.ext;
     zip.file(fname,r.b);
     ok++;
    }catch(e){fail++;if(!firstFail)firstFail=names[i];}
   }
-  if(ok>0){var blob=await zip.generateAsync({type:'blob'});var a=document.createElement('a');var u=URL.createObjectURL(blob);a.href=u;a.download='names-of-egypt-batch.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1500)}
+  if(ok>0){var zipBlob=await zip.generateAsync({type:'blob'});var a=document.createElement('a');var u=URL.createObjectURL(zipBlob);a.href=u;a.download='names-of-egypt-batch.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1500)}
   st.textContent=(fail? (t.batchDone+': '+ok+' / '+t.batchFail+': '+fail+(firstFail?' ('+firstFail+')':'')) : (t.batchDone+': '+ok));
  }catch(e){
   st.textContent=t.batchFail+(firstFail?' ('+firstFail+')':'');
