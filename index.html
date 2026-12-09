@@ -446,6 +446,26 @@ function selfTest(){var savedOV=OV,savedS=S,savedAll=all,checks=[];
     eq('qrTarget empty name plain wa.me', u2, 'https://wa.me/201003677386');
     $('n').value=_n;
   })();
+  // Arabic date rendering (logical order + RTL draw)
+  (function(){
+    var _l=S.l, _mdt=S.mdate;
+    S.l='ar'; S.mdate='2026-12-10';
+    eq('fmtDate ar logical order', fmtDate(S.mdate), '10 \u062f\u064a\u0633\u0645\u0628\u0631 2026');
+    // merchSvg svg date element has rtl + plaintext when arabic
+    var svgAr=merchSvg('','','');
+    eq('svg date rtl attr arabic', svgAr.indexOf('direction="rtl" unicode-bidi="plaintext"')>=0, true);
+    eq('svg date contains arabic date', svgAr.indexOf('\u062f\u064a\u0633\u0645\u0628\u0631')>=0, true);
+    S.l='en'; S.mdate='2026-12-10';
+    eq('fmtDate en unchanged', fmtDate(S.mdate), 'December 10, 2026');
+    var svgEn=merchSvg('','','');
+    eq('svg date no rtl attr english', svgEn.indexOf('direction="rtl"')>=0, false);
+    eq('svg date contains english date', svgEn.indexOf('December 10, 2026')>=0, true);
+    // second arabic date
+    S.l='ar'; S.mdate='2027-01-01';
+    eq('fmtDate ar second date', fmtDate(S.mdate), '1 \u064a\u0646\u0627\u064a\u0631 2027');
+    // restore
+    S.l=_l; S.mdate=_mdt; build();
+  })();
 
   // Step 2: Picker display matches actual output (§1.4 DOM assertions)
   var _dL=S.l,_dDc=S.dc,_dOV={};
@@ -594,7 +614,7 @@ function merchSvg(fontCss,portraitData,qrData){var d=merchDims(),W=d[0],H=d[1],p
   parts.push('<text x="'+(W/2)+'" y="'+y+'" text-anchor="middle" dominant-baseline="middle" fill="'+xml(ink)+'" font-family="'+xml(ff)+'" font-size="'+size+'" font-weight="'+(k==='e'?600:k==='a'?700:400)+'"'+(rtl?' direction="rtl" unicode-bidi="bidi-override"':'')+'>'+xml(text)+'</text>')});
  if(qrData){var q=Math.min(132,W*.12),qx=W-pad-q,qy=H-pad-q;parts.push('<rect x="'+(qx-6)+'" y="'+(qy-6)+'" width="'+(q+12)+'" height="'+(q+12)+'" fill="#fff"/><image href="'+xml(qrData)+'" x="'+qx+'" y="'+qy+'" width="'+q+'" height="'+q+'"/>')}
  var msgTxt=(S.msg||'').trim().slice(0,80), mdtTxt=fmtDate(S.mdate||'');
- if(msgTxt||mdtTxt){var mss=msScale();var my=H-pad-Math.max(18,Math.round(H*.02)); if(mdtTxt){parts.push('<text x="'+(W/2)+'" y="'+my+'" text-anchor="middle" fill="'+xml(ink)+'" font-family="'+xml(mfFamily().replace(/"/g,'').replace(/'/g,''))+'" font-size="'+Math.max(14,Math.round(W*.018*mss))+'" font-weight="500">'+xml(mdtTxt)+'</text>'); my-=Math.max(22,Math.round(W*.024*mss));}
+ if(msgTxt||mdtTxt){var mss=msScale();var my=H-pad-Math.max(18,Math.round(H*.02)); if(mdtTxt){var _arDt=S.l==='ar';parts.push('<text x="'+(W/2)+'" y="'+my+'" text-anchor="middle" fill="'+xml(ink)+'" font-family="'+xml(mfFamily().replace(/"/g,'').replace(/'/g,''))+'" font-size="'+Math.max(14,Math.round(W*.018*mss))+'" font-weight="500"'+(_arDt?' direction="rtl" unicode-bidi="plaintext"':'')+'>'+xml(mdtTxt)+'</text>'); my-=Math.max(22,Math.round(W*.024*mss));}
   if(msgTxt){parts.push('<text x="'+(W/2)+'" y="'+my+'" text-anchor="middle" fill="'+xml(ink)+'" font-family="'+xml(mfFamily().replace(/"/g,'').replace(/'/g,''))+'" font-size="'+Math.max(15,Math.round(W*.02*mss))+'" font-weight="600">'+xml(msgTxt)+'</text>');}}
  if(S.wm)parts.push('<text x="'+(W/2)+'" y="'+(H/2)+'" text-anchor="middle" fill="'+xml(accent)+'" fill-opacity=".32" font-family="Cinzel" font-size="'+Math.max(28,Math.min(W,H)*.07)+'" transform="rotate(-25 '+(W/2)+' '+(H/2)+')">PREVIEW · معاينة</text>');
  parts.push('</svg>');return parts.join('')}
@@ -759,7 +779,7 @@ function render(mw){var fm=S.f||'png',sy=S.y||'c',bdm=S.bd||'x',deco=bdm!=='x',p
   x.fillStyle=PL[3];x.font='600 '+fq+'px Cinzel,Georgia,serif';x.fillText(BR,Wc/2,brandY);
   var curY=brandY-Math.max(28,Math.round(fq*1.5));
   var mss=msScale();
-  if(_mdt){x.fillStyle=PL[2];x.globalAlpha=.85;x.font='500 '+Math.max(14,Math.round(fq*.82*mss))+'px '+mfFamily();x.fillText(_mdt,Wc/2,curY);x.globalAlpha=1;curY-=Math.max(24,Math.round(fq*1.25*mss));}
+  if(_mdt){x.fillStyle=PL[2];x.globalAlpha=.85;x.font='500 '+Math.max(14,Math.round(fq*.82*mss))+'px '+mfFamily();var _ddir=x.direction;if(S.l==='ar')x.direction='rtl';x.fillText(_mdt,Wc/2,curY);x.direction=_ddir;x.globalAlpha=1;curY-=Math.max(24,Math.round(fq*1.25*mss));}
   if(_msg){x.fillStyle=PL[2];x.font='600 '+Math.max(15,Math.round(fq*.95*mss))+'px '+mfFamily();var _ml=msgLines(x,_msg,Av,2);var lineH=Math.max(24,Math.round(fq*1.2*mss));var startY=curY-(((_ml.length-1)*lineH));for(var _mi=0;_mi<_ml.length;_mi++){x.fillText(_ml[_mi],Wc/2,startY+(_mi*lineH));}}}
   if(wm){x.save();x.direction='ltr';x.translate(W/2,Hn*.56);x.rotate(-Math.PI/6);
    var wtx='PREVIEW · معاينة · NAMES OF EGYPT · ',wfs=Math.max(24,Math.min(64,Math.round(Hn*.078)));
