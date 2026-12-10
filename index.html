@@ -612,21 +612,30 @@ function merchSvg(fontCss,portraitData,qrData){var d=merchDims(),W=d[0],H=d[1],p
   if((k==='h'||k==='ho'||k==='hm')&&S.cart){var rh=size*1.28;parts.push('<rect x="'+(pad*1.45)+'" y="'+(y-rh*.72)+'" width="'+(W-2.9*pad)+'" height="'+rh+'" rx="'+(rh/2)+'" fill="none" stroke="'+xml(ink)+'" stroke-width="'+Math.max(3,size*.045)+'"/>')}
   var ff=(k==='h'||k==='ho'||k==='hm')?'Noto Sans Egyptian Hieroglyphs':(k==='c'||k==='c2')?'Noto Sans Coptic':k==='e'?efFamily().replace(/'/g,'').replace(/"/g,''):'Noto Naskh Arabic';
   parts.push('<text x="'+(W/2)+'" y="'+y+'" text-anchor="middle" dominant-baseline="middle" fill="'+xml(ink)+'" font-family="'+xml(ff)+'" font-size="'+size+'" font-weight="'+(k==='e'?600:k==='a'?700:400)+'"'+(rtl?' direction="rtl" unicode-bidi="bidi-override"':'')+'>'+xml(text)+'</text>')});
- if(qrData){var q=Math.min(132,W*.12),qinset=Math.max(2,Math.round(W*0.025)),qx=W-pad-q-qinset,qy=H-pad-q-qinset;parts.push('<rect x="'+(qx-6)+'" y="'+(qy-6)+'" width="'+(q+12)+'" height="'+(q+12)+'" fill="#fff"/><image href="'+xml(qrData)+'" x="'+qx+'" y="'+qy+'" width="'+q+'" height="'+q+'"/>')}
+ if(qrData){var q=Math.min(132,W*.12),qinset=Math.max(2,Math.round(W*0.025)),qx=W-pad-q-qinset,qy=H-pad-q-qinset;qrW=q;qrSafeLeft=qx;qrTop=qy;qrBottom=qy+q;parts.push('<rect x="'+(qx-6)+'" y="'+(qy-6)+'" width="'+(q+12)+'" height="'+(q+12)+'" fill="#fff"/><image href="'+xml(qrData)+'" x="'+qx+'" y="'+qy+'" width="'+q+'" height="'+q+'"/>')}
  var msgTxt=(S.msg||'').trim().slice(0,80), mdtTxt=fmtDate(S.mdate||'');
+// QR dimensions for message area layout (default: QR OFF)
+var qrW=0, qrSafeLeft=W, qrTop=H, qrBottom=H, qrPad=8;
+// message area width when QR ON = left of QR with gap
+var msgAreaW = S.qr ? Math.max(20, qrSafeLeft - pad - qrPad) : availW;
+// horizontal center = middle of message area region
+var msgCenterX = S.qr ? pad + msgAreaW/2 : W/2;
  if(msgTxt||mdtTxt){var mss=msScale();var my=H-pad-Math.max(18,Math.round(H*.02)); if(mdtTxt){var _arDt=S.l==='ar';parts.push('<text x="'+(W/2)+'" y="'+my+'" text-anchor="middle" fill="'+xml(ink)+'" font-family="'+xml(mfFamily().replace(/"/g,'').replace(/'/g,''))+'" font-size="'+Math.max(14,Math.round(W*.018*mss))+'" font-weight="500"'+(_arDt?' direction="rtl" unicode-bidi="plaintext"':'')+'>'+xml(mdtTxt)+'</text>'); my-=Math.max(22,Math.round(W*.024*mss));}
-  if(msgTxt){parts.push('<text x="'+(W/2)+'" y="'+my+'" text-anchor="middle" fill="'+xml(ink)+'" font-family="'+xml(mfFamily().replace(/"/g,'').replace(/'/g,''))+'" font-size="'+Math.max(15,Math.round(W*.02*mss))+'" font-weight="600">'+xml(msgTxt)+'</text>');}}
- if(S.wm)parts.push('<text x="'+(W/2)+'" y="'+(H/2)+'" text-anchor="middle" fill="'+xml(accent)+'" fill-opacity=".32" font-family="Cinzel" font-size="'+Math.max(28,Math.min(W,H)*.07)+'" transform="rotate(-25 '+(W/2)+' '+(H/2)+')">PREVIEW · معاينة</text>');
- parts.push('</svg>');return parts.join('')}
-var FONT_CSS_CACHE=null;
-function asDataUrl(blob){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result)};r.onerror=function(){no(Error('Font embedding failed'))};r.readAsDataURL(blob)})}
-function embeddedFontCss(){if(FONT_CSS_CACHE)return FONT_CSS_CACHE;var link=document.querySelector('link[href*="fonts.googleapis.com"]');
- FONT_CSS_CACHE=fetch(link.href).then(function(r){if(!r.ok)throw Error('Font stylesheet unavailable');return r.text()}).then(function(css){var blocks=css.match(/@font-face\s*\{[^}]+\}/g)||[];
-  blocks=blocks.filter(function(b){return /font-family:\s*'(Cinzel|Noto Naskh Arabic|Noto Sans Coptic|Noto Sans Egyptian Hieroglyphs)'/.test(b)});var urls=[];
-  blocks.forEach(function(b){var m=b.match(/https:\/\/fonts\.gstatic\.com\/[^)'"\s]+/g)||[];m.forEach(function(u){if(urls.indexOf(u)<0)urls.push(u)})});
-  if(!blocks.length||!urls.length)throw Error('No printable fonts found');return Promise.all(urls.map(function(u){return fetch(u).then(function(r){if(!r.ok)throw Error('Font unavailable');return r.blob()}).then(asDataUrl).then(function(data){return[u,data]})})).then(function(rows){var safe=blocks.join('\n');rows.forEach(function(row){safe=safe.split(row[0]).join(row[1])});return safe})});
- FONT_CSS_CACHE=FONT_CSS_CACHE.catch(function(e){FONT_CSS_CACHE=null;throw e});return FONT_CSS_CACHE}
-function imageData(im){if(!im)return Promise.resolve(null);var max=1200,scale=Math.min(1,max/Math.max(im.naturalWidth||im.width,im.naturalHeight||im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round((im.naturalWidth||im.width)*scale));c.height=Math.max(1,Math.round((im.naturalHeight||im.height)*scale));c.getContext('2d').drawImage(im,0,0,c.width,c.height);return Promise.resolve(c.toDataURL('image/png'))}
+    // wrap message when QR ON using fitText; otherwise single line
+  var wrappedLines = S.qr ? fitText(msgTxt, Math.max(14,Math.round(W*.018*mss)), msgAreaW) : [msgTxt];
+  // effective width and center x: left-of-QR region when QR ON
+  var effectiveW = S.qr ? msgAreaW : availW;
+  var centerX = S.qr ? msgCenterX : W/2;
+  // line height and total height of wrapped block
+  var lineH = Math.max(14, Math.round(W*.018*mss));
+  var totalH = wrappedLines.length * lineH + 4 * (wrappedLines.length - 1);
+  // start Y: above the date, stacking upward
+  var startY = my - totalH - 6;  // 6px gap above date
+  // draw each line centered at centerX
+  for (var li = 0; li < wrappedLines.length; li++) {
+    var lineY = startY + li * (lineH + 4);
+    parts.push('<text x="'+centerX+'" y="'+lineY+'" text-anchor="middle" fill="'+xml(ink)+'" font-family="'+xml(mfFamily().replace(/"/g,'').replace(/'/g,'))+'" font-size="'+Math.max(12,Math.round(W*.018*mss))+'" font-weight="500">'+xml(wrappedLines[li])+'</text>');
+  }));c.height=Math.max(1,Math.round((im.naturalHeight||im.height)*scale));c.getContext('2d').drawImage(im,0,0,c.width,c.height);return Promise.resolve(c.toDataURL('image/png'))}
 function qrTarget(){var name=$('n').value.trim();return 'https://wa.me/201003677386'+(name?'?text='+encodeURIComponent('عايز أطلب بطاقة أسماء مصر باسم: '+name):'')}
 function qrData(){if(!S.qr||!window.QRCode)return Promise.resolve(null);var q=document.createElement('div');new QRCode(q,{text:qrTarget(),width:512,height:512,correctLevel:QRCode.CorrectLevel.M});var c=q.querySelector('canvas');return Promise.resolve(c?c.toDataURL('image/png'):null)}
 function svgBlob(){var loads=[document.fonts.load('48px "Noto Sans Egyptian Hieroglyphs"','𓄿'),document.fonts.load('40px "Noto Sans Coptic"','Ⲁ'),document.fonts.load('40px "Noto Naskh Arabic"','م'),document.fonts.load('600 40px Cinzel','A')];
@@ -949,6 +958,24 @@ ui();
 renderHist();
 
 })();
+
+function fitText(text, font, wMax) {
+  var cx = document.createElement('canvas').getContext('2d');
+  cx.font = font + 'px "Noto Naskh Arabic";
+  var words = text.split(' ');
+  var lines = [], l = '';
+  for (var i = 0; i < words.length; i++) {
+    var t = l === '' ? words[i] : l + ' ' + words[i];
+    if (cx.measureText(t).width <= wMax) {
+      l = t;
+    } else {
+      lines.push(l);
+      l = words[i];
+    }
+  }
+  lines.push(l);
+  return lines;
+}
 </script>
 </body>
 </html>
