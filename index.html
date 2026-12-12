@@ -185,9 +185,9 @@ var D=[['مينا','mina mena meena','ⲘⲎⲚⲀ','Mina'],['ميخائيل','m
 ['بيلاطس','pilate','ⲠⲒⲖⲀⲦⲞⲤ','Pilate'],['هيرودس','herod','ϨⲎⲢⲰⲆⲎⲤ','Herod']];
 var nA=function(s){return s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')};
 var DM={};D.forEach(function(d){d[4]=d[3];DM[nA(d[0])]=d;d[1].split(' ').forEach(function(v){DM[v]=d})});
-function DF(){return{v:1,l:/^ar/i.test(navigator.language||'ar')?'ar':'en',o:{ho:1,hm:0,c:1,cb:0,e:1,a:1},d:'h',cart:0,mir:0,bd:'x',cw:769,ch:1280,sz:'auto',sy:'p',fm:'png',bg:'p',bgc:'#ecd9a6',ef:'cinzel',sl:1,qr:0,wm:0,dc:1,msg:'',mdate:'',dual:0,mf:'naskh',ms:'m'}}var S=DF(),SITE=location.href.split('#')[0];
+function todayStr(){var t=new Date();return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}function footZone(W,P,qbx){var left=P,right=qbx?qbx-18:W-P;if(right<left+40)right=left+40;return{left:left,w:right-left,cx:(left+right)/2}}function DF(){return{v:1,l:/^ar/i.test(navigator.language||'ar')?'ar':'en',o:{ho:1,hm:0,c:1,cb:0,e:1,a:1},d:'h',cart:0,mir:0,bd:'x',cw:769,ch:1280,sz:'auto',sy:'p',fm:'png',bg:'p',bgc:'#ecd9a6',ef:'cinzel',sl:1,qr:0,wm:0,dc:1,msg:'',mdate:todayStr(),dual:0,mf:'naskh',ms:'m'}}var S=DF(),SITE=location.href.split('#')[0];
 var OV={},OVP={};
-try{var sv=JSON.parse(localStorage.getItem('noe')||'null');if(sv&&typeof sv==='object'&&!Array.isArray(sv)){if(sv.v===undefined||sv.v===1){for(var k in sv)if(Object.prototype.hasOwnProperty.call(S,k))S[k]=sv[k];S.v=1}}}catch(e){}
+try{var sv=JSON.parse(localStorage.getItem('noe')||'null');if(sv&&typeof sv==='object'&&!Array.isArray(sv)){if(sv.v===undefined||sv.v===1){for(var k in sv)if(Object.prototype.hasOwnProperty.call(S,k))S[k]=sv[k];S.v=1}}}catch(e){}S.mdate=todayStr();
 if(['x','eg','co'].indexOf(S.bd)<0)S.bd='x';
 if(['n','e','p','c'].indexOf(S.pst)<0)S.pst='n';
 if(!S.o||typeof S.o!=='object')S.o={ho:1,hm:0,c:1,cb:0,e:1,a:1};
@@ -456,10 +456,10 @@ function selfTest(){var savedOV=OV,savedS=S,savedAll=all,checks=[];
     eq('svg date rtl attr arabic', svgAr.indexOf('direction="rtl" unicode-bidi="plaintext"')>=0, true);
     eq('svg date contains arabic date', svgAr.indexOf('\u062f\u064a\u0633\u0645\u0628\u0631')>=0, true);
     S.l='en'; S.mdate='2026-12-10';
-    eq('fmtDate en unchanged', fmtDate(S.mdate), 'December 10, 2026');
+    eq('fmtDate en unchanged', fmtDate(S.mdate), '10 December 2026');eq('todayStr local today',todayStr(),(function(){var t=new Date();return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)})());eq('DF mdate today',DF().mdate,todayStr());eq('footZone no QR centered',JSON.stringify(footZone(1000,50,0)),JSON.stringify({left:50,w:900,cx:500}));eq('footZone QR gap',JSON.stringify(footZone(1000,50,800)),JSON.stringify({left:50,w:732,cx:416}));
     var svgEn=merchSvg('','','');
     eq('svg date no rtl attr english', svgEn.indexOf('direction="rtl"')>=0, false);
-    eq('svg date contains english date', svgEn.indexOf('December 10, 2026')>=0, true);
+    eq('svg date contains english date', svgEn.indexOf('10 December 2026')>=0, true);
     // second arabic date
     S.l='ar'; S.mdate='2027-01-01';
     eq('fmtDate ar second date', fmtDate(S.mdate), '1 \u064a\u0646\u0627\u064a\u0631 2027');
@@ -772,15 +772,15 @@ function render(mw){var fm=S.f||'png',sy=S.y||'c',bdm=S.bd||'x',deco=bdm!=='x',p
   y+=s.h+20});
  if(fold){x.save();x.setLineDash([16,12]);x.strokeStyle=PL[3];x.lineWidth=2;x.beginPath();x.moveTo(W/2,24);x.lineTo(W/2,Hn-24);x.stroke();x.restore()}
  var qbx=0;if(qsz){var qd=document.createElement('div'),qpad=Math.max(6,Math.round(qsz*0.06)),qmg=Math.max(28,Math.round(P*0.7)),qinset=Math.max(2,Math.round(Wc*0.025));qbx=Wc-qmg-qsz-qpad*2-qinset;var qby=Hn-qmg-qsz-qpad*2-qinset;new QRCode(qd,{text:qrTarget(),width:Math.max(256,qsz*2),height:Math.max(256,qsz*2),correctLevel:QRCode.CorrectLevel.M});var qc=qd.querySelector('canvas');if(qc){x.fillStyle='#fff';x.fillRect(qbx,qby,qsz+qpad*2,qsz+qpad*2);x.drawImage(qc,qbx+qpad,qby+qpad,qsz,qsz)}}
- if(!tr){var Av=Wc-2*P,fq=22;x.fillStyle=PL[3];x.font='600 '+fq+'px Cinzel,Georgia,serif';
-  for(;;){if(x.measureText(BR).width<=Av||fq<=12)break;fq=Math.floor(fq*.92);x.font='600 '+fq+'px Cinzel,Georgia,serif'}
+ if(!tr){var _fz=footZone(Wc,P,qsz?qbx:0),Av=_fz.w,_fcx=_fz.cx,fq=22;x.fillStyle=PL[3];x.font='600 '+fq+'px Cinzel,Georgia,serif';
+  for(;;){if(x.measureText(BR).width<=Av||fq<=9)break;fq=Math.floor(fq*.92);x.font='600 '+fq+'px Cinzel,Georgia,serif'}
   x.textAlign='center';x.textBaseline='middle';var fb=deco?64:(sy==='f'?64:sy==='c'?48:sy==='n'?54:36);
   var brandY=Hn-fb;
-  x.fillStyle=PL[3];x.font='600 '+fq+'px Cinzel,Georgia,serif';x.fillText(BR,Wc/2,brandY);
+  x.fillStyle=PL[3];x.font='600 '+fq+'px Cinzel,Georgia,serif';x.fillText(BR,_fcx,brandY);
   var curY=brandY-Math.max(28,Math.round(fq*1.5));
   var mss=msScale();
-  if(_mdt){x.fillStyle=PL[2];x.globalAlpha=.85;x.font='500 '+Math.max(14,Math.round(fq*.82*mss))+'px '+mfFamily();var _ddir=x.direction;if(S.l==='ar')x.direction='rtl';x.fillText(_mdt,Wc/2,curY);x.direction=_ddir;x.globalAlpha=1;curY-=Math.max(24,Math.round(fq*1.25*mss));}
-  if(_msg){x.fillStyle=PL[2];var _mpx=Math.max(15,Math.round(fq*.95*mss));x.font='600 '+_mpx+'px '+mfFamily();var _mshift=qsz&&(Wc/2+x.measureText(_msg).width/2>qbx-16),_mw=_mshift?Math.max(120,(qbx-16)-P):Av,_mcx=_mshift?P+_mw/2:Wc/2,_ml;for(;;){x.font='600 '+_mpx+'px '+mfFamily();_ml=msgLines(x,_msg,_mw,2);if(_mpx<=14||_ml.join(' ').indexOf('\u2026')<0)break;_mpx-=2}var lineH=Math.max(24,Math.round(fq*1.2*mss));var startY=curY-(((_ml.length-1)*lineH));for(var _mi=0;_mi<_ml.length;_mi++){x.fillText(_ml[_mi],_mcx,startY+(_mi*lineH));}}}
+  if(_mdt){x.fillStyle=PL[2];x.globalAlpha=.85;var _dpx=Math.max(14,Math.round(fq*.82*mss));x.font='500 '+_dpx+'px '+mfFamily();while(x.measureText(_mdt).width>Av&&_dpx>9){_dpx-=1;x.font='500 '+_dpx+'px '+mfFamily()}var _ddir=x.direction;if(S.l==='ar')x.direction='rtl';x.fillText(_mdt,_fcx,curY);x.direction=_ddir;x.globalAlpha=1;curY-=Math.max(24,Math.round(fq*1.25*mss));}
+  if(_msg){x.fillStyle=PL[2];var _mpx=Math.max(15,Math.round(fq*.95*mss));x.font='600 '+_mpx+'px '+mfFamily();var _mw=Av,_mcx=_fcx,_ml;for(;;){x.font='600 '+_mpx+'px '+mfFamily();_ml=msgLines(x,_msg,_mw,2);if(_mpx<=11||_ml.join(' ').indexOf('\u2026')<0)break;_mpx-=2}var lineH=Math.max(24,Math.round(fq*1.2*mss));var startY=curY-(((_ml.length-1)*lineH));for(var _mi=0;_mi<_ml.length;_mi++){x.fillText(_ml[_mi],_mcx,startY+(_mi*lineH));}}}
   if(wm){x.save();x.direction='ltr';x.translate(W/2,Hn*.56);x.rotate(-Math.PI/6);
    var wtx='PREVIEW · معاينة · NAMES OF EGYPT · ',wfs=Math.max(24,Math.min(64,Math.round(Hn*.078)));
    x.font='700 '+wfs+'px Cinzel,"Noto Naskh Arabic",Georgia,serif';x.textAlign='center';x.textBaseline='middle';
