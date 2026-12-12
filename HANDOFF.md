@@ -1,6 +1,6 @@
 # Names of Egypt — Project Handoff
 
-آخر تحديث: 8 ديسمبر 2026 — إصلاح فقدان اختيار التهجئة (vsp) بعد حذف/إعادة حرف في التصحيح
+آخر تحديث: 12 ديسمبر 2026 — إصلاح فقدان اختيار التهجئة (vsp) بعد حذف/إعادة حرف في التصحيح
 المستودع: <https://github.com/Simigy/Names-of-Egypt>
 الموقع: <https://simigy.github.io/Names-of-Egypt/>
 المجلد المحلي: `D:\coptic project`
@@ -313,3 +313,8 @@ git status --short
   - التاريخ والعلامة وموضع QR ومسافته من الإطار لم تتغير.
 - ملحوظة: القسم 14 أعلاه تضرر ترميزه (علامات استفهام بدل العربية) أثناء استرجاع سابق؛ هذا القسم يوثق الحالة الصحيحة.
 - تحقق محلي قبل الرفع: معاينة فعلية لرسالة عربية طويلة وإنجليزية طويلة مع QR (رأسي تلقائي وأفقي 1280×769) ورسالة قصيرة مع QR ورسالة طويلة بدون QR — كلها بدون تداخل وبدون أخطاء. ملحوظة: `?test=1` فيه 3 توقعات قديمة خاصة بصيغة التاريخ الإنجليزية (December 10, 2026 مقابل 10 December 2026) موجودة قبل هذا الإصلاح ولم تتغير به.
+## 16. QR footer zones + today's date default (12 December 2026)
+- Canvas `render()`: new `footZone(Wc,P,qbx)` splits the footer into two non-overlapping zones when QR is on: the reserved QR zone at bottom-right, and a text zone beside it (from the inner padding to 18px before the QR box). The message, the date, and the `Names of Egypt` brand line are all centered inside that text zone and wrap or auto-shrink to its width, so they never slide under the QR frame. With QR off, the text zone is the full inner width and everything stays centered exactly as before.
+- Date: new `todayStr()` returns the device's current local date. `DF()` sets `mdate:todayStr()`, so Reset returns the optional date to today. After saved state is loaded, `S.mdate=todayStr()` runs, so an old saved date no longer comes back on load. Editing the date during a session stays until reload or Reset. `fmtDate()` is unchanged: Arabic `12 ديسمبر 2026`, English `12 December 2026`.
+- Tests: `?test=1` gained checks for `todayStr()`, `DF().mdate`, and `footZone()` (no-QR centered, QR gap). The stale English-date expectations noted in section 15 were corrected to the approved format (`10 December 2026`); the format itself did not change.
+- Verification after deploy: `?test=1`, live preview with QR on (short message, long Arabic message, long English message), QR off centered, vertical and horizontal sizes, a downloaded PNG, and date default/edit/reset checks.
