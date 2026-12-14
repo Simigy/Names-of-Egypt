@@ -319,3 +319,10 @@ git status --short
 - Date: new `todayStr()` returns the device's current local date. `DF()` sets `mdate:todayStr()`, so Reset returns the optional date to today. After saved state is loaded, `S.mdate=todayStr()` runs, so an old saved date no longer comes back on load. Editing the date during a session stays until reload or Reset. `fmtDate()` is unchanged: Arabic `12 ديسمبر 2026`, English `12 December 2026`.
 - Tests: `?test=1` gained checks for `todayStr()`, `DF().mdate`, and `footZone()` (no-QR centered, QR gap). The stale English-date expectations noted in section 15 were corrected to the approved format (`10 December 2026`); the format itself did not change.
 - Verification after deploy: `?test=1`, live preview with QR on (short message, long Arabic message, long English message), QR off centered, vertical and horizontal sizes, a downloaded PNG, and date default/edit/reset checks.
+
+## 17. Section labels on every card (14 December 2026)
+
+- Root cause of the missing labels: `drawCard` enabled labels only for Classic/Double-frame (`lab0`) and then only when the fixed height was at least 900, so Clean and Hieroglyphs-only cards (including the A4 Clean screenshot) and small fixed sizes showed no Arabic/English/Coptic/Hieroglyphic titles at all.
+- Fix: `lab=true` unconditionally in `drawCard`, so preview, PNG/JPG/PDF downloads and batch ZIP cards all label every enabled row in every style and size. Label height was already counted in `tot`, so the A4 auto-fit loop and QR footer are unchanged.
+- Label rule (existing `t.o` wording): one variant shows the generic title only; both hieroglyph variants show Old/Modern detail, and both Coptic variants show Church/Phonetic detail (Arabic UI equivalents). Style names are now just Classic/Clean in both languages.
+- Verified in a Codespace preview: A4 Clean with both hieroglyph and both Coptic variants, single-variant generic labels, Hieroglyphs-only style, business-card height, Arabic UI labels, and a downloaded PNG. `node --check` and `git diff --check` pass. `?test=1` still throws/breaks the UI as before this change (pre-existing).
