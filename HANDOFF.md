@@ -341,3 +341,10 @@ git status --short
 - Wide banner: rows are laid out in two columns (three rows per column) with a smaller QR/footer zone, so every row including Arabic stays inside the frame and the footer never covers a row. Folded card left panel uses the same distribution and QR cap, balancing it against the cover panel.
 - Label rule unchanged: every enabled row shows its title; generic title for a single variant, detail only when both variants show.
 
+## 20. Overall proportion scaling (15 December 2026)
+
+- Review feedback: on the silver business card the papyrus streak lines looked dirty/scratchy, the hieroglyphic frame was pale and thin, name text was tiny while the footer was larger than the name and the QR was tiny; on the Heba pendant the QR was huge and hieroglyphs/text were oversized relative to the card. Overall, elements must scale together: card size, hieroglyphs, Coptic, English, Arabic, labels, footer, frame and QR.
+- Fix: text auto-fit scale is capped by card width (Wc/720) so tall cards no longer get huge text; wide short cards (height/width below 0.75: landscape, business card, plaque, banner) use the two-column row layout so text is proportionate instead of tiny; label height/font and footer font scale down relative to row text; QR is capped at 7 percent of card width and 90 times the text scale (pendant/small cards included); papyrus texture lines are area-scaled (80-260 lines instead of a fixed 700) so silver/light backgrounds are not covered in scratchy lines; frame glyph opacity is raised for contrast.
+- Regenerate and re-review affected samples element by element before passing them.
+
+
