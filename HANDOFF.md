@@ -347,4 +347,9 @@ git status --short
 - Fix: text auto-fit scale is capped by card width (Wc/720) so tall cards no longer get huge text; wide short cards (height/width below 0.75: landscape, business card, plaque, banner) use the two-column row layout so text is proportionate instead of tiny; label height/font and footer font scale down relative to row text; QR is capped at 7 percent of card width and 90 times the text scale (pendant/small cards included); papyrus texture lines are area-scaled (80-260 lines instead of a fixed 700) so silver/light backgrounds are not covered in scratchy lines; frame glyph opacity is raised for contrast.
 - Regenerate and re-review affected samples element by element before passing them.
 
+## 21. Margin breathing room (15 December 2026)
+
+- Sherif noted names/labels were stuck to the margin on the Nevine custom-size silver card.
+- Fix: label inset increased (single column up to 14 percent of card width, capped 170px; two-column labels inset 4.5 percent from frame/centre) and top content margin increased to padding plus 4 percent of card width on all sizes, so text has clear breathing room from frame edges. Whole-card proportion rule from section 20 still applies.
+
 
