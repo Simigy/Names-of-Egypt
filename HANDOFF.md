@@ -333,3 +333,11 @@ git status --short
 - Audit: 67 preview renders checked (17 sizes, 4 styles at A4 and folded, 5 background colours x 2 finishes, label variants, QR/message short/long Arabic/English, date on/off, watermark, photo frames, orientation, dual/mirror/decoration). No overlaps or clipped footers found after the fix; short landscape sizes (business card/banner) remain inherently small text because six labelled rows plus QR/footer share the height.
 - Advertising samples in `samples/` (31 PNGs, sample name Mina, QR on, watermark off, max 1280px, quantized): 17 sizes in `samples/sizes/`, 4 styles in `samples/styles/`, 10 background/finish combinations in `samples/backgrounds/`. Verified combinations in the audit: 67; size x style x background/finish combinations available: 17 x 4 x 10 = 680 (not every combination individually rendered).
 - `?test=1` still throws/breaks the UI as before (pre-existing, untouched).
+
+## 19. Text layout distribution fix (15 December 2026)
+
+- Defects from the 17-size advertising sample review: rows clustered with a large empty lower area on tall sizes, tiny text/labels/footer on large print sizes, oversized QR on business card/plaque, and the wide banner overflowed the frame (English/Arabic clipped, footer covering the Coptic phonetic row).
+- Fix in the card renderer: the auto-fit grow loop now runs for every fixed-height size (not only exact-pixel sizes), remaining height is distributed as extra row spacing between the top frame and the footer/QR zone, label height/gap/label font/footer font scale with card width, row labels and footer use the main ink colour for contrast on every background, and QR size is capped relative to card width and the fitted text scale (and scaled up on large cards).
+- Wide banner: rows are laid out in two columns (three rows per column) with a smaller QR/footer zone, so every row including Arabic stays inside the frame and the footer never covers a row. Folded card left panel uses the same distribution and QR cap, balancing it against the cover panel.
+- Label rule unchanged: every enabled row shows its title; generic title for a single variant, detail only when both variants show.
+
