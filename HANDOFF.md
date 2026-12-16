@@ -378,3 +378,13 @@ Sherif compared the same name with and without cartouche: glyphs were too light 
 - End bar fully inside the frame: horizontal bar now spans b+h*.22 to b+h*.78 (was .14-.86, which crossed the curved frame edge near the rounded end); vertical bar a+w*.24 to a+w*.76; SVG bar y-rh*.32 to y+rh*.32. Clear gap from the last glyph kept (inset px*.18, side padding px*.48).
 - Kept: cartouche interior exactly the card background (SVG fill="none"), moderate frame weight, glyph auto-fit fully inside with safety margin, small natural QR frame.
 - Regenerated the same varied 17 size samples (same names/backgrounds/styles, QR on, cartouche on, watermark off, max 1280px, 256-colour). Each inspected individually with enlarged cartouche crops: moderate glyph weight, clear gaps between signs, end bar fully inside the frame with a clear gap, no glyph touching or crossing the frame, exact spelling. ZXing decoded 17/17 QRs to the WhatsApp order link naming that card. node --check and git diff --check pass. Pre-existing ?test=1 failures (section 18) unchanged.
+
+## 26. Footer baseline aligned with QR bottom (2026-12-16)
+
+The footer line sat at inconsistent heights relative to the QR (below QR level on wide cards, mid-QR on tall cards) because its y was a fixed offset from the card bottom (Hn-fb, fb 56-84 by style) while the QR bottom scales with card width/padding. Fixed in canvas and Merch SVG:
+
+- Canvas: brand footer baseline (textBaseline alphabetic for the brand line) is now exactly the QR modules bottom edge, brandY = qby+qpad+qsz, on every size/style/background. Date and message stack above it as before, so the whole footer block is bottom-aligned with the QR, with footZone keeping it clear of the QR horizontally and no clipping at the frame.
+- QR off: brandY uses the same formula with the would-be QR size/pad, so the footer stays centered at the identical bottom position.
+- Merch SVG (date/message footer, no brand line by design): footer block bottom baseline my = H-pad-qpad, exactly the QR modules bottom (qy+q), QR on or off.
+- Kept: cartouche interior = card background, moderate frame, one moderate glyph weight, comfortable spacing, end bar inside frame with gap, glyph auto-fit, QR small natural frame.
+- Regenerated the same varied 17 size samples (QR on, cartouche on, watermark off, max 1280px, 256-colour). Each inspected individually: footer baseline aligned with QR bottom, date above it, no overlap or clipping, proportion/margins fine, exact spelling. QR-off and message variants also rendered and checked. ZXing decoded 17/17 QRs to the WhatsApp order link naming that card. node --check and git diff --check pass. Pre-existing ?test=1 failures (section 18) unchanged.
