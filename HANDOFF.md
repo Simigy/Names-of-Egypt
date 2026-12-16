@@ -430,3 +430,17 @@ Explicit scan limit at the fixed 20%: business card, pendant and plaque-horizont
 | banner (Ibrahim) | 1920x640 | 640 | 127 | 19.84 | 3.54 | 3.54 |
 
 Box 19.69-20.03% and margins 3.05-3.54% on every card: equal within 1-2px rounding/anti-aliasing of the downscaled PNGs (design values exactly 20% and 3.2%). jsQR decoded 17/17 sample QRs to the WhatsApp order link naming that card. Dalia A5, Reem folded, business and banner inspected visually: margin balanced, footer baseline aligned with QR bottom, clear of the frame. node --check on extracted JS clean. Pre-existing ?test=1 failures (share coptic, svg date rtl) unchanged from HEAD.
+
+## 29. Arabic corrections, cartouche on, print QR minimum (2026-12-16)
+
+Sherif approved all three together. The varied 17 samples in `samples/sizes/` were regenerated at the same dimensions, backgrounds and frames, QR on, cartouche on, watermark off. Do not publish the tool and do not share its URL.
+
+1. Arabic spelling corrections, exactly as Sherif wrote them (do not "correct" them back): Jackleen (A4 print) جاكلين; Heba (pendant) هبه; Sarah (Instagram) سارة; Antonios (A4 cover) انطونيوس; Marina (portrait) مارينا. Verified visually on the regenerated PNGs. The other samples keep their previous Arabic.
+
+2. Cartouche is ON around the hieroglyphs on all 17 samples (it was off in the previous set). Every cartouche was inspected enlarged: all glyphs are fully inside the oval with a safety margin and the end bar is inside the frame with a gap, so no auto-fit change was needed and no glyph pokes outside.
+
+3. Screen vs print QR percentage (Sherif's idea), implemented in the tool itself in `index.html`: `PRE` size definitions now carry a fourth value, the true physical panel short side in mm for print sizes (folded card = one panel, 148.5mm); screen sizes omit it. `LAYOUT_PCT.qrPrintMinMm` is 15 and `qrGeom(S)` uses `pct = max(.20, 15/panelShortMm)` for print sizes and the fixed .20 for screen sizes. The margin stays 3.2% of panel short side, the footer baseline stays aligned with the QR bottom, and both the canvas render and the Merch SVG export go through `qrGeom`, so both get the print percentage.
+
+Print sizes checked against their physical panel short side: business card `bc`, pendant `pl` and plaque horizontal `plh` have a 50mm panel short side, so 20% printed at only ~10mm; they now use 30% and the printed QR box is 15.0mm. Every other print size already clears 15mm at 20% and is unchanged: banner `bn` 100mm panel -> 20.0mm QR, greeting `c57` 127mm -> 25.4mm, A5 148mm -> 29.6mm, folded panel 148.5mm -> 29.7mm, A4 cover and A4 print 210mm -> 42.0mm. Screen sizes keep the fixed 20% box / 3.2% margin from 40fc843.
+
+Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of panel short side on business card / pendant / plaque and 19.8-20.1% on all other 14 samples; the code margin is unchanged at 3.2% (the larger outer margin measured on the PNGs includes the frame inset). Every QR was test-scanned (zxing) and decodes to the WhatsApp order link naming that card. Selftests added for qrGeom print bc/pl/plh 30%, print bn 20%, screen sq 20% and margin unchanged; the full selftest passes on load. Merch SVG export was checked for a print size and a screen size and follows the same qrGeom percentage.
