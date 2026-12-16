@@ -398,3 +398,35 @@ QR: size base .135m on every card; margin from right/bottom card edges .065m (sa
 Lesson: early layout formulas run before Hn is defined; they must use Hl||Wc*1.3 for height. Using Hn there gave NaN layout and downloads hung with no page error.
 
 Same varied 17 samples regenerated (QR on, cartouche on, watermark off, max 1280px, 256-colour PNG). Mina auto is now 969x1280 because proportional padding changes the auto aspect. Each sample inspected individually plus enlarged footer/corner crop sheets: QR margin consistent and visible (Dalia A5 no longer too wide, Reem folded no longer too tight), label inset consistent, row spacing even, footer font proportional and baseline-aligned with QR bottom, no clipping. ZXing decoded 17/17 QRs to the WhatsApp order link naming each card. node --check and git diff --check clean. Pre-existing ?test=1 failures (section 18) unchanged.
+
+## 28. QR margin/size truly fixed-percentage (2026-12-16)
+
+Sherif re-checked the v5 samples and was right: margins were still inconsistent. Root cause: section 27 made margin 6.5% of short side from the card EDGE, but the deco band was fixed px (o=11, th=38, scaled .72 when Hl<900) and frame insets differ by style, so margin from the inner frame varied (folded/wallpaper footer touched the band; business QR was ~29% of short side vs ~20% on A5). QR size also had height/width clamps and an overflow shrink.
+
+Fix: one LAYOUT_PCT table in index.html, everything a fixed percentage of panel short side Sshort=min(panelW, Hl||panelW*1.3) (folded: left panel): QR white box 20% (modules 18%, quiet pad 1% each side), QR margin 3.2% from the INNER frame edge (frameInnerInset: deco band 4.9%, style c 2.39%, f 3.6%, n 3.2%, open 0), label inset 6.5%, row gap 3%, label font 2.8%, footer brand font 2.4%, date font 2.0%. Chosen visually on A5/folded/business/banner: 3.2% margin and 20% box look balanced on all. decoBand now scales bs=min(bw,bh)/1000 (o=1.1%S, th=3.8%S, inner inset 4.9%S on every size). No QR size clamps/shrink, no footer/date shrink-to-fit or px floors. Footer brand baseline = QR white-box bottom; gap to bottom frame is the 3.2% margin minus descenders, so it never sticks (Reem folded fixed). Merch SVG uses the same qrGeom (box 20%, margin 3.2% from its inner frame rect at 1.35*pad). In-page tests added for qrGeom/frameInnerInset; footZone gap is now proportional to P.
+
+Explicit scan limit at the fixed 20%: business card, pendant and plaque-horizontal have a 50mm short side, so the QR box is 10mm printed at true size - borderline for phone scanning in print. Reported, not silently deviated from; all other sizes are at least 15mm. Banner sample kept at 1920px wide because at 1280px its QR box is only 84px and decoders fail on the downscaled sample (actual export 3543px, box 236px, decodes).
+
+17 samples regenerated (same names/sizes, QR on, watermark off, max 1280px except banner 1920px). Measured from the PNGs (white-box detection; margin from inner frame; % of short side, folded = left panel):
+
+| sample | PNG | short | box px | box % | right margin % | bottom margin % |
+|---|---|---|---|---|---|---|
+| auto (Mina) | 1039x1280 | 1039 | 207 | 19.92 | 3.28 | 3.28 |
+| square-post (Mariam) | 1080x1080 | 1080 | 216 | 20.00 | 3.28 | 3.28 |
+| story (Youssef) | 720x1280 | 720 | 143 | 19.86 | 3.29 | 3.29 |
+| instagram-post (Sarah) | 1024x1280 | 1024 | 204 | 19.92 | 3.27 | 3.27 |
+| wallpaper (Kyrillos) | 591x1280 | 591 | 117 | 19.80 | 3.39 | 3.39 |
+| portrait-769x1280 (Marina) | 769x1280 | 769 | 154 | 20.03 | 3.30 | 3.30 |
+| landscape-1280x769 (George) | 1280x769 | 769 | 154 | 20.03 | 3.29 | 3.29 |
+| custom (Nevine) | 769x1280 | 769 | 154 | 20.03 | 3.20 | 3.20 |
+| greeting-card-5x7 (Botros) | 913x1280 | 913 | 181 | 19.82 | 3.31 | 3.31 |
+| a5 (Dalia, teal) | 902x1280 | 902 | 179 | 19.84 | 3.34 | 3.34 |
+| a4-cover (Antonios) | 905x1280 | 905 | 180 | 19.89 | 3.28 | 3.28 |
+| a4-print (Jackleen) | 905x1280 | 905 | 180 | 19.89 | 3.25 | 3.25 |
+| business-card (Mark) | 1063x591 | 591 | 117 | 19.80 | 3.22 | 3.22 |
+| pendant (Heba) | 591x1181 | 591 | 117 | 19.80 | 3.40 | 3.40 |
+| plaque-horizontal (Shenouda) | 1181x591 | 591 | 118 | 19.97 | 3.05 | 3.22 |
+| folded-card (Reem, burgundy) | 1280x905 | 640 (panel) | 126 | 19.69 | 3.22 | 3.07 |
+| banner (Ibrahim) | 1920x640 | 640 | 127 | 19.84 | 3.54 | 3.54 |
+
+Box 19.69-20.03% and margins 3.05-3.54% on every card: equal within 1-2px rounding/anti-aliasing of the downscaled PNGs (design values exactly 20% and 3.2%). jsQR decoded 17/17 sample QRs to the WhatsApp order link naming that card. Dalia A5, Reem folded, business and banner inspected visually: margin balanced, footer baseline aligned with QR bottom, clear of the frame. node --check on extracted JS clean. Pre-existing ?test=1 failures (share coptic, svg date rtl) unchanged from HEAD.
