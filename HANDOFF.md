@@ -498,3 +498,8 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 
 - Photo-frame overlap fix (2026-12-17, Sherif): reserved photo height allowed only 14px below centre+radius while egyptian/coptic frames extend ~46/37px below (ring 48px), so frame edges intruded into the first name row. Reserved bottom allowance is now per style (egyptian 70, ring 72, coptic 62, none 32 = frame extent + ~24px gap) and the photo centre is placed exactly at y+pTop instead of max(y+110,P+pTop). Regenerated 23-photo-egyptian, 24-photo-ring, 25-photo-coptic and contact-4/5; verified enlarged no overlap/crowding of rows, labels or footer.
 - QR measurement on 14-qr-on (1080x1080): white QR box 216x216px = 20.0% of the short side, at x/y 803-1018; inner frame line at 1054, so margins from QR box to right and bottom inner frame are 35px = 3.2% each.
+
+## Side labels and Egyptian frame (2026-12-17)
+- Cause: side labels were shrunk only against the full content width (MW), not their reserved label column, and started at P+6.5% of the short side, so Modern hieroglyphs intruded into the cartouche row. Fix: LAYOUT_PCT.labelEdge=.025 moves labels toward the edge; long multi-word labels wrap to two balanced lines (Modern/Old over hieroglyphs, Coptic over (Church)/(Phonetic), and the Arabic equivalents), shrink to fit the reserved label zone, and are centred on the row centre.
+- Egyptian photo frame: ray/ring offsets and line widths were fixed pixels and ray bases sat outside the dark ring, so triangles looked detached and did not scale with photo radius. Fix: offsets scale with u=r/150 (same size at r=150), rays are drawn first with bases under the gold ring, then the rings are drawn over the bases.
+
