@@ -480,4 +480,10 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 - Wiring: `efFamily()` returns `"Source Serif 4",Georgia,serif`; canvas `F()` and Merch `ff` already go through `efFamily()`/`boldW('e')`; `merchFont('e')` now measures with `efFamily()` instead of hardcoded Cinzel; `embeddedFontCss()` filter now embeds Source Serif 4 in Merch SVG; `document.fonts.load` 600/700 added in both `svgBlob()` and `render()`; on-page English preview card now follows `efFamily()`/`boldW('e')`. Self-test checks efFamily/merchFont for `source`. README font lists/credits updated.
 - Verify enlarged: Ibrahim beside Arabic, Source Serif 4 B off vs on, and heaviness between Cinzel and Times (Times B off resolves to its 700 face, Cinzel is wide caps; Source Serif 600 is the calmer middle).
 
+## 2026-12-17 New defaults: Source Serif 4, labels bold, names non-bold
+- Sherif's decision: Source Serif 4 (ef:'source') is now the DEFAULT English font (was Cinzel); labels bold ON by default (fbd:{lab:1}); all name rows (hieroglyphs, Coptic, English, Arabic) bold OFF by default. Cinzel remains available in the picker.
+- isBold(g): an unset group defaults to bold only for lab, non-bold for every name group; an explicitly saved 0/1 is respected, so saved user choices (font and per-row bold, including labels turned off) are untouched. boldW(g) now goes through isBold(g), so canvas labels render 700 and Merch SVG name rows keep their non-bold weights (English 600, Arabic 500, hieroglyph/Coptic 400) unless the user turned B on.
+- Reset behaviour: per-row reset clears that row's saved bold, returning labels to bold and name rows to non-bold; the English-font picker and efFamily() fallbacks now resolve to Source Serif 4 instead of Cinzel, and the .en CSS default matches.
+- Verify enlarged: Ibrahim with no saved settings (or after reset) - English in Source Serif 4 non-bold, labels bold, hieroglyph/Coptic/Arabic non-bold; then confirm a saved Cinzel / labels-off choice still loads as saved.
+
 
