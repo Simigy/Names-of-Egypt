@@ -475,4 +475,9 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 - Fix: Noto Naskh Arabic now loads 400;500;700 and Arabic B off is explicit 500 (same look Sherif chose, honest weight), B on 700. Arial/Georgia English now use metric-compatible Arimo/Gelasio webfonts loaded at 600;700, so they have a true 600. For fonts still lacking 600 (Courier New, Times) and to make Arabic 500->700 unmistakable, English/Arabic rows get a same-colour stroke of 0.03em only when B is on (canvas strokeText; Merch SVG stroke-width 0.03em instead of 0.012em). B-off rendering is unchanged.
 - Defaults unchanged: bold off everywhere, English non-bold 600, Arabic non-bold 500. Message-font Arial has no B toggle (fixed 600) and was left as-is.
 
+## 2026-12-17 Source Serif 4 middle-weight English font
+- Added ONE English-name option `Source Serif 4` (value `source`, second after Cinzel in `#ef`): mixed-case Times-like serif loaded from Google Fonts at 500;600;700, so English B off uses its true 600 middle weight and B on 700 plus the existing 0.03em same-colour stroke (canvas strokeText; Merch SVG stroke-width). No default/saved-setting change: Cinzel remains default and existing values are untouched.
+- Wiring: `efFamily()` returns `"Source Serif 4",Georgia,serif`; canvas `F()` and Merch `ff` already go through `efFamily()`/`boldW('e')`; `merchFont('e')` now measures with `efFamily()` instead of hardcoded Cinzel; `embeddedFontCss()` filter now embeds Source Serif 4 in Merch SVG; `document.fonts.load` 600/700 added in both `svgBlob()` and `render()`; on-page English preview card now follows `efFamily()`/`boldW('e')`. Self-test checks efFamily/merchFont for `source`. README font lists/credits updated.
+- Verify enlarged: Ibrahim beside Arabic, Source Serif 4 B off vs on, and heaviness between Cinzel and Times (Times B off resolves to its 700 face, Cinzel is wide caps; Source Serif 600 is the calmer middle).
+
 

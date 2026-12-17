@@ -18,7 +18,7 @@ on a canvas card you can download, print or share. No server, no account, no tra
 - رسالة/إهداء اختياري + تاريخ اختياري + تحكم في خط/حجم الرسالة.
 - أربع بطاقات عرض + خيارات: رأسي/أفقي، خرطوش، قراءة من اليسار، صيغ القاموس، واختيار تهجئة للأسماء المعروفة.
 - خلفيات: بردي، ذهبي، فضي، لازوردي، لون مخصص، أو صورة خاصة.
-- خط للاسم الإنجليزي (Cinzel/Georgia/Times/Arial/Courier) مع الحفاظ على خطوط الهيروغليفية/القبطية/العربية.
+- خط للاسم الإنجليزي (Cinzel/Source Serif 4/Georgia/Times/Arial/Courier) مع الحفاظ على خطوط الهيروغليفية/القبطية/العربية.
 - صورة شخصية اختيارية بأربعة إطارات (مصري، حلقة هيروغليفية، قبطي).
 - تصدير PNG / PNG شفاف / **Merch SVG متجهي** / JPG / PDF، حزمة ZIP بأربعة مقاسات، ودفعة أسماء (Batch ZIP) بنفس الإعدادات.
 - سجل محلي للأسماء الحديثة (آخر 12) مع استرجاع الاسم+الستايل أو الاسم فقط، وزر عشوائي للستايل.
@@ -32,7 +32,7 @@ on a canvas card you can download, print or share. No server, no account, no tra
 - Optional message/dedication + optional date, with message font/size controls.
 - Four display cards and controls: vertical/horizontal, cartouche, left-to-right, dictionary forms, and known spelling variants.
 - Backgrounds: papyrus, gold, silver, lapis lazuli, custom color, or a custom image.
-- English-name font choices (Cinzel/Georgia/Times/Arial/Courier) without changing hieroglyphic/Coptic/Arabic fonts.
+- English-name font choices (Cinzel/Source Serif 4/Georgia/Times/Arial/Courier) without changing hieroglyphic/Coptic/Arabic fonts.
 - Optional personal portrait with four frame styles (Egyptian, hieroglyphic ring, Coptic).
 - Export PNG / transparent PNG / **vector merch SVG** / JPG / PDF, a ZIP bundle in four sizes, and batch ZIP generation with current settings.
 - Local recent-names history (last 12) with restore name+style or name-only, plus a Random style button.
@@ -195,7 +195,7 @@ python -m http.server 8765
 مكونات خارجية (عبر CDN) بتراخيصها:
 
 - jsPDF — MIT · JSZip — MIT · qrcodejs — MIT
-- خطوط Google Fonts: Cinzel, Noto Naskh Arabic, Noto Sans Coptic, Noto Sans Egyptian Hieroglyphs — SIL OFL
+- خطوط Google Fonts: Cinzel, Source Serif 4, Noto Naskh Arabic, Noto Sans Coptic, Noto Sans Egyptian Hieroglyphs — SIL OFL
 
 ## المساهمة · Contributing
 
