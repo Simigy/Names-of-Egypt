@@ -510,3 +510,10 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 - A/B verdict pending, do not move to card 3: 30A hieroglyphs-only WITH title+date (09); 30B/28 NEW pure glyphs no title/date/footer; 30-AB-side-by-side; 31 enlarged cartouche crop of 13.
 - Spacing: _availH bottom reserve 7pct to 13pct short side, QR-top gap 2pct to 4.5pct; QR box stays 20pct, margin 3.2pct to inner frame. Regenerated 09/13/14/23, new 28/29/30/31.
 - Font defaults blanking cause: LASTDEF started 0, setDefs only filled layout-present groups, hidden rows blank/dash varying with toggles. Fix seed base defaults + fill missing groups scaled from visible rows. Verified reload and hieroglyphs-only all five: 30/78.8/61.9/58.2/67.5.
+
+## 2026-12-18 Card 3 review: story Youssef (1080x1920)
+- Sherif approved starting card 3. Cards 1 (auto/Mina) and 2 (square/Mariam) accepted. Do not move to card 4.
+- Generated full 01-27 option matrix in samples/review-story-youssef/ (same variants as card 2: backgrounds/colours incl. pure, styles/frames, cartouche, QR, watermark, labels side/above/hidden/hidden-above, 4/5-modern/5-coptic2/6/3-no-arabic rows, photo egyptian/ring/coptic/none, Cinzel font override) plus contact-1..5.jpg. Base: papyrus classic, labels side, 4 rows, date 18 Dec 2026, no photo/QR/cartouche/watermark.
+- Reviewed each contact sheet and enlarged base/cartouche/label crops against spec: proportional layout, QR 20% short side with 3.2% margin, footer baseline aligned with QR bottom, Names of Egypt footer present on all, row titles/date optional, cartouche interior exactly card background, medium frame, end bar fixed gap not protruding, Source Serif 4 English, labels bold, names non-bold, five font defaults showing.
+- Generation fix in same round (no index.html change needed): checkbox/radio toggles must be clicked (not set) and portrait re-uploaded after consent toggle, otherwise labels/photo variants silently kept previous state. Regenerated full matrix after fix; photo now present in 23-26, labels differ in 16-18.
+- Awaiting Sherif verdict on card 3. Stop after card 3.
