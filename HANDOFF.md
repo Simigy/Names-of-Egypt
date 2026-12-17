@@ -487,3 +487,11 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 - Verify enlarged: Ibrahim with no saved settings (or after reset) - English in Source Serif 4 non-bold, labels bold, hieroglyph/Coptic/Arabic non-bold; then confirm a saved Cinzel / labels-off choice still loads as saved.
 
 
+
+## Card-by-card review — card 2: square-post, Mariam (2026-12-17)
+
+- Matrix: samples/review-square-mariam/ — 27 captures at 1080x1080 (01 base papyrus/classic through 27 font-override), plus contact-1.jpg to contact-5.jpg. Parallel to card 1 (review-auto-mina), with photo variants expanded to egyptian/ring/coptic/none (23-26) and 22 renamed rows-3-no-arabic (base is 4 rows). All captures distinct hashes; gold/silver/lapis/papyrus/custom (#7a2e6d) backgrounds are clearly distinct, including pure finishes.
+- Reviewed enlarged: proportions/margins/centring, side vs above vs hidden labels, 4/5/6 rows, cartouche on, QR on, watermark on, styles/frames, photo on/off. No clipping or overlap; Modern hieroglyphs side label is tight against the glyph row at 6 rows but does not overlap.
+- Defect found and fixed: English name row looked bold despite non-bold default — Source Serif 4 (and Cinzel/Arimo/Gelasio) were loaded without weight 400, and render preloads only requested 600. Added 400 to the Google Fonts request and 400 preloads for Cinzel/Source Serif 4 in both render paths. Verified canvas text widths differ by weight (400:215, 500:219, 600:220, 700:224 for Mariam at 58px) and regenerated the matrix after the fix.
+- Notes for Sherif (not changed): hieroglyphs-only style still shows the Hieroglyphs side label and date/footer; cartouche oval is very wide with small glyphs; QR is large and footer shifts left when QR is on; Coptic church form reads MAPIA while phonetic reads MAPIAM (dictionary form).
+- STOP after card 2 for Sherif review. Next card in varied set is story (Youssef) only on his go-ahead.
