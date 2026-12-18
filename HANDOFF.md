@@ -517,3 +517,7 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 - Reviewed each contact sheet and enlarged base/cartouche/label crops against spec: proportional layout, QR 20% short side with 3.2% margin, footer baseline aligned with QR bottom, Names of Egypt footer present on all, row titles/date optional, cartouche interior exactly card background, medium frame, end bar fixed gap not protruding, Source Serif 4 English, labels bold, names non-bold, five font defaults showing.
 - Generation fix in same round (no index.html change needed): checkbox/radio toggles must be clicked (not set) and portrait re-uploaded after consent toggle, otherwise labels/photo variants silently kept previous state. Regenerated full matrix after fix; photo now present in 23-26, labels differ in 16-18.
 - Awaiting Sherif verdict on card 3. Stop after card 3.
+## 2026-12-18 Date default fix + card 4 start
+- Card 3 (story Youssef) accepted by Sherif; card 4 approved: Sarah, Instagram 1080x1350, same 01-27 matrix.
+- Date defect cause: applySnap restored the history snapshot mdate (yesterday) with no reset; also a page left open across midnight kept its load date. todayStr itself is local device date (not UTC).
+- Fix: mdateManual flag set only when Sherif edits the date field; refreshDate() resets mdate to device today at every render() and after history restore unless manually set, so manual future dates (e.g. birthday) still work.
