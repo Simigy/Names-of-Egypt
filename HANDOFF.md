@@ -521,3 +521,6 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 - Card 3 (story Youssef) accepted by Sherif; card 4 approved: Sarah, Instagram 1080x1350, same 01-27 matrix.
 - Date defect cause: applySnap restored the history snapshot mdate (yesterday) with no reset; also a page left open across midnight kept its load date. todayStr itself is local device date (not UTC).
 - Fix: mdateManual flag set only when Sherif edits the date field; refreshDate() resets mdate to device today at every render() and after history restore unless manually set, so manual future dates (e.g. birthday) still work.
+
+- Sarah Arabic confirmed by Sherif: سارة (not سره). Added dictionary entry ['سارة','sarah sara','ⲤⲀⲢⲀ','Sarah'] so Sarah/Sara render سارة with Coptic ⲤⲀⲢⲀ.
+
