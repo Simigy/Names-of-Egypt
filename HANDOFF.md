@@ -554,3 +554,9 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 - 4 Name size: growth cap is now proportional to the short side (Sshort/720*1.12) instead of card width, so wide/banner/business names are no longer oversized.
 - Verified enlarged with labelled BEFORE/AFTER previews: lone wide 1280x769; all rows wide, business, plaque, pendant, portrait; photo+QR business; lone square, banner 3:1, business, story. JS syntax checked; no console errors in the check run.
 - Not published beyond the normal commit/push to main.
+
+## 2026-12-20 Names layout follow-up
+- Photo/QR: side portrait is proportionally scaled so its outer diameter equals the QR box; top and bottom levels match the QR box exactly (verified enlarged on wide 1280x769, photo + QR + Modern + cartouche).
+- Uniform label margin: every label block is bottom-anchored with a fixed margin (1.2% of short side) under it - to the content in two-column/labH mode and to the row bottom in single-column mode, including Modern Hieroglyphs cartouche and card 3 (story 1080x1920) Hieroglyphs. Label font is capped to fit the label band in two-column mode.
+- Hieroglyphs: on narrow single-column cards (width <= height) Old/Modern hieroglyph rows wrap to two lines at a clearly visible size (fit target 1.55x row width, each word within row width) instead of shrinking to one tiny line; wide two-column cards stay one line. Cartouche line step/section height raised to 1.95 so two cartouche lines do not overlap.
+- Verified enlarged in Codespace preview with fresh defaults, Mina Mohsen Ibrahim, Modern + cartouche + QR + photo: story (card 3) and wide. After images downloaded (story + wide). Test harness/pretty/test photo removed before commit. No tool URL shared, nothing published beyond the normal push to main.
