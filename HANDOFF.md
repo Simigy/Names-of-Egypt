@@ -546,3 +546,11 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 - QR and photo: the corner portrait is now drawn on all wide two-column sizes (previously only the business card; other wide sizes omitted it), scaled with the short side, bottom-left opposite the QR code. The available content height reserves the larger of the QR strip and the photo strip plus margin, so content does not overlap either. Verified with QR + Egyptian-frame portrait at 1280x769, business card, plaque and banner: no overlap in any of them.
 - Verified previews/downloads (Mina Mohsen Ibrahim unless noted): one-line and wrapped modes at 1280x769, six rows with cartouche, single name/row centred (Mina), and QR + photo at 1280x769. Six-row paired alignment and cartouche fit were checked visually.
 - Note: one-line three-word names remain comparatively small in half-width columns because the hieroglyph line is the width constraint and all scripts now scale with it; rows are distributed and centred to use the height.
+
+## 2026-12-19 — Four Names card defects fixed (Sherif approved)
+- 1 Lone name row: label stays at the left margin; the name itself is centred in the card (no label+name group centring, no label-column reserve for a lone row).
+- 2 Cartouche/labels/baseline/small cards: cartouche padding increased (pd .48px->.62px, height 1.42px->1.66px, glyphs re-centred) for a clear gap; label height .04->.052 of short side for a uniform margin under every label; words of one name share one baseline (line-wide measure); opposite rows in two columns are centre-aligned against each other; scale shrink floor .3->.12 so text shrinks proportionally on small cards.
+- 3 Photo vs QR: side portrait bottom now aligns with the QR box bottom (Hn-qmg) instead of Hn-P.
+- 4 Name size: growth cap is now proportional to the short side (Sshort/720*1.12) instead of card width, so wide/banner/business names are no longer oversized.
+- Verified enlarged with labelled BEFORE/AFTER previews: lone wide 1280x769; all rows wide, business, plaque, pendant, portrait; photo+QR business; lone square, banner 3:1, business, story. JS syntax checked; no console errors in the check run.
+- Not published beyond the normal commit/push to main.
