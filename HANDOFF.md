@@ -598,3 +598,9 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 - Two-line scaling bug: side-portrait reserve used old photo size, crushing fs when photo+QR shown. Reserve now matches QR box when QR shown. Wide 1280x769 Mina Mohsen Ibrahim: hieroglyph default 30.5 two-line vs 20.0 one-line.
 - Cartouche two-line pitch 1.92px both orientations (vertical was 1.5px, below 1.70px box bottom = overlap); plain pitch 1.62px. Height factors match for lines>1 only; vertical one-line unchanged. Vertical 769x1280: 41 two-line vs 23 one-line.
 - No-cartouche grouping only: word gap = GAP+0.6*px for hieroglyph sections (layout, wrap, draw); cartouche spacing unchanged. Tested wide+vertical two-line plain, grouping clear.
+
+## Wide symmetry / Arabic / vertical spacing (2026-12-20)
+- Wide two-line: Old and Modern hieroglyph sections scaled to the smaller px in draw, so cartouche height and glyph size match.
+- Wide Arabic baseline pad -.027 -> -.039 of Sshort, aligning Arabic visually with paired Coptic row. Wide only (pad is in wide branch).
+- Vertical spacing: extra height distributed over rows-1 gaps with cap raised .09 -> .16 of Sshort, filling card; footer/QR unchanged, vertical one-line glyph sizing unchanged.
+- Verified enlarged wide 1280x769 with actual test photo + QR + two-line: photo clear of frame/borders, level with QR, same left margin as text. Vertical 769x1280 rows distributed, less empty space under Arabic.
