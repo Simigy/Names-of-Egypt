@@ -614,3 +614,6 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 - Deployed file byte-identical to main; Pages sends Cache-Control max-age=600 and meta no-cache is ignored for HTML, so refresh within 10 min can show old build. Added visible Build 2026-12-20-3 stamp and self cache-bust: page fetches itself no-store, compares BUILD, redirects to ?v=BUILD if newer.
 - Arabic-QR gap: distribution reserves extra 0.05*Sshort before QR/photo area; caps wide .25->.18, vertical .15->.12. Verified both orientations with photo+QR, clear gap.
 - Wide portrait frames shrunk: Egyptian sr .74, ring .46, Coptic .34 of outer radius; cross/ring clear of Coptic text and margins. Tested all frames wide with photo, vertical with photo.
+
+## Build stamp top (2026-12-20)
+- Pages status built, source main /, latest build commit matches main, deployed file byte-identical, Cache-Control max-age=600. Build bumped to 2026-12-20-4, stamp moved to top of page prominent; self cache-bust redirects to ?v=BUILD when newer.
