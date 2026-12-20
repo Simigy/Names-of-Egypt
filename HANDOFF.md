@@ -617,3 +617,7 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 
 ## Build stamp top (2026-12-20)
 - Pages status built, source main /, latest build commit matches main, deployed file byte-identical, Cache-Control max-age=600. Build bumped to 2026-12-20-4, stamp moved to top of page prominent; self cache-bust redirects to ?v=BUILD when newer.
+
+## Build 2026-12-20-5
+- Auto size + All names on one line: row spacing now distributes in the Auto branch (previously extra-space code only ran for fixed sizes), adding at least 1% of short side per row gap (about 3.9% with QR) to fill the card without growing it; Arabic keeps clear gap above message/QR.
+- Wide 1280x769 photo frames: photo circle enlarged (Egyptian .78, Hieroglyphic ring .70, Coptic .66 of outer radius, was .74/.46/.34); Coptic cross scaled down in wide (16/9, was 26/13) and hieroglyphic ring ornament scaled .62 in wide, so person is clearly visible, ornament balanced, clear of text/margins, level with QR. Tested all three frames enlarged with uploaded photo and Auto one-line with Sherif settings; images downloaded.
