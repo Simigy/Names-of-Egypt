@@ -608,3 +608,4 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 ## Deployed/cache + spacing cap (2026-12-20)
 - Deployed GitHub Pages file was byte-identical to main (cap .16, Arabic -.039 present); no service worker. Old spacing on refresh is browser HTTP cache or settings with little extra height (Auto size + photo + message + font overrides). Added Cache-Control no-cache meta to force revalidation.
 - Vertical distributed-spacing cap reduced .16 -> .15 of short side (1 percentage point, not 1px).
+- Wide portrait frame extents: ring sr .54 and Coptic sr .48 of outer radius (Egyptian .82) so ornaments stay inside margins, clear of text/decoration, level with QR. Tested wide with photo: Egyptian+Hiero decoration, ring+Coptic decoration, Coptic+Hiero decoration; vertical with photo shown.
