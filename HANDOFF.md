@@ -1,5 +1,7 @@
 # Names of Egypt — Project Handoff
 
+Build 2026-12-20-6: Wide ring photo enlarged, ornament scaled, QR-level. Auto two-row spacing distributed like one-line mode, no empty band under Arabic.
+
 آخر تحديث: 12 ديسمبر 2026 — إضافة اختيار تشطيب الخلفية: لون فوق بردي (الافتراضي) أو لون صافي بلا ألياف بردي
 المستودع: <https://github.com/Simigy/Names-of-Egypt>
 الموقع: <https://simigy.github.io/Names-of-Egypt/>
