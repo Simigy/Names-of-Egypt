@@ -1,5 +1,7 @@
 # Names of Egypt — Project Handoff
 
+Build 2026-12-20-11: Tall Auto one-line OFF spacing reduced: QR on Arabic Mina now clear above QR, QR off Arabic clear of footer/date. Old/Modern cartouche glyph size and height equalized in Auto (Old shrunk to Modern px). Wide two-column bottom reserve increased so Arabic/bottom row clear gap above Coptic cross frame/footer visibly larger; tested wide None/Hieroglyphic/Coptic frames and tall Auto QR on/off enlarged, downloaded images.
+
 Build 2026-12-20-10: Arabic shifted clear of QR in Auto two-rows. Wide ring photo enlarged, ornament scaled, QR-level. Auto two-row spacing distributed like one-line mode, no empty band under Arabic.
 
 آخر تحديث: 12 ديسمبر 2026 — إضافة اختيار تشطيب الخلفية: لون فوق بردي (الافتراضي) أو لون صافي بلا ألياف بردي
