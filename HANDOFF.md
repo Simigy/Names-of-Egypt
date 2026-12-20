@@ -604,3 +604,7 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 - Wide Arabic baseline pad -.027 -> -.039 of Sshort, aligning Arabic visually with paired Coptic row. Wide only (pad is in wide branch).
 - Vertical spacing: extra height distributed over rows-1 gaps with cap raised .09 -> .16 of Sshort, filling card; footer/QR unchanged, vertical one-line glyph sizing unchanged.
 - Verified enlarged wide 1280x769 with actual test photo + QR + two-line: photo clear of frame/borders, level with QR, same left margin as text. Vertical 769x1280 rows distributed, less empty space under Arabic.
+
+## Deployed/cache + spacing cap (2026-12-20)
+- Deployed GitHub Pages file was byte-identical to main (cap .16, Arabic -.039 present); no service worker. Old spacing on refresh is browser HTTP cache or settings with little extra height (Auto size + photo + message + font overrides). Added Cache-Control no-cache meta to force revalidation.
+- Vertical distributed-spacing cap reduced .16 -> .15 of short side (1 percentage point, not 1px).
