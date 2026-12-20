@@ -609,3 +609,8 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 - Deployed GitHub Pages file was byte-identical to main (cap .16, Arabic -.039 present); no service worker. Old spacing on refresh is browser HTTP cache or settings with little extra height (Auto size + photo + message + font overrides). Added Cache-Control no-cache meta to force revalidation.
 - Vertical distributed-spacing cap reduced .16 -> .15 of short side (1 percentage point, not 1px).
 - Wide portrait frame extents: ring sr .54 and Coptic sr .48 of outer radius (Egyptian .82) so ornaments stay inside margins, clear of text/decoration, level with QR. Tested wide with photo: Egyptian+Hiero decoration, ring+Coptic decoration, Coptic+Hiero decoration; vertical with photo shown.
+
+## Cache-bust / Arabic-QR gap / frame clearance (2026-12-20)
+- Deployed file byte-identical to main; Pages sends Cache-Control max-age=600 and meta no-cache is ignored for HTML, so refresh within 10 min can show old build. Added visible Build 2026-12-20-3 stamp and self cache-bust: page fetches itself no-store, compares BUILD, redirects to ?v=BUILD if newer.
+- Arabic-QR gap: distribution reserves extra 0.05*Sshort before QR/photo area; caps wide .25->.18, vertical .15->.12. Verified both orientations with photo+QR, clear gap.
+- Wide portrait frames shrunk: Egyptian sr .74, ring .46, Coptic .34 of outer radius; cross/ring clear of Coptic text and margins. Tested all frames wide with photo, vertical with photo.
