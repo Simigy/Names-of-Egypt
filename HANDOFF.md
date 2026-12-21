@@ -1,3 +1,9 @@
+## 2026-12-21 defect fixes
+- Date/footer: reserve date+message in availH and auto height (.095Sshort date). Footer centered full-card (W/2), wrap width symmetric capped before QR.
+- Large restored fonts: label px capped to reserved labH; content MW .88 safety, folded MW uses half panel.
+- Recent names deduped by normalized name+dual only (load + push), style/overlay no longer duplicate.
+- Tested enlarged: all 17 sizes + classic/clean/hiero-only/double styles, none/hiero/cross decorations, dual+large fonts+QR+message+date. Residual: custom/folded large-font side labels can still sit close to content.
+
 # Names of Egypt — Project Handoff
 
 Build 2026-12-21-01: option-matrix layout fixes (RTL labels/QR/footer/SVG/tall canvases) (labPx reserved height, no 40px width collapse, label scale balanced with layout; Labels 100 large, no overflow). Wide grow cap aspect-aware, per-section width shrink only (no all-font drag), hieroglyph wide multiplier; two-line glyphs visibly larger. Each-name-one-line overrides hieroglyph lines: syncs to One line, disables that select, clear EN/AR labels with explanation hint. Footer/date/message (canvas and SVG) centered on full card ignoring QR (footZone cx=W/2). Tested enlarged wide 1280x769 and tall 769x1280, downloaded images.
