@@ -1,4 +1,4 @@
-## 2026-12-21 defect fixes
+## 2026-12-21 shapes/messages check (Build 2026-12-21-16): checked Auto/short, Square/long-EN-XL, Story/long-AR, Wide 1280x769, Business, Banner, Folded, Pendant one by one enlarged with QR+date, downloaded each image. Defect: message silently truncated at 80 chars (maxlength + oninput slice + share slice) with no hint, although renderer wraps up to 4 lines and accepts 240. Fix: limit 160 everywhere, hint states 160 in EN/AR. Residual noted, not changed: hieroglyph glyphs look small/flattened in cartouches in one-line mode; large empty area on story/square/business/banner; footer sits left of full-card centre when QR is on. ## 2026-12-21 defect fixes
 - Date/footer: reserve date+message in availH and auto height (.095Sshort date). Footer centered full-card (W/2), wrap width symmetric capped before QR.
 - Large restored fonts: label px capped to reserved labH; content Mw .86 label-aware fit (MW→Mw: layout now uses the label-aware width, fixing final-letter clipping at the frame on the default card), folded MW uses half panel.
 - Recent names deduped by normalized name+dual only (load + push), style/overlay no longer duplicate.
