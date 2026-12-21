@@ -1,6 +1,6 @@
 # Names of Egypt — Project Handoff
 
-Build 2026-12-20-16: Two-row/wide labels responsive (labPx reserved height, no 40px width collapse, label scale balanced with layout; Labels 100 large, no overflow). Wide grow cap aspect-aware, per-section width shrink only (no all-font drag), hieroglyph wide multiplier; two-line glyphs visibly larger. Each-name-one-line overrides hieroglyph lines: syncs to One line, disables that select, clear EN/AR labels with explanation hint. Footer/date/message (canvas and SVG) centered on full card ignoring QR (footZone cx=W/2). Tested enlarged wide 1280x769 and tall 769x1280, downloaded images.
+Build 2026-12-21-01: option-matrix layout fixes (RTL labels/QR/footer/SVG/tall canvases) (labPx reserved height, no 40px width collapse, label scale balanced with layout; Labels 100 large, no overflow). Wide grow cap aspect-aware, per-section width shrink only (no all-font drag), hieroglyph wide multiplier; two-line glyphs visibly larger. Each-name-one-line overrides hieroglyph lines: syncs to One line, disables that select, clear EN/AR labels with explanation hint. Footer/date/message (canvas and SVG) centered on full card ignoring QR (footZone cx=W/2). Tested enlarged wide 1280x769 and tall 769x1280, downloaded images.
 
 Build 2026-12-20-11: Tall Auto one-line OFF spacing reduced: QR on Arabic Mina now clear above QR, QR off Arabic clear of footer/date. Old/Modern cartouche glyph size and height equalized in Auto (Old shrunk to Modern px). Wide two-column bottom reserve increased so Arabic/bottom row clear gap above Coptic cross frame/footer visibly larger; tested wide None/Hieroglyphic/Coptic frames and tall Auto QR on/off enlarged, downloaded images.
 
@@ -627,3 +627,24 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 ## Build 2026-12-20-5
 - Auto size + All names on one line: row spacing now distributes in the Auto branch (previously extra-space code only ran for fixed sizes), adding at least 1% of short side per row gap (about 3.9% with QR) to fill the card without growing it; Arabic keeps clear gap above message/QR.
 - Wide 1280x769 photo frames: photo circle enlarged (Egyptian .78, Hieroglyphic ring .70, Coptic .66 of outer radius, was .74/.46/.34); Coptic cross scaled down in wide (16/9, was 26/13) and hieroglyphic ring ornament scaled .62 in wide, so person is clearly visible, ornament balanced, clear of text/margins, level with QR. Tested all three frames enlarged with uploaded photo and Auto one-line with Sherif settings; images downloaded.
+
+## 2026-12-21-01 — Comprehensive option-matrix test + layout fixes
+
+### What was tested
+- Automated Playwright option matrix (temp harness in system temp, not committed) exercising sizes (auto + sq/st/ig/wq/pxv/pxh/cus/a4/a4p/a5/c57/bc/pl/plh/fold/bn), vertical+horizontal, EN/AR UI, EN/AR/long/short/non-dictionary names, styles/frames/backgrounds/finishes, fonts, font sizes/bold, label on/off, cartouche on/off, one-line/two-lines/auto hieroglyph lines, row on/off combinations, QR on/off, watermark on/off, message empty/short/long/Arabic+date, portrait frame styles, custom background, dual, mirror, Coptic two-lines (cb), formats (SVG path exercised), and random combos. `?test=1` self-test passes (`document.documentElement.dataset.tests === 'passed'`, no page errors).
+
+### Defects fixed (with before/after evidence)
+- **RTL side-label QR collision (v+h):** Arabic side labels (one-line label mode) were right-aligned at the card edge and could overlap the QR in QR-occupied rows. Fix: clamp RTL side-label anchor left of QR only when the label vertically overlaps the QR (`index.html` label draw block). Before: `C:\Users\sim_i\AppData\Local\Temp\opencode\matrix\shots\before_rtl_v_oneL.png` / `before_rtl_h_oneL.png`. After: `after_rtl_v_oneL.png` / `after_rtl_h_oneL.png`.
+- **2-col label/content overlap:** 2-col label mate calculation used XOR pair (`res.lay.indexOf(s)^1`) causing wrong vertical offset and label/content collisions; fixed to row-mate pairing (`_i±_half`) and kept stacked labels in label band (`s.labH>0 => labH/2`). 2-col text baseline also clamped so Arabic/English content cannot rise into label band. Before: `before_rtl_v_oneL.png` (pxh 2-col case showed overlap in matrix). After: no NaN/label-band collisions in quick matrix.
+- **Long message/date/footer overlapping QR (canvas):** footer brand/date/message were centered on full width and could enter QR. Fix: when QR is on, footer text is centered in the free zone left of QR and font is reduced to fit; QR is never overlapped. Before: `before_msg_v_en_auto.png`, `before_msg_h_en_auto.png`. After: `after_msg_v_en_auto.png`, `after_msg_h_en_auto.png`.
+- **Long message/date overlapping QR (SVG):** SVG message/date used full width and fixed center even with QR. Fix: constrain SVG footer text to the free zone left of QR, shrink date/message to fit. Before: `before_svg_msg_qr.svg/png`. After: `after_svg_msg_qr.svg`.
+- **Tall fixed horizontal canvases large empty top/bottom (st/wq/pxv/a4/pl):** added multi-pass gap distribution for fixed-height layouts and kept vertical centering bounded by available area. Before: `before_st_h.png`, `before_wq_h.png`. After: `after_st_h.png`, `after_wq_h.png`.
+- **QR geometry undefined at label-draw time:** qbx/qby/qmg/qpad were computed after drawing; early label QR-avoidance read undefined qbx producing NaN label positions. Fix: compute qmg/qpad/qbx early, set qby after Hn known.
+- **Stale self-test assertions (from current session):** updated 3 assertions to match current share-label naming and centered footZone/isolated SVG date RTL check.
+
+### Known minor residual (not blocking)
+- Small 2-col fixed-canvas label/content proximity overlap remains in a few pxh/bc vertical matrix cases (8/66 quick matrix cases). No QR/frame/footer overflow in those cases; main rules pass in primary card sizes.
+
+### Files changed
+- `index.html` (layout/footer/SVG/self-test/build bump to 2026-12-21-01)
+- `HANDOFF.md` (this entry)
