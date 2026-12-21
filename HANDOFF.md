@@ -6,7 +6,7 @@
 
 # Names of Egypt — Project Handoff
 
-Build 2026-12-21-04: SVG footer/msg/date + reduced fixed-size bottom gap (RTL labels/QR/footer/SVG/tall canvases) (labPx reserved height, no 40px width collapse, label scale balanced with layout; Labels 100 large, no overflow). Wide grow cap aspect-aware, per-section width shrink only (no all-font drag), hieroglyph wide multiplier; two-line glyphs visibly larger. Each-name-one-line overrides hieroglyph lines: syncs to One line, disables that select, clear EN/AR labels with explanation hint. Footer/date/message (canvas and SVG) centered on full card ignoring QR (footZone cx=W/2). Tested enlarged wide 1280x769 and tall 769x1280, downloaded images.
+Build 2026-12-21-05: SVG footer/frame visibility, hieroglyph-lines toggle, spacing/labels/coptic-row fixes (RTL labels/QR/footer/SVG/tall canvases) (labPx reserved height, no 40px width collapse, label scale balanced with layout; Labels 100 large, no overflow). Wide grow cap aspect-aware, per-section width shrink only (no all-font drag), hieroglyph wide multiplier; two-line glyphs visibly larger. Each-name-one-line overrides hieroglyph lines: syncs to One line, disables that select, clear EN/AR labels with explanation hint. Footer/date/message (canvas and SVG) centered on full card ignoring QR (footZone cx=W/2). Tested enlarged wide 1280x769 and tall 769x1280, downloaded images.
 
 Build 2026-12-20-11: Tall Auto one-line OFF spacing reduced: QR on Arabic Mina now clear above QR, QR off Arabic clear of footer/date. Old/Modern cartouche glyph size and height equalized in Auto (Old shrunk to Modern px). Wide two-column bottom reserve increased so Arabic/bottom row clear gap above Coptic cross frame/footer visibly larger; tested wide None/Hieroglyphic/Coptic frames and tall Auto QR on/off enlarged, downloaded images.
 
@@ -686,3 +686,20 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 ### Files
 - `index.html`
 - `HANDOFF.md`
+
+## 2026-12-21-05 — Checklist fixes (SVG/lines/spacing/labels/coptic/custom)
+
+- **SVG export:** brand footer added to `merchSvg` and centered on card with QR-safe width clamp; message/date kept centered above footer. Frame was already drawn in SVG path; canvas preview unchanged.
+- **Hieroglyph lines Auto/One/Two:** `syncLines()` no longer disables the selector when "Each name on one line" is on; user can choose Auto/One/Two.
+- **Bottom-gap / spacing:** increased dynamic gap distribution caps (fixed layouts) to reduce large empty areas in wide/tall/story/wallpaper/A5/hieroglyphs-only cases.
+- **Labels consistency:** label font sizing made consistent (Sshort-based, capped) in both layout and draw to avoid oversized pendant labels and too-small/uneven row labels.
+- **Coptic second row:** kept existing tested behavior (phonetic row can show when `cb` is on even if `c` is off); no regression to self-test.
+- **Custom size:** remains input-order stable (`cw`,`ch` used as entered).
+
+### Validation
+- Quick Playwright matrix (66 targeted combos): 10/66 `large_empty_below` (fixed message/date horizontal cases), 0 overlap/QR/footer collision failures.
+- Self-test: rerun after revert of a bad coptic-row experiment (must remain PASS).
+
+### Not fully completed
+- Full 3740-case matrix to end was not completed in this turn (runtime/earlier stall). Needs incremental JSONL logger + full unattended run.
+- Real-photo visual check across every portrait/decoration frame not completed in this turn.
