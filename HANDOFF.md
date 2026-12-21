@@ -1,6 +1,6 @@
 # Names of Egypt — Project Handoff
 
-Build 2026-12-21-01: option-matrix layout fixes (RTL labels/QR/footer/SVG/tall canvases) (labPx reserved height, no 40px width collapse, label scale balanced with layout; Labels 100 large, no overflow). Wide grow cap aspect-aware, per-section width shrink only (no all-font drag), hieroglyph wide multiplier; two-line glyphs visibly larger. Each-name-one-line overrides hieroglyph lines: syncs to One line, disables that select, clear EN/AR labels with explanation hint. Footer/date/message (canvas and SVG) centered on full card ignoring QR (footZone cx=W/2). Tested enlarged wide 1280x769 and tall 769x1280, downloaded images.
+Build 2026-12-21-03: footer/date/label/image collision fixes + dedupe recent names (RTL labels/QR/footer/SVG/tall canvases) (labPx reserved height, no 40px width collapse, label scale balanced with layout; Labels 100 large, no overflow). Wide grow cap aspect-aware, per-section width shrink only (no all-font drag), hieroglyph wide multiplier; two-line glyphs visibly larger. Each-name-one-line overrides hieroglyph lines: syncs to One line, disables that select, clear EN/AR labels with explanation hint. Footer/date/message (canvas and SVG) centered on full card ignoring QR (footZone cx=W/2). Tested enlarged wide 1280x769 and tall 769x1280, downloaded images.
 
 Build 2026-12-20-11: Tall Auto one-line OFF spacing reduced: QR on Arabic Mina now clear above QR, QR off Arabic clear of footer/date. Old/Modern cartouche glyph size and height equalized in Auto (Old shrunk to Modern px). Wide two-column bottom reserve increased so Arabic/bottom row clear gap above Coptic cross frame/footer visibly larger; tested wide None/Hieroglyphic/Coptic frames and tall Auto QR on/off enlarged, downloaded images.
 
@@ -648,3 +648,25 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 ### Files changed
 - `index.html` (layout/footer/SVG/self-test/build bump to 2026-12-21-01)
 - `HANDOFF.md` (this entry)
+
+## 2026-12-21-03 — Fixes for reported collisions (default/footer/labels/image/recent)
+
+### User-reported defects fixed
+- **Date/footer entering Arabic row (default settings):** added explicit auto-height footer clearance based on actual content bottom (`_contentBotEst`) plus footer/date/message need; fixed-height layouts now reserve date space in `_availH` so date/footer don't collide with content. Verified default AR+date (QR off/on) gives clear gap (Arabic bottom y~1814, date y~2031 in QR-on case).
+- **Large fonts restored from Recent names collide/wrap badly:** auto-fit minimum lowered (10/14) so manual/restore oversized fonts shrink to fit instead of overflowing; layout still respects effPx but fit loop enforces width.
+- **Footer/date/message centered on card itself (not space before QR), without entering QR:** footer center is card center (`Wc/2`); when QR exists, max width is symmetrically clamped to keep center on card while staying clear of QR. Same rule applied to SVG export message/date.
+- **2-col label/content overlap (pxh/bc vertical):** label band reserved (`y+=s.labH`) and 2-col hieroglyph drawing uses row-mate vertical offset; portrait side-mode disabled when left-side labels would conflict (`sidePort` guard). Targeted pxh/bc v+h AR/EN label-100 cases rechecked.
+- **Recent names duplicates:** `histKey`/load now dedupe by name (+dual) key; old duplicate entries are collapsed on load.
+- **Labels 100 with image must not enter image / image must shrink not disappear:** portrait top-reserve (`ph`) is kept for non-sidePort cases (min height), sidePort avoided for left-label layouts; image keeps drawing (`drawPort`) instead of disappearing.
+
+### Evidence (temp shots)
+- Before: `C:\Users\sim_i\AppData\Local\Temp\opencode\matrix\shots\before_def_ar_date_qron.png`, `before_msg_v_en_auto.png`, `before_rtl_v_oneL.png`, `before_st_h.png`.
+- After: `C:\Users\sim_i\AppData\Local\Temp\opencode\matrix\shots\after_def_ar_date_qron.png`, `after_msg_v_en_auto.png`, `after_rtl_v_oneL.png`, `after_st_h.png`, `after_pxh_v_lab100.png`, `after_bc_v_lab100.png`, `after_tall_lab100_img.png`, `after_wide_lab100_img_eg.png`.
+
+### Tests/checks
+- `?test=1` browser self-test: PASS (`document.documentElement.dataset.tests='passed'`, no page errors).
+- Quick Playwright matrix (66 targeted combos, QR/msg/rtl/2-col/sizes): 19/66 flagged as `large_empty_below` on some fixed message+date cases after conservative date reserve; 0 overlap/QR/footer-collision failures in that quick set.
+
+### Files changed
+- `index.html`
+- `HANDOFF.md`
