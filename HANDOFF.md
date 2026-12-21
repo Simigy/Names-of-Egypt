@@ -701,10 +701,11 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 - `?test=1` PASS (after c2/share-text/self-test fix) on 2026-12-21.
 - Quick Playwright matrix (66 targeted combos): 10/66 `large_empty_below` (fixed message/date horizontal cases), 0 overlap/QR/footer collision failures.
 
-### Matrix 3740 (completed run — 2026-12-21, Build 2026-12-21-05 code at 14f0ec8)
-- Command/log: `C:\Users\sim_i\AppData\Local\Temp\opencode\matrix\matrix.py` (incremental `failures.jsonl`/`progress.json`).
-- Result: **3740 configs finished**. Failing kinds/counts: `content_portrait_overlap=2662`, `out_of_frame=266`, `large_empty_below=78`, `content_overlap=19`, `cart_old_modern_h=17`, `content_footer_overlap=6`, `content_qr_overlap=2`, `cart_old_modern_px=1`, plus `out_of_card` and `large_empty_top` seen.
-- Notes: many `content_portrait_overlap` failures were recorded on configs with `port:0` (analyzer reported a portrait box in meta) — needs harness/app confirmation before treating all as visual regressions. Real-frame visual pass across every portrait/decoration frame still pending.
+### Matrix 3740 (completed runs — 2026-12-21)
+- Tool/log: `C:\Users\sim_i\AppData\Local\Temp\opencode\matrix\matrix.py` (`failures.jsonl`/`progress.json`/`failures.json`).
+- Run 1 (code at `14f0ec8`, Build 2026-12-21-05): **3740/3740 finished**. Kinds: `content_portrait_overlap=2662`, `out_of_frame=266`, `large_empty_below=78`, `content_overlap=19`, `cart_old_modern_h=17`, `content_footer_overlap=6`, `content_qr_overlap=2`, `cart_old_modern_px=1`, plus `out_of_card`/`large_empty_top`.
+- Run 2 (after `cced041` frame-inset/footer-reserve attempt, Build 2026-12-21-06): **3740/3740 finished** but regressed. `progress.json`: fails=1241, kinds `large_empty_below=602,out_of_frame=237,cart_old_modern_h=77,content_footer_overlap=10,content_qr_overlap=5,content_overlap=118,content_portrait_overlap=424,cart_old_modern_px=36,out_of_card=32,large_empty_top=6`. `failures.json` kind counts: `out_of_frame=3075, content_portrait_overlap=4154, large_empty_below=566, out_of_card=68, cart_old_modern_h=57, content_overlap=52, cart_old_modern_px=27, content_footer_overlap=18, content_qr_overlap=3, large_empty_top=6`.
+- Note: many `content_portrait_overlap` rows are on configs with `port:0` but analyzer saw a portrait box in meta; needs harness/app confirmation (possible false-positive or stale portrait state).
 
 ### Follow-up fix (Build 2026-12-21-06)
-- Added frame inset for decorated/simple borders and increased footer/date reserve to reduce out-of-frame/footer/QR collisions; `?test=1` PASS after fix. Full 3740 rerun after this follow-up was **not completed** yet.
+- Attempted frame inset + footer/date reserve. Frame inset regressed matrix (see Run 2) so frame-inset change was reverted; footer/date reserve kept. `?test=1` PASS after revert. Full 3740 rerun after revert not completed.
