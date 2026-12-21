@@ -689,17 +689,18 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 
 ## 2026-12-21-05 — Checklist fixes (SVG/lines/spacing/labels/coptic/custom)
 
-- **SVG export:** brand footer added to `merchSvg` and centered on card with QR-safe width clamp; message/date kept centered above footer. Frame was already drawn in SVG path; canvas preview unchanged.
+- **Commit:** `14f0ec8` (pushed to `origin/main`) — Build `2026-12-21-05`.
+- **SVG export:** brand footer added to `merchSvg` and centered on card with QR-safe width clamp; message/date kept centered above footer. Frame drawing exists in both canvas render (`decoBand`/strokeRect path) and SVG (`merchSvg` frame block).
 - **Hieroglyph lines Auto/One/Two:** `syncLines()` no longer disables the selector when "Each name on one line" is on; user can choose Auto/One/Two.
 - **Bottom-gap / spacing:** increased dynamic gap distribution caps (fixed layouts) to reduce large empty areas in wide/tall/story/wallpaper/A5/hieroglyphs-only cases.
 - **Labels consistency:** label font sizing made consistent (Sshort-based, capped) in both layout and draw to avoid oversized pendant labels and too-small/uneven row labels.
-- **Coptic second row:** kept existing tested behavior (phonetic row can show when `cb` is on even if `c` is off); no regression to self-test.
+- **Coptic off hides second row:** render/SVG/share-text now require main Coptic (`S.o.c`) before adding the second Coptic/phonetic row (`c2`). Self-test updated to assert c2 is hidden when Coptic is off.
 - **Custom size:** remains input-order stable (`cw`,`ch` used as entered).
 
 ### Validation
+- `?test=1` PASS (after c2/share-text/self-test fix) on 2026-12-21.
 - Quick Playwright matrix (66 targeted combos): 10/66 `large_empty_below` (fixed message/date horizontal cases), 0 overlap/QR/footer collision failures.
-- Self-test: rerun after revert of a bad coptic-row experiment (must remain PASS).
 
-### Not fully completed
-- Full 3740-case matrix to end was not completed in this turn (runtime/earlier stall). Needs incremental JSONL logger + full unattended run.
-- Real-photo visual check across every portrait/decoration frame not completed in this turn.
+### In progress / not fully completed
+- Full 3740-case matrix started in background with incremental `failures.jsonl` + `progress.json` (`C:\Users\sim_i\AppData\Local\Temp\opencode\matrix\`). Final end-to-end result still needs to be read from `progress.json`/`failures.json` after completion.
+- Real-photo visual check across every portrait/decoration frame: not fully completed (quick scripted attempt hit selector mismatch; needs manual/adjusted scripted pass).
