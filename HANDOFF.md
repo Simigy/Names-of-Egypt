@@ -750,4 +750,6 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 - Fixed 4 defects only: Arabic long-name frame/alignment in Auto (frame guard + multi-line height), long message with QR (QR-aware width/center, up to 4 lines, height reserve; canvas + SVG), hieroglyph one-line label spacing/empty (single-section label/gap/header trim, divide-by-zero gap fix), max 3 names per hieroglyph line (chunked all script lines + SVG, chunk-aware fit).
 - Build 09 matrix CI passed; visual checks found Arabic 2nd-line footer overlap + hieroglyph-only empty top, fixed in build 10. Re-test all options + downloads after deploy.
 - Next: wide/short layout scaling, rerun matrix, portrait real-photo + SVG enlarged pass.
-- Build 2026-12-21-08 pushed (67375a0); matrix CI on index change.
+- Build 2026-12-21-17: fixed collapsed hieroglyph font-size default (5.8) and explicit size shrinking to two rows (now wraps); Coptic/English/Arabic top-aligned under label like Old/Modern. Verify live at hieroglyph 75, all sections; matrix CI on index change.
+
+
