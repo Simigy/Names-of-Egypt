@@ -701,6 +701,10 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 - `?test=1` PASS (after c2/share-text/self-test fix) on 2026-12-21.
 - Quick Playwright matrix (66 targeted combos): 10/66 `large_empty_below` (fixed message/date horizontal cases), 0 overlap/QR/footer collision failures.
 
-### In progress / not fully completed
-- Full 3740-case matrix started in background with incremental `failures.jsonl` + `progress.json` (`C:\Users\sim_i\AppData\Local\Temp\opencode\matrix\`). Final end-to-end result still needs to be read from `progress.json`/`failures.json` after completion.
-- Real-photo visual check across every portrait/decoration frame: not fully completed (quick scripted attempt hit selector mismatch; needs manual/adjusted scripted pass).
+### Matrix 3740 (completed run — 2026-12-21, Build 2026-12-21-05 code at 14f0ec8)
+- Command/log: `C:\Users\sim_i\AppData\Local\Temp\opencode\matrix\matrix.py` (incremental `failures.jsonl`/`progress.json`).
+- Result: **3740 configs finished**. Failing kinds/counts: `content_portrait_overlap=2662`, `out_of_frame=266`, `large_empty_below=78`, `content_overlap=19`, `cart_old_modern_h=17`, `content_footer_overlap=6`, `content_qr_overlap=2`, `cart_old_modern_px=1`, plus `out_of_card` and `large_empty_top` seen.
+- Notes: many `content_portrait_overlap` failures were recorded on configs with `port:0` (analyzer reported a portrait box in meta) — needs harness/app confirmation before treating all as visual regressions. Real-frame visual pass across every portrait/decoration frame still pending.
+
+### Follow-up fix (Build 2026-12-21-06)
+- Added frame inset for decorated/simple borders and increased footer/date reserve to reduce out-of-frame/footer/QR collisions; `?test=1` PASS after fix. Full 3740 rerun after this follow-up was **not completed** yet.
