@@ -739,3 +739,10 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 ### Files touched in this session (code/handoff)
 - `index.html`
 - `HANDOFF.md`
+## Current status (stop point) — Build 2026-12-21-08
+- Added reproducible canvas-geometry matrix: tests/matrix.py + .github/workflows/matrix.yml. 868 configs: all 17 sizes x direction x frame x style; portrait e/p/c; option toggles on 8 sizes; 5 names incl. long Arabic oneL=0.
+- Harness classification fixes: frame-band ornaments excluded; portrait counted as body; overlap 20%; large_empty_top asymmetry/no-portrait. Earlier out_of_frame/overlap counts were mostly artifacts.
+- Latest CI matrix M7 (4911b10): TOTAL 868 BAD 138 only large_empty_top; zero out_of_card/out_of_frame/text_overlap/large_empty_below. Self-test passed.
+- Enlarged live tests: fold+eg+long Arabic one-line on/off; banner+co+QR+message. Remaining visual: wide/short cards squashed hieroglyphs + empty below; side labels close to wrapped rows fold/oneL=0.
+- Codespaces quota exhausted; continued via vscode.dev + Actions.
+- Next: wide/short layout scaling, rerun matrix, portrait real-photo + SVG enlarged pass.
