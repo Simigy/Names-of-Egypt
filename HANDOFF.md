@@ -746,7 +746,7 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 - Enlarged live tests: fold+eg+long Arabic one-line on/off; banner+co+QR+message. Remaining visual: wide/short cards squashed hieroglyphs + empty below; side labels close to wrapped rows fold/oneL=0.
 - Codespaces quota exhausted; continued via vscode.dev + Actions.
 
-## Current status (stop point) — Build 2026-12-21-12
+## Current status (stop point) — Build 2026-12-21-13
 - Fixed 4 defects only: Arabic long-name frame/alignment in Auto (frame guard + multi-line height), long message with QR (QR-aware width/center, up to 4 lines, height reserve; canvas + SVG), hieroglyph one-line label spacing/empty (single-section label/gap/header trim, divide-by-zero gap fix), max 3 names per hieroglyph line (chunked all script lines + SVG, chunk-aware fit).
 - Build 09 matrix CI passed; visual checks found Arabic 2nd-line footer overlap + hieroglyph-only empty top, fixed in build 10. Re-test all options + downloads after deploy.
 - Next: wide/short layout scaling, rerun matrix, portrait real-photo + SVG enlarged pass.
