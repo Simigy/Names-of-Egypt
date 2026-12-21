@@ -876,7 +876,7 @@ $('dc').onchange=function(){S.dc=this.checked?1:0;save();draw()};$('bg').onchang
 $('bgc').oninput=function(){S.bgc=this.value||'#ecd9a6';save();if(!$('pm').hidden)pvGo();draw()};
 $('bgcR').onclick=function(){$('bgc').value='#ecd9a6';S.bgc='#ecd9a6';save();if(!$('pm').hidden)pvGo();draw()};
 $('ef').onchange=function(){S.ef=this.value;save();if(!$('pm').hidden)pvGo();draw()};
-$('msg').oninput=function(){S.msg=this.value.slice(0,80);save();if(!$('pm').hidden)pvGo();draw()};
+$('msg').oninput=function(){S.msg=this.value.slice(0,160);save();if(!$('pm').hidden)pvGo();draw()};
 $('mdate').onchange=function(){mdateManual=true;S.mdate=this.value||'';save();if(!$('pm').hidden)pvGo();draw()};
 $('mf').onchange=function(){S.mf=this.value||'naskh';save();if(!$('pm').hidden)pvGo();draw()};
 $('ms').onchange=function(){S.ms=this.value||'m';save();if(!$('pm').hidden)pvGo();draw()};
