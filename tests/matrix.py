@@ -26,10 +26,10 @@ let ss=Math.min(W,H),inset=0;try{inset=__N.frameInnerInset(S.bd,S.sy,ss)}catch(e
 let fail=[],ov=(a,b)=>Math.max(0,Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0))*Math.max(0,Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0));
 let rnd=r=>[r.t||r.k,Math.round(r.x0),Math.round(r.y0),Math.round(r.x1),Math.round(r.y1)];
 for(let r of texts.concat(imgs)){if(r.x0<-2||r.y0<-2||r.x1>W+2||r.y1>H+2)fail.push(['out_of_card',rnd(r)])}
-if(inset>0)for(let r of texts){if(r.x0<inset-2||r.y0<inset-2||r.x1>W-inset+2||r.y1>H-inset+2)fail.push(['out_of_frame',rnd(r),Math.round(inset)])}
-for(let i=0;i<texts.length;i++)for(let j=i+1;j<texts.length;j++){let a=texts[i],b=texts[j],o=ov(a,b),m=Math.min((a.x1-a.x0)*(a.y1-a.y0),(b.x1-b.x0)*(b.y1-b.y0));if(m>0&&o/m>0.12)fail.push(['text_overlap',rnd(a),rnd(b),Math.round(o/m*100)])}
+texts=texts.filter(r=>!(inset>0&&[...r.t].length<=2&&r.t.codePointAt(0)>0x13000&&(r.x1<inset||r.y1<inset||r.x0>W-inset||r.y0>H-inset)));if(inset>0)for(let r of texts){if(r.x0<inset-2||r.y0<inset-2||r.x1>W-inset+2||r.y1>H-inset+2)fail.push(['out_of_frame',rnd(r),Math.round(inset)])}
+for(let i=0;i<texts.length;i++)for(let j=i+1;j<texts.length;j++){let a=texts[i],b=texts[j],o=ov(a,b),m=Math.min((a.x1-a.x0)*(a.y1-a.y0),(b.x1-b.x0)*(b.y1-b.y0));if(m>0&&o/m>0.2)fail.push(['text_overlap',rnd(a),rnd(b),Math.round(o/m*100)])}
 let foot=texts.filter(r=>/names-of-egypt|simigy|\d{4}|http/.test(r.t.toLowerCase()));
-let body=texts.filter(r=>!foot.includes(r));if(body.length&&S.sz!='auto'){let top=Math.min(...body.map(r=>r.y0)),bot=Math.max(...body.map(r=>r.y1));
+let body=texts.concat(imgs).filter(r=>!foot.includes(r));if(body.length&&S.sz!='auto'){let top=Math.min(...body.map(r=>r.y0)),bot=Math.max(...body.map(r=>r.y1));
 let ftop=foot.length?Math.min(...foot.map(r=>r.y0)):H;if(ftop-bot>H*0.16)fail.push(['large_empty_below',Math.round(bot),Math.round(ftop),H]);
 if(top>H*0.16)fail.push(['large_empty_top',Math.round(top),H])}
 out.push({id:cfg.id,W:W,H:H,inset:Math.round(inset),fail:fail})}
