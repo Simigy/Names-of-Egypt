@@ -54,7 +54,7 @@ def configs():
  for nm in ['A','Alexander the Great','Abdelrahman','Jean-Baptiste','محمد عبد الرحمن الشاذلي']:
   for sz in SIZES:
    for bd in ['x','eg']:
-    c.append({'id':f'D {nm} {sz} {bd}','s':{'sz':sz,'bd':bd},'n1':nm})
+    c.append({'id':f'D {nm} {sz} {bd}','s':{'sz':sz,'bd':bd,'oneL':0},'n1':nm})
  return c
 def main():
  os.makedirs('tests/site',exist_ok=True)
