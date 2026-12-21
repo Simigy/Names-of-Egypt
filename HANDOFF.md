@@ -1,6 +1,6 @@
 ## 2026-12-21 defect fixes
 - Date/footer: reserve date+message in availH and auto height (.095Sshort date). Footer centered full-card (W/2), wrap width symmetric capped before QR.
-- Large restored fonts: label px capped to reserved labH; content MW .88 safety, folded MW uses half panel.
+- Large restored fonts: label px capped to reserved labH; content Mw .86 label-aware fit (MW→Mw: layout now uses the label-aware width, fixing final-letter clipping at the frame on the default card), folded MW uses half panel.
 - Recent names deduped by normalized name+dual only (load + push), style/overlay no longer duplicate.
 - Tested enlarged: all 17 sizes + classic/clean/hiero-only/double styles, none/hiero/cross decorations, dual+large fonts+QR+message+date. Residual: custom/folded large-font side labels can still sit close to content.
 
@@ -746,7 +746,7 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 - Enlarged live tests: fold+eg+long Arabic one-line on/off; banner+co+QR+message. Remaining visual: wide/short cards squashed hieroglyphs + empty below; side labels close to wrapped rows fold/oneL=0.
 - Codespaces quota exhausted; continued via vscode.dev + Actions.
 
-## Current status (stop point) — Build 2026-12-21-15
+## Current status (stop point) — Build 2026-12-21-16
 - Fixed 4 defects only: Arabic long-name frame/alignment in Auto (frame guard + multi-line height), long message with QR (QR-aware width/center, up to 4 lines, height reserve; canvas + SVG), hieroglyph one-line label spacing/empty (single-section label/gap/header trim, divide-by-zero gap fix), max 3 names per hieroglyph line (chunked all script lines + SVG, chunk-aware fit).
 - Build 09 matrix CI passed; visual checks found Arabic 2nd-line footer overlap + hieroglyph-only empty top, fixed in build 10. Re-test all options + downloads after deploy.
 - Next: wide/short layout scaling, rerun matrix, portrait real-photo + SVG enlarged pass.
