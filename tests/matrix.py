@@ -1,0 +1,81 @@
+import subprocess,time,sys,json,collections,os
+from playwright.sync_api import sync_playwright
+JS=r'''
+async (cfgs)=>{
+const P=CanvasRenderingContext2D.prototype;window.__rec=[];
+if(!P.__patched){P.__patched=1;const of=P.fillText,os=P.strokeText,oi=P.drawImage;
+const box=(c,t,x,y)=>{let m;try{m=c.measureText(t)}catch(e){return}let w=m.width,a=m.actualBoundingBoxAscent||0,d=m.actualBoundingBoxDescent||0,l=m.actualBoundingBoxLeft||0,r=m.actualBoundingBoxRight||w;
+let x0=x-l,x1=x+r;if(c.textAlign=='center'){x0=x-w/2;x1=x+w/2}if(c.textAlign=='right'||c.textAlign=='end'){x0=x-w;x1=x}
+let y0=y-a,y1=y+d;if(c.textBaseline=='middle'){y0=y-a/2;y1=y+d/2}if(c.textBaseline=='top'){y0=y;y1=y+a+d}if(c.textBaseline=='bottom'){y0=y-a-d;y1=y}
+let tr=c.getTransform(),pts=[[x0,y0],[x1,y0],[x0,y1],[x1,y1]].map(p=>[tr.a*p[0]+tr.c*p[1]+tr.e,tr.b*p[0]+tr.d*p[1]+tr.f]);
+window.__rec.push({k:'t',t:String(t),x0:Math.min(...pts.map(p=>p[0])),x1:Math.max(...pts.map(p=>p[0])),y0:Math.min(...pts.map(p=>p[1])),y1:Math.max(...pts.map(p=>p[1]))})};
+P.fillText=function(t,x,y){box(this,t,x,y);return of.apply(this,arguments)};
+P.strokeText=function(t,x,y){box(this,t,x,y);return os.apply(this,arguments)};
+P.drawImage=function(){let a=arguments,dx,dy,dw,dh;if(a.length==3){dx=a[1];dy=a[2];dw=a[0].width;dh=a[0].height}else if(a.length==5){dx=a[1];dy=a[2];dw=a[3];dh=a[4]}else{dx=a[5];dy=a[6];dw=a[7];dh=a[8]}
+let tr=this.getTransform(),pts=[[dx,dy],[dx+dw,dy+dh]].map(p=>[tr.a*p[0]+tr.c*p[1]+tr.e,tr.b*p[0]+tr.d*p[1]+tr.f]);window.__rec.push({k:'i',x0:Math.min(pts[0][0],pts[1][0]),x1:Math.max(pts[0][0],pts[1][0]),y0:Math.min(pts[0][1],pts[1][1]),y1:Math.max(pts[0][1],pts[1][1])});return oi.apply(this,arguments)};}
+let pc=document.createElement('canvas');pc.width=pc.height=400;let px=pc.getContext('2d');px.fillStyle='#c33';px.fillRect(0,0,400,400);
+let pimg=new Image();await new Promise(r=>{pimg.onload=r;pimg.src=pc.toDataURL()});let out=[];
+for(let cfg of cfgs){let base=__N.DF();let S=Object.assign(base,cfg.s||{});S.o=Object.assign({},base.o,(cfg.s||{}).o||{});__N.S=S;
+document.getElementById('n').value=cfg.n1||'Alexander';document.getElementById('n2').value=cfg.n2||'';
+__N.port=(S.pst&&S.pst!='n')?pimg:null;try{__N.build()}catch(e){out.push({id:cfg.id,err:'build '+e});continue}
+window.__rec=[];let res;try{res=await __N.render()}catch(e){out.push({id:cfg.id,err:'render '+e});continue}
+let cv=res.cv||res,W=cv.width,H=cv.height,rec=window.__rec.slice();
+let seen=new Set(),texts=rec.filter(r=>r.k=='t'&&r.t.trim()).filter(r=>{let k=r.t+'|'+Math.round(r.x0)+'|'+Math.round(r.y0);if(seen.has(k))return false;seen.add(k);return true});
+let imgs=rec.filter(r=>r.k=='i'&&(r.x1-r.x0)>20&&(r.y1-r.y0)>20);
+let ss=Math.min(W,H),inset=0;try{inset=__N.frameInnerInset(S.bd,S.sy,ss)}catch(e){}
+let fail=[],ov=(a,b)=>Math.max(0,Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0))*Math.max(0,Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0));
+let rnd=r=>[r.t||r.k,Math.round(r.x0),Math.round(r.y0),Math.round(r.x1),Math.round(r.y1)];
+for(let r of texts.concat(imgs)){if(r.x0<-2||r.y0<-2||r.x1>W+2||r.y1>H+2)fail.push(['out_of_card',rnd(r)])}
+if(inset>0)for(let r of texts){if(r.x0<inset-2||r.y0<inset-2||r.x1>W-inset+2||r.y1>H-inset+2)fail.push(['out_of_frame',rnd(r),Math.round(inset)])}
+for(let i=0;i<texts.length;i++)for(let j=i+1;j<texts.length;j++){let a=texts[i],b=texts[j],o=ov(a,b),m=Math.min((a.x1-a.x0)*(a.y1-a.y0),(b.x1-b.x0)*(b.y1-b.y0));if(m>0&&o/m>0.12)fail.push(['text_overlap',rnd(a),rnd(b),Math.round(o/m*100)])}
+let foot=texts.filter(r=>/names-of-egypt|simigy|\d{4}|http/.test(r.t.toLowerCase()));
+let body=texts.filter(r=>!foot.includes(r));if(body.length&&S.sz!='auto'){let top=Math.min(...body.map(r=>r.y0)),bot=Math.max(...body.map(r=>r.y1));
+let ftop=foot.length?Math.min(...foot.map(r=>r.y0)):H;if(ftop-bot>H*0.16)fail.push(['large_empty_below',Math.round(bot),Math.round(ftop),H]);
+if(top>H*0.16)fail.push(['large_empty_top',Math.round(top),H])}
+out.push({id:cfg.id,W:W,H:H,inset:Math.round(inset),fail:fail})}
+return out}
+'''
+SIZES='auto sq st ig wq pxv pxh a4 cu c57 a5 a4c bc pl plh fold bn'.split()
+def configs():
+ c=[]
+ for sz in SIZES:
+  for d in 'hv':
+   for bd in ['x','eg','co']:
+    for sy in ['p','f','n','o']:
+     c.append({'id':f'A {sz} {d} {bd} {sy}','s':{'sz':sz,'d':d,'bd':bd,'sy':sy}})
+ for sz in SIZES:
+  for pst in ['e','p','c']:
+   for bd in ['x','eg']:
+    c.append({'id':f'B {sz} pst{pst} {bd}','s':{'sz':sz,'pst':pst,'bd':bd,'o':{'ps':1}}})
+ opts=[{'qr':1},{'o':{'msg':1}},{'o':{'date':1}},{'qr':1,'o':{'msg':1,'date':1}},{'cart':1},{'oneL':1},{'lab':0},{'dual':1},{'vert':1},{'lang':'ar'},{'lang':'en'},{'o':{'tl':0,'mn':0}},{'fsz':{'ti':1.6,'hg':1.6,'nm':1.6,'mn':1.6,'tl':1.6,'br':1.6,'ms':1.6}},{'sl':1.6},{'pst':'e','qr':1}]
+ for sz in ['auto','sq','pxh','bc','fold','bn','a4','pl']:
+  for i,op in enumerate(opts):
+   s=dict(op);s['sz']=sz;c.append({'id':f'C {sz} opt{i}','s':s,'n2':'Cleopatra' if op.get('dual') else ''})
+ for nm in ['A','Alexander the Great','Abdelrahman','Jean-Baptiste']:
+  for sz in SIZES:
+   for bd in ['x','eg']:
+    c.append({'id':f'D {nm} {sz} {bd}','s':{'sz':sz,'bd':bd},'n1':nm})
+ return c
+def main():
+ os.makedirs('tests/site',exist_ok=True)
+ s=open('index.html').read();hook="window.__N={get S(){return S},set S(v){S=v},get port(){return port},set port(v){port=v},DF:DF,render:render,build:build,frameInnerInset:frameInnerInset};"
+ i=s.rfind('})();');open('tests/site/index.html','w').write(s[:i]+hook+s[i:])
+ srv=subprocess.Popen([sys.executable,'-m','http.server','8766','-d','tests/site'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
+ cfgs=configs();print('configs',len(cfgs),flush=True);res=[]
+ with sync_playwright() as p:
+  b=p.chromium.launch();pg=b.new_page(viewport={'width':1400,'height':1000});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto('http://localhost:8766/?test=1');pg.wait_for_timeout(2500)
+  print('selftest',pg.evaluate('document.documentElement.dataset.tests'),'errs',errs,flush=True)
+  for k in range(0,len(cfgs),100):
+   res+=pg.evaluate(JS,cfgs[k:k+100]);print('done',min(k+100,len(cfgs)),flush=True)
+  b.close()
+ srv.terminate();json.dump(res,open('tests/results.json','w'))
+ cnt=collections.Counter();bad=0
+ for r in res:
+  ks=set(f[0] for f in r.get('fail',[]));cnt.update(ks);bad+=bool(ks or r.get('err'))
+ print('TOTAL',len(res),'BAD',bad);print(dict(cnt))
+ for cat in cnt:
+  rows=[r for r in res if any(f[0]==cat for f in r.get('fail',[]))]
+  print('==',cat,len(rows),collections.Counter(' '.join(r['id'].split()[:3]) for r in rows).most_common(10))
+  for r in rows[:5]:print(r['id'],r['W'],r['H'],'in',r['inset'],[f for f in r['fail'] if f[0]==cat][:3])
+main()
