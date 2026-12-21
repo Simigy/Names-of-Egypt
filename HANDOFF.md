@@ -708,5 +708,34 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 - Run 3 (current source, instrumented regenerated): **3740/3740 finished**. `progress.json`: fails=1241, kinds `large_empty_below=602,out_of_frame=237,cart_old_modern_h=77,content_footer_overlap=10,content_qr_overlap=5,content_overlap=118,content_portrait_overlap=424,cart_old_modern_px=36,out_of_card=32,large_empty_top=6`. `failures.json` kind counts: `out_of_frame=3075, content_portrait_overlap=4154, large_empty_below=566, out_of_card=68, cart_old_modern_h=57, content_overlap=52, cart_old_modern_px=27, content_footer_overlap=18, content_qr_overlap=3, large_empty_top=6`.
 - **Portrait overlap artifact vs real:** confirmed artifact path when no portrait is set (`port:0` + `clearPort()` => `meta.port=false`, no overlap). In Run 3 only **30/424** portrait-overlap fail-configs had `port=1` (real-image configs); the rest are port:0 measurement artifacts / stale-state cases in matrix context.
 
-### Follow-up fix (Build 2026-12-21-07)
-- Kept footer/date reserve. Reverted regressive frame inset. Added small decorated-frame content padding (`P=96` when `bd!='x'`) to reduce out-of-frame on decorated frames. `?test=1` PASS. Full 3740 rerun after this small padding change not completed (Run 3 was the last completed full run). Real-image frame screenshot run was started for all `pst`×`bd`×sizes/orientations (`C:\Users\sim_i\AppData\Local\Temp\opencode\matrix\realframes2\`) but final visual review is still pending.
+### Follow-up fix (Build 2026-12-21-07, commit 3998ac3)
+- Kept footer/date reserve. Reverted regressive frame inset. Added small decorated-frame content padding (`P=96` when `bd!='x'`) to reduce out-of-frame on decorated frames. `?test=1` PASS.
+- Full 3740 rerun after this small padding change NOT completed (Run 3 was the last completed full run).
+- Real-image screenshot script (all `pst` n/e/p/c × `bd` x/eg/co × sizes/orientations) produced **102 PNGs** in `C:\Users\sim_i\AppData\Local\Temp\opencode\matrix\realframes2\` but no `results.json` was written and no final visual review was completed.
+
+## Current status (stop point) — Build 2026-12-21-07 / commit 3998ac3
+### Done
+- Rebased/pushed fixes and kept `?test=1` passing.
+- SVG export: added brand footer in `merchSvg` (centered on card, width-clamped to avoid QR); message/date kept centered above footer. Frame drawing exists in canvas render and SVG path.
+- Hieroglyph lines Auto/One/Two no longer disabled when "Each name on one line" is on.
+- Coptic-off now hides second Coptic/phonetic row (`c2`) in render/SVG/share-text; self-test updated to match correct behavior.
+- Label sizing made more consistent (Sshort-based/capped) in layout+draw.
+- Footer/date reserve increased (kept). Regressive frame-inset experiment was reverted.
+- Matrix 3740 run to end completed 3 times (logs in temp matrix folder). Run 3 used regenerated `instrumented.html` from current source.
+- Confirmed portrait-overlap artifact: with no portrait (`port:0`) and `clearPort()`, `meta.port=false` and no overlap. Run 3 real port=1 portrait-overlap fail-configs = 30/424.
+
+### Not done / remaining (needs work)
+- **content_portrait_overlap (real, port=1):** 30 fail-configs in Run 3 still need visual/code fix.
+- **out_of_frame:** 3075 kind-count / major remaining issue (includes decorated frame cases like `frame:eg:v:en:auto` glyph near top border). Small P=96 tweak added but no full rerun after it.
+- **large_empty_below:** 566 kind-count.
+- **out_of_card:** 68 kind-count (e.g. fold/Arabic long name negative x).
+- **cart_old_modern_h / cart_old_modern_px:** 57 / 27 kind-count (old/modern cartouche/glyph size-height mismatch).
+- **content_overlap / content_footer_overlap / content_qr_overlap / large_empty_top:** 52 / 18 / 3 / 6 kind-count.
+- **Full 3740 rerun after Build 2026-12-21-07 change:** not run.
+- **Real-image visual verification:** 102 screenshots exist in temp `realframes2` but not reviewed; no confirmed pass for "clear photo in every portrait frame and decoration frame".
+- **SVG preview/export visual confirmation:** code paths present; no complete visual pass proving message/date/footer/frame visible in every preview/export case.
+- **Per-option before/after proof + per-option pass/fail list:** not produced.
+
+### Files touched in this session (code/handoff)
+- `index.html`
+- `HANDOFF.md`
