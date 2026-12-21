@@ -746,3 +746,4 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 - Enlarged live tests: fold+eg+long Arabic one-line on/off; banner+co+QR+message. Remaining visual: wide/short cards squashed hieroglyphs + empty below; side labels close to wrapped rows fold/oneL=0.
 - Codespaces quota exhausted; continued via vscode.dev + Actions.
 - Next: wide/short layout scaling, rerun matrix, portrait real-photo + SVG enlarged pass.
+- Build 2026-12-21-08 pushed (67375a0); matrix CI on index change.
