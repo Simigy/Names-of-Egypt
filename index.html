@@ -819,7 +819,7 @@ function ckey(){return [$('n').value,$('n2').value,JSON.stringify(S),JSON.string
 function prep(){var k=ckey();if(SC&&SC.k===k)return SC.p;var o={k:k,r:null};o.p=blob().then(function(r){o.r=r;$('pms').textContent=$('is').textContent='';return r},function(e){if(SC===o)SC=null;throw e});SC=o;return o.p}
 function saveBlob(b,name){var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000)}
 function dlr(r){saveBlob(r.b,'name-egypt'+(S.wm?'-preview':'')+'.'+r.ext)}
-function exportError(){$('pms').textContent=$('is').textContent=L().er2}
+function exportError(e){$('pms').textContent=$('is').textContent=L().er2+' '+(e&&e.message?e.message:e)}
 function shrTxt(){
  var t=L(),lines=[],showHo=!!S.o.ho,showHm=!!S.o.hm;
  function add(label,text){text=String(text||'').trim();if(!text)return;lines.push(label+': '+text)}
