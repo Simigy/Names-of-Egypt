@@ -751,5 +751,6 @@ Verification: measured on the regenerated PNGs, the QR box is 30.1-30.3% of pane
 - Build 09 matrix CI passed; visual checks found Arabic 2nd-line footer overlap + hieroglyph-only empty top, fixed in build 10. Re-test all options + downloads after deploy.
 - Next: wide/short layout scaling, rerun matrix, portrait real-photo + SVG enlarged pass.
 - Build 2026-12-21-17: fixed collapsed hieroglyph font-size default (5.8) and explicit size shrinking to two rows (now wraps); Coptic/English/Arabic top-aligned under label like Old/Modern. Verify live at hieroglyph 75, all sections; matrix CI on index change.
+- Build 2026-12-22-02: dynamic proportional cartouche glyph fill (gsc ink to 1.36x px capped 1.55, scaled widths in layout/draw, frame max-width .88 to .82), Modern label margin +1.6% short side, Auto height no longer double-counts QR plus message/footer, Auto gap distribution up. Restored capture: Auto/Classic/Papyrus/cartouche/all rows labels QR message date, name empty on restore so most-recent 4-word name used, hieroglyphs 43 vs default 78.8. Matrix CI passed build 01; enlarged Auto default and explicit 43 checked, Arabic footer band reduced. Recheck small wide one-line 3+1 on build 02.
 
 
