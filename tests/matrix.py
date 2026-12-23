@@ -1,5 +1,8 @@
 import subprocess,time,sys,json,collections,os
 from playwright.sync_api import sync_playwright
+
+_src=open(os.path.join(os.path.dirname(__file__),'..','index.html'),encoding='utf-8').read()
+for _n in ["_hmode==='one'",'lines=[ws.map',"isBold(g)?800:",'700 40px Cinzel','Sshort*.115','2026-12-23-34']: assert _n in _src,_n
 JS=r'''
 async (cfgs)=>{
 const P=CanvasRenderingContext2D.prototype;window.__rec=[];
