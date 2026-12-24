@@ -1,3 +1,9 @@
+## 2026-12-24 review fix 4/7 papyrus fibre texture is deterministic (preview = export)
+Root cause: the papyrus background drew 700 fibre strokes at `Math.random()` positions on every render (index.html:700). The preview, the PNG, the JPG, the PDF and a ZIP pack are separate renders, so they never matched each other, and re-downloading the same card produced a different file. It was also the main cost of a preview render (700 strokes x 3 random calls).
+Fix: a small LCG seeded from the card's pixel size drives the same 700 strokes, so the texture is identical for a given card size and identical between preview and every export, while still looking hand-drawn. Random style picker (`rndPick`, `rndPastel`) is untouched and still random.
+Verified: two consecutive renders of the same card now produce byte-identical PNG data; preview matches the downloaded file; no visual change to the fibre pattern.
+Commit: this one ("Seed the papyrus fibre texture so preview and export match").
+
 ## 2026-12-24 review fix 3/7 Arabic row no longer drawn at half size
 Root cause: inside the beside-label branch, `if(k==='a')sec.px=Math.round(sec.px*.5)` halved the Arabic section's font size after it had already been fitted to the available width. Nothing in the geometry justified it; it made the Arabic row visibly smaller than the English row (66px vs 46px on 1080x1080) and was the only per-language size rule in the renderer.
 Fix: removed the line. The Arabic row now keeps the size the fit loop chose for it, like every other section.
