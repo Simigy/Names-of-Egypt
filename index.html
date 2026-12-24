@@ -812,7 +812,7 @@ var _rf=0;function refreshDefs(){if(_rf)return;_rf=1;try{render()}catch(e){}_rf=
     for(var wx=-wspan;wx<=wspan;wx+=wstep){x.strokeText(wtx,wx,wr*wfs*2.3);x.fillText(wtx,wx,wr*wfs*2.3)}}
    x.restore()}
  if(ss>1){var fc=document.createElement('canvas');fc.width=Math.round(W*k0);fc.height=Math.round(Hn*k0);var fx=fc.getContext('2d');fx.imageSmoothingEnabled=true;fx.imageSmoothingQuality='high';fx.drawImage(cv,0,0,fc.width,fc.height);cv=fc}
- return{cv:cv,w:pr[0]&&!pr[2]?pr[0]:cv.width/300*25.4,h:pr[0]&&!pr[2]?pr[1]:cv.height/300*25.4}})}
+ return{cv:cv,w:pr[0]&&!pr[2]?pr[0]:cv.width/300*25.4,h:pr[0]&&!pr[2]?pr[1]:cv.height/300*25.4,ks:ks,layoutW:W,layoutH:Hn}})}
 function blob(){refreshDate();if((S.f||'png')==='svg')return svgBlob();return render().then(function(r){var f=S.f||'png',cv=r.cv;
   if(f==='pdf'){var J=window.jspdf&&window.jspdf.jsPDF;if(!J)throw Error('jsPDF unavailable');var d=new J({unit:'mm',format:[r.w,r.h],orientation:r.w>r.h?'l':'p'});d.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,r.w,r.h);return{b:d.output('blob'),ext:'pdf',type:'application/pdf'}}
   var ty=f==='jpg'?'image/jpeg':'image/png';return new Promise(function(ok,no){cv.toBlob(function(b){if(!b){no(Error('Canvas export failed'));return}ok({b:b,ext:f==='jpg'?'jpg':'png',type:ty})},ty,.93)})})}

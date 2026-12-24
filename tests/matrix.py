@@ -22,7 +22,7 @@ for(let cfg of cfgs){let base=__N.DF();let S=Object.assign(base,cfg.s||{});S.o=O
 document.getElementById('n').value=cfg.n1||'Alexander';document.getElementById('n2').value=cfg.n2||'';
 __N.port=(S.pst&&S.pst!='n')?pimg:null;try{__N.build()}catch(e){out.push({id:cfg.id,err:'build '+e});continue}
 window.__rec=[];let res;try{res=await __N.render()}catch(e){out.push({id:cfg.id,err:'render '+e});continue}
-let cv=res.cv||res,W=cv.width,H=cv.height,rec=window.__rec.slice();
+let cv=res.cv||res,ks=res.ks||1,W=res.layoutW||Math.round(cv.width/ks),H=res.layoutH||Math.round(cv.height/ks),rec=window.__rec.slice();rec.forEach(function(r){r.x0/=ks;r.x1/=ks;r.y0/=ks;r.y1/=ks});
 let seen=new Set(),texts=rec.filter(r=>r.k=='t'&&r.t.trim()).filter(r=>{let k=r.t+'|'+Math.round(r.x0)+'|'+Math.round(r.y0);if(seen.has(k))return false;seen.add(k);return true});
 let imgs=rec.filter(r=>r.k=='i'&&(r.x1-r.x0)>20&&(r.y1-r.y0)>20);
 let ss=Math.min(W,H),inset=0;try{inset=__N.frameInnerInset(S.bd,S.sy,ss)}catch(e){}
