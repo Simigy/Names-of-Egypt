@@ -59,6 +59,14 @@ def configs():
    for bd in ['x','eg']:
     c.append({'id':f'D {nm} {sz} {bd}','s':{'sz':sz,'bd':bd,'oneL':0},'n1':nm})
  for px,exp in [(20,2),(50,2),(70,2),(80,2),(120,4)]:c.append({'id':f'R beside hiero{px}','s':{'lay':'beside','lab':1,'qr':1},'n1':'Sherif Ibrahim Mourice','hpx':px,'exp':exp})
+ LONGAR='\u0645\u062d\u0645\u062f \u0639\u0628\u062f \u0627\u0644\u0631\u062d\u0645\u0646 \u0627\u0644\u0634\u0627\u0630\u0644\u064a \u0627\u0628\u0631\u0627\u0647\u064a\u0645'
+ LONGEN='Abdelrahman Muhammad Alashadhali Ibrahim'
+ LONGMSG='\u0643\u0644 \u0633\u0646\u0629 \u0648\u0627\u0646\u062a \u0637\u064a\u0628 \u064a\u0627 \u062d\u0628\u064a\u0628\u064a \u0648\u0639\u0642\u0628\u0627\u0644 \u0633\u0646\u064a\u0646 \u0643\u062a\u064a\u0631 \u0645\u0646 \u063a\u064a\u0631 \u062a\u0639\u0628 \u0648\u0644\u0627 \u0632\u0639\u0644 \u0648\u0631\u0628\u0646\u0627 \u064a\u062e\u0644\u064a\u0643 \u0644\u064a\u0627'
+ for sz in SIZES:
+  c.append({'id':f'E longest-ar {sz}','s':{'sz':sz},'n1':LONGAR})
+  c.append({'id':f'E longest-en {sz}','s':{'sz':sz},'n1':LONGEN})
+  c.append({'id':f'E longest-msg {sz}','s':{'sz':sz,'msg':LONGMSG},'n1':'Sherif Ibrahim Mourice'})
+  c.append({'id':f'E longest-both {sz}','s':{'sz':sz,'msg':LONGMSG,'qr':1},'n1':LONGAR})
  return c
 def main():
  os.makedirs('tests/site',exist_ok=True)
