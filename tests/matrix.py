@@ -2,7 +2,7 @@ import subprocess,time,sys,json,collections,os
 from playwright.sync_api import sync_playwright
 
 _src=open(os.path.join(os.path.dirname(__file__),'..','index.html'),encoding='utf-8').read()
-for _n in ["_hmode==='one'",'lines=[ws.map',"isBold(g)?800:",'700 40px Cinzel','Sshort*.17','2026-12-24-35','migLay','id="lay"']: assert _n in _src,_n
+for _n in ["(oneL&&_sum<=Mw)",'lines=[ws.map',"isBold(g)?800:",'700 40px Cinzel','Sshort*.17','2026-12-24-36','migLay','id="lay"']: assert _n in _src,_n
 JS=r'''
 async (cfgs)=>{
 const P=CanvasRenderingContext2D.prototype;window.__rec=[];
@@ -18,7 +18,7 @@ P.drawImage=function(){let a=arguments,dx,dy,dw,dh;if(a.length==3){dx=a[1];dy=a[
 let tr=this.getTransform(),pts=[[dx,dy],[dx+dw,dy+dh]].map(p=>[tr.a*p[0]+tr.c*p[1]+tr.e,tr.b*p[0]+tr.d*p[1]+tr.f]);window.__rec.push({k:'i',x0:Math.min(pts[0][0],pts[1][0]),x1:Math.max(pts[0][0],pts[1][0]),y0:Math.min(pts[0][1],pts[1][1]),y1:Math.max(pts[0][1],pts[1][1])});return oi.apply(this,arguments)};}
 let pc=document.createElement('canvas');pc.width=pc.height=400;let px=pc.getContext('2d');px.fillStyle='#c33';px.fillRect(0,0,400,400);
 let pimg=new Image();await new Promise(r=>{pimg.onload=r;pimg.src=pc.toDataURL()});let out=[];
-for(let cfg of cfgs){let base=__N.DF();let S=Object.assign(base,cfg.s||{});S.o=Object.assign({},base.o,(cfg.s||{}).o||{});__N.S=S;
+for(let cfg of cfgs){let base=__N.DF();let S=Object.assign(base,cfg.s||{});S.o=Object.assign({},base.o,(cfg.s||{}).o||{});if(cfg.hpx)S.fsz.h={v:cfg.hpx,b:78.8};__N.S=S;
 document.getElementById('n').value=cfg.n1||'Alexander';document.getElementById('n2').value=cfg.n2||'';
 __N.port=(S.pst&&S.pst!='n')?pimg:null;try{__N.build()}catch(e){out.push({id:cfg.id,err:'build '+e});continue}
 window.__rec=[];let res;try{res=await __N.render()}catch(e){out.push({id:cfg.id,err:'render '+e});continue}
@@ -26,7 +26,7 @@ let cv=res.cv||res,W=cv.width,H=cv.height,rec=window.__rec.slice();
 let seen=new Set(),texts=rec.filter(r=>r.k=='t'&&r.t.trim()).filter(r=>{let k=r.t+'|'+Math.round(r.x0)+'|'+Math.round(r.y0);if(seen.has(k))return false;seen.add(k);return true});
 let imgs=rec.filter(r=>r.k=='i'&&(r.x1-r.x0)>20&&(r.y1-r.y0)>20);
 let ss=Math.min(W,H),inset=0;try{inset=__N.frameInnerInset(S.bd,S.sy,ss)}catch(e){}
-let fail=[],ov=(a,b)=>Math.max(0,Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0))*Math.max(0,Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0));
+let fail=[];if(cfg.exp){let hy=[...new Set(texts.filter(r=>[...r.t].some(c=>c.codePointAt(0)>0x13000)).map(r=>Math.round(r.y0)))];if(hy.length!==cfg.exp)fail.push(['hiero_rows',cfg.exp,hy])}let ov=(a,b)=>Math.max(0,Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0))*Math.max(0,Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0));
 let rnd=r=>[r.t||r.k,Math.round(r.x0),Math.round(r.y0),Math.round(r.x1),Math.round(r.y1)];
 for(let r of texts.concat(imgs)){if(r.x0<-2||r.y0<-2||r.x1>W+2||r.y1>H+2)fail.push(['out_of_card',rnd(r)])}
 texts=texts.filter(r=>!(inset>0&&[...r.t].length<=2&&r.t.codePointAt(0)>0x13000&&(r.x1<inset||r.y1<inset||r.x0>W-inset||r.y0>H-inset)));if(inset>0)for(let r of texts){if(r.x0<inset-2||r.y0<inset-2||r.x1>W-inset+2||r.y1>H-inset+2)fail.push(['out_of_frame',rnd(r),Math.round(inset)])}
@@ -58,6 +58,7 @@ def configs():
   for sz in SIZES:
    for bd in ['x','eg']:
     c.append({'id':f'D {nm} {sz} {bd}','s':{'sz':sz,'bd':bd,'oneL':0},'n1':nm})
+ for px,exp in [(20,2),(50,2),(70,2),(80,2),(120,4)]:c.append({'id':f'R beside hiero{px}','s':{'lay':'beside','lab':1,'qr':1},'n1':'Sherif Ibrahim Mourice','hpx':px,'exp':exp})
  return c
 def main():
  os.makedirs('tests/site',exist_ok=True)
