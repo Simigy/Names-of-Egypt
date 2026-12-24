@@ -2,7 +2,7 @@ import subprocess,time,sys,json,collections,os
 from playwright.sync_api import sync_playwright
 
 _src=open(os.path.join(os.path.dirname(__file__),'..','index.html'),encoding='utf-8').read()
-for _n in ["ws.length<=4",'lines=[ws.map',"isBold(g)?800:",'700 40px Cinzel','2026-12-24-68','_labW','sec.labLines','_hmode=\'each\'','var Hn=Hl||Math.round(P+ph+res.tot']: assert _n in _src,_n; assert 'lines.reverse' not in _src
+for _n in ["ws.length<=4",'lines=[ws.map',"isBold(g)?800:",'700 40px Cinzel','2026-12-24-69','_labW','sec.labLines','_hmode=\'each\'','var Hn=Hl||Math.round(P+ph+res.tot']: assert _n in _src,_n; assert 'lines.reverse' not in _src
 JS=r'''
 async (cfgs)=>{
 const P=CanvasRenderingContext2D.prototype;window.__rec=[];
@@ -31,7 +31,7 @@ let rnd=r=>[r.t||r.k,Math.round(r.x0),Math.round(r.y0),Math.round(r.x1),Math.rou
 for(let r of texts.concat(imgs)){if(r.x0<-2||r.y0<-2||r.x1>W+2||r.y1>H+2)fail.push(['out_of_card',rnd(r)])}
 texts=texts.filter(r=>!(inset>0&&[...r.t].length<=2&&r.t.codePointAt(0)>0x13000&&(r.x1<inset||r.y1<inset||r.x0>W-inset||r.y0>H-inset)));if(inset>0)for(let r of texts){if(r.x0<inset-2||r.y0<inset-2||r.x1>W-inset+2||r.y1>H-inset+2)fail.push(['out_of_frame',rnd(r),Math.round(inset)])}
 if(inset>0)for(let r of texts){if(r.x0<inset-2||r.y0<inset-2||r.x1>W-inset+2||r.y1>H-inset+2)fail.push(['out_of_frame',rnd(r),Math.round(inset)])}for(let i=0;i<texts.length;i++)for(let j=i+1;j<texts.length;j++){let a=texts[i],b=texts[j],o=ov(a,b),m=Math.min((a.x1-a.x0)*(a.y1-a.y0),(b.x1-b.x0)*(b.y1-b.y0));if(m>0&&o/m>0.2)fail.push(['text_overlap',rnd(a),rnd(b),Math.round(o/m*100)])}
-for(let i=0;i<texts.length;i++)for(let j=i+1;j<texts.length;j++){let a=texts[i],b=texts[j],o=ov(a,b),m=Math.min((a.x1-a.x0)*(a.y1-a.y0),(b.x1-b.x0)*(b.y1-b.y0));if(m>0&&o/m>0.2)fail.push(['text_overlap',rnd(a),rnd(b),Math.round(o/m*100)])}let foot=texts.filter(r=>/names-of-egypt|simigy|\d{4}|http/.test(r.t.toLowerCase()));
+for(let i=0;i<texts.length;i++)for(let j=i+1;j<texts.length;j++){let a=texts[i],b=texts[j],o=ov(a,b),m=Math.min((a.x1-a.x0)*(a.y1-a.y0),(b.x1-b.x0)*(b.y1-b.y0));if(m>0&&o/m>0.2)fail.push(['text_overlap',rnd(a),rnd(b),Math.round(o/m*100)])}let fb=window.__fb;if(fb&&fb.qr){let dd=Math.abs(fb.qrBottom-fb.brandY)/(fb.ks||ks||1);if(dd>1)fail.push(['footer_baseline',Math.round(fb.qrBottom/(fb.ks||ks||1)),Math.round(fb.brandY/(fb.ks||ks||1)),Math.round(dd)])}let foot=texts.filter(r=>/names-of-egypt|simigy|\d{4}|http/.test(r.t.toLowerCase()));
 var foot2=texts.filter(r=>/names-of-egypt|simigy|http/.test(r.t.toLowerCase()));let body=texts.concat(imgs).filter(r=>!foot.includes(r));if(body.length&&S.sz!='auto'){let top=Math.min(...body.map(r=>r.y0)),bot=Math.max(...body.map(r=>r.y1));
 let ftop=foot.length?Math.min(...foot.map(r=>r.y0)):H;if(ftop-bot>H*0.16)fail.push(['large_empty_below',Math.round(bot),Math.round(ftop),H]);
 if(top>H*0.16&&(ftop-bot)<top*0.5&&(!S.pst||S.pst=='n'))fail.push(['large_empty_top',Math.round(top),H])}
