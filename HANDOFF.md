@@ -1,3 +1,11 @@
+## 2026-12-24 review fix 17 growth has a floor: blocks may not touch
+Regression from fix 16, caught on the A5 render with the long Arabic name: the growth cap went up to 3.2x and nothing stopped it before the gaps reached zero, so the Coptic block's last line sat on the English line. A card whose rows touch is worse than a card with air in it.
+Fix: after the growth loop, a guard loop shrinks the scale while the smallest gap would fall below 3% of the card's short side. Growth now stops at the gap floor and the remainder is distributed as before.
+Also: the renderer publishes its block rectangles (`window.__blocks`: key, column, top, bottom, gap) and the suite fails any configuration where two adjacent blocks in the same column come closer than 2% of the short side (`blocks_touch`). That is the assertion whose absence let the regression through - the suite had no concept of two blocks being adjacent, only of text overlapping.
+Verified: gaps on the square 44, A5 52, 1280x769 29, business card 19 (all above the 3% floor), suite 873 configurations, 34 flagged, 0 blocks_touch.
+Still open from the same report: the label of a multi-line block is centred against the whole block, so on a three-line Coptic block the label reads as if it belongs to the next row; it should sit on the block's first line.
+Commit: this one ("Give the growth a floor and assert that blocks never touch").
+
 ## 2026-12-24 review fix 16 type grows into the space before gaps do; the hieroglyph row is the hero; no row beside the QR
 Three things, all from his own reading of the rendered cards.
 (1) Growth before gaps. The auto-fit could only raise the type to a hard cap (`Sshort/720*1.45`), so on a roomy card it stopped early and the leftover became wide empty bands between rows - a card that is mostly gap reads as empty even when every gap is equal. The cap is now `Sshort/720*3.2` (still bounded by the width fitting inside each block), so the type grows until the content fills the height and the gaps collapse to what is left: on the 1080 square the gaps went from 121 to 39 and the four rows from 68/150/143/85 to 168/169/172/184 - four rows at the same weight.
