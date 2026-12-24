@@ -244,7 +244,7 @@ function conv(raw,slot){return raw.trim().split(/\s+/).filter(Boolean).map(funct
  var ar=o.ar||(isA?w0:''),en=o.en||(isA?'':w0),autoEn,d,useD,ha,he,h,c,cp=nCopt(o.cp),cpBad=!!(o.cp&&o.cp.trim()&&!coptOK(cp)),cpUse=!!(cp&&!cpBad);
  if(!ar)ar=arFromEn(tokEn(en));
  autoEn=tokAr(ar).map(function(x){return x.e}).join('');
- if(!en||({'عبد':'Aabd','الرحمن':'Alarhamn','الشاذلي':'Alashadhali'})[ar]===o.en)en=cap(autoEn);
+ var _bEn=({'عبد':'Aabd','الرحمن':'Alarhamn','الشاذلي':'Alashadhali'})[ar];if(!en||(_bEn&&_bEn===o.en))en=cap(autoEn);
  d=DM[nA(ar)]||DM[en.toLowerCase()];
  var vsp=(o.ar||o.en)?undefined:o.vsp;
  var autoDict = !!(d && (vsp==='dict' || (vsp!=='self' && S.dc!==0 && !o.ar && !o.en)));
@@ -963,7 +963,7 @@ $('batchGo').onclick=async function(){
  }
 };
 var DEEPLINK=false;try{var qs=new URLSearchParams(location.search);if(qs.get('n')){$('n').value=qs.get('n').slice(0,60);if(qs.get('n2')){S.dual=1;$('n2').value=qs.get('n2').slice(0,60)}}}catch(e){}
-if(qs&&qs.get('test')==='1')selfTest();
+if(qs&&qs.get('test')==='1'){try{selfTest()}catch(e){document.documentElement.dataset.tests='failed';if(window.console&&console.error)console.error(e)}}
 D.forEach(function(d){var o=document.createElement('option');o.value=d[0];$('nl').appendChild(o)});
 histLoad();
 ui();
