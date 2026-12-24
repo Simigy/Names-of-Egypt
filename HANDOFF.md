@@ -1,3 +1,12 @@
+## 2026-12-24 review fix 13 shorter QR message, exactly four modules of quiet zone, Build 68
+Two causes, both found by measuring the render instead of reading the code. (a) The prefilled WhatsApp message was a long sentence, so the payload dominated the code: 57 modules for a short name, 73 for the longest Arabic one, and every module had to be smaller to fit the same printed box. The owner's decision keeps a message (it tells him who is asking and for which name) but shortens the fixed phrase to `طلب كارت: ` plus the name. (b) The quiet zone was not the four modules the spec asks for: `pad` was 5% of the box, which is about 3.0 modules at 57 modules and 3.8 at 73, so it shrank exactly as the payload grew.
+Fix: `qrTarget()` now builds `طلب كارت: <name>`; the drawing code takes the real module count and derives the geometry from it - module = `floor(box/(n+8))`, quiet zone = exactly 4 modules, symbol = `n` modules, the whole square centred in the reserved box, white background covering the box.
+Verified: `?test=1` passes; the QR geometry read back from the live page for three names on three sizes gives a quiet zone of exactly 4.00 modules in every case, and the rendered cards show a clean margin on all four sides.
+Payload effect, URL length and module count: شريف إبراهيم موريس 305 -> 185 characters, 73 -> 57 modules. محمد عبد الرحمن الشاذلي 332 -> 212, 73 -> 61. Mona 207 -> 87, 57 -> 41. Sherif Ibrahim Mourice 229 -> 109, 61 -> 45.
+Printed size at the current `qrPrintMinMm` of 15, box as a share of the panel short side: business card, 50x100 pendant and 100x50 plaque 15.0mm box with 0.17mm modules; banner 300x100 20.0mm with 0.28mm; c57 25.4mm; A5 29.6mm with 0.41mm; folded panel 29.7mm; A4 42.0mm. The three sizes with a 50mm short side are the ones under a 2cm target; reaching 20mm there means a 40% box instead of 30%, which is a layout decision, not a constant tweak, so the constant is unchanged pending the owner's number.
+BUILD is bumped to 2026-12-24-68. The rule, now recorded here: every push that changes behaviour bumps BUILD, because it had been stuck at 64 since fix 7 and fixes 8 to 13 were not covered.
+Commit: this one ("Shorten the QR message and give the code exactly four modules of quiet zone").
+
 ## 2026-12-24 review fix 12 layout suite covers the longest names and the longest message
 The suite only exercised short names and no message, which is exactly the case that hides overflow. Added, for every size in SIZES: a 5-word Arabic name, a 4-word English name, a full 160-character dedication, and both together with the QR on (68 new configurations, 873 total).
 It immediately found a real defect: with a 5-word name the hieroglyph row runs past the right edge of the card on sq, st, ig, wq and pl (glyph boxes end 20-100px beyond the canvas edge), and the same name is fine at auto/bc/bn/pxh/pxv/fold. So the hieroglyph fit logic still lets a long name escape the card on the tall/square sizes; that fix is the next change, and until it lands these 12 configurations are expected to fail.
@@ -138,6 +147,8 @@ Build 2026-12-20-10: Arabic shifted clear of QR in Auto two-rows. Wide ring phot
 - التصميم الهيروغليفي المطلوب للصورة هو الحلقة الدائرية مثل المرجع رقم 3، وليس الشكل المجنح
   مثل المرجع رقم 7.
 - الصورة في الكارت الشخصي اختيارية. عند وجودها تكون أسفل اليسار مقابل QR مع مسافة آمنة عن الإطار.
+- الصورة لا تُحذف من البطاقة أبداً: العميل الذي يطلب صورة لا يصح أن يُقال له إنها غير مسموحة. إذا لم يتسع المكان للصورة ولحدّ وضوح النص معاً، يُعاد توزيع التخطيط (تنتقل الصورة أعلى النص أو أسفله بدل جانبه) ويُعاد قياس الكتل، ولا يُسقَط أي عنصر. وأي مقاس لا يستطيع استيعاب الاثنين بعد إعادة التوزيع يُبلَّغ عنه بالاسم بدل إسقاطه صامتاً.
+- موضع الصورة الافتراضي (أسفل اليسار مقابل QR) هو تخطيط الكارت الشخصي؛ البطاقات العريضة تضعها في منطقة جانبية، والقاعدة الحاكمة هي ما سبق: لا إسقاط، وإعادة توزيع عند الضيق.
 - لا تغيّر ملفات المستخدم غير المتعلقة بالمهمة. يوجد مجلد محلي غير متتبّع باسم
   `الاسماء المستخدمة في الدعاية/`؛ لا تضفه أو تحذفه أو تعدّله دون طلب صريح.
 - الواجهة موجهة لمستخدم غير تقني؛ استخدم لغة واضحة وتجنب المصطلحات غير الضرورية.
@@ -258,6 +269,12 @@ git status --short
 - دعم الخطوط المضمّنة يختلف بين برامج المطابع؛ PDF/PNG قد يكونان أنسب حسب المطبعة.
 - `index.html` كبير ومضغوط الأسلوب؛ أي refactor يجب أن يكون تدريجياً مع اختبارات سلوك قبل وبعد.
 - الموقع يعتمد على CDN للخطوط ومكتبات التصدير؛ حافظ على معالجة الخطأ ورسالة المستخدم.
+
+- مجموعة اختبارات التخطيط `tests/matrix.py` هي الحكم على التخطيط، لا العين وحدها: 873 تهيئة، والعدد الحالي 40 تهيئة معلّمة (out_of_frame 19، text_overlap 9، out_of_card 14، hiero_rows 5). أي تغيير تخطيط يجب أن يقارن أرقامها قبل وبعد.
+- لا توجد بعد حدود دنيا مطبقة ولا تأكيدات لها في المجموعة: حدّ وضوح النص، حدّ تفاصيل العلامات داخل الخرطوشة، الحدّ الأدنى لحجم الصورة، والحدّ الأدنى لحجم QR المطبوع. `LAYOUT_PCT.qrPrintMinMm` الحالي 15 هو الأساس المتفق عليه حالياً، وأي رفع له قرار مالك لأنه يغيّر نسبة المربع في المقاسات الصغيرة.
+- البطاقات العريضة ذات العمودين غير متوازنة: العربية تُرسم بضعف الإنجليزية عبر معامل ثابت مكتوب في الكود، والعمودان ينتهيان على ارتفاعين مختلفين، واللافتات تجلس أعلى قيمها.
+- صف الهيروغليفية على البطاقة المربعة مع اسم من ثلاث كلمات يُرسم على بعد نحو 370 بكسل يمين عموده ويخرج من البطاقة (قياس مباشر، لا أثر أداة).
+- النمط الذي يجب ألا يتكرر: أكثر من 30 إصلاحاً للتخطيط منذ 15 ديسمبر، كلها كسور ثابتة أو clamps، ونفس أصناف العيوب تعود. نموذج الكتل (كتل مكدّسة بارتفاعات مقيسة وتوزيع الفراغ الزائد بينها) هو أول إصلاح يستهدف السبب، فلا يُعاد بعد الآن إلى ترقيع النسب المئوية.
 
 ## 10. بروتوكول الاستمرار والتحديث
 
