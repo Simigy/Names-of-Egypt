@@ -1,3 +1,7 @@
+## 2026-12-24 review fix 10 ignore the generated layout-suite output
+tests/matrix.py writes tests/site/index.html (the instrumented copy it serves) and tests/results.json on every run; both were untracked and would be committed by accident by anyone who runs the suite and then stages everything. Added to .gitignore. No behaviour change.
+Commit: this one ("Ignore the layout suite's generated output").
+
 ## 2026-12-24 review fix 9 the layout suite measures in the card's own units
 Root cause: tests/matrix.py recorded every text box through the drawing transform (which includes the 2x/4x supersampling scale) and then compared those coordinates with the FINAL, downsampled canvas size, and computed `frameInnerInset(ss)` from device pixels too. A word at x=1100 on a 1080-wide card was therefore reported as a box ending at 3136 on a 2160 canvas, and the decorative-frame inset came out doubled. That is why the suite flagged ~760 of 805 configurations whose rendered PNGs are clean, and why its pass/fail could not be trusted.
 Fix: `render()` returns `ks` (the scale it drew at) plus `layoutW`/`layoutH` (the card's own units), and the harness divides every recorded box by `ks` before comparing. No threshold was loosened - the same 2px edge tolerance, 20% overlap rule and frame inset now apply in the same coordinate space the card is laid out in.
