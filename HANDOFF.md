@@ -1,3 +1,9 @@
+## 2026-12-24 review fix 3/7 Arabic row no longer drawn at half size
+Root cause: inside the beside-label branch, `if(k==='a')sec.px=Math.round(sec.px*.5)` halved the Arabic section's font size after it had already been fitted to the available width. Nothing in the geometry justified it; it made the Arabic row visibly smaller than the English row (66px vs 46px on 1080x1080) and was the only per-language size rule in the renderer.
+Fix: removed the line. The Arabic row now keeps the size the fit loop chose for it, like every other section.
+Verified: 1080x1080 with Sherif Ibrahim Mourice and with محمد عبد الرحمن الشاذلي, plus A5 and the banner - Arabic sits at its fitted size, still one line, no overflow and no new overlap.
+Commit: this one ("Stop halving the Arabic row size in beside-label layout").
+
 ## 2026-12-24 review fix 2/7 no label when it has no reserved place
 Root cause: the label block drew a label whenever `lab` was on, but a place for it is only reserved in two cases - beside the name (`_labW>0`) or above it (`sec.labH>0`, set only when `lab && (!oneL || _cols>1 || secs.length===1)`). On cards narrower than 1000px the beside column is not used (`_labW=0`) and `labH` stayed 0, so "COPTIC", "ENGLISH", "ARABIC" were still drawn at the row's own baseline at the 10px label floor and landed on top of the name (769x1280 and a custom 400x400 card).
 Fix: the label block now runs only when `_labW||s.labH`, i.e. when it has a reserved column or a reserved line. Beside-label cards are unchanged.
