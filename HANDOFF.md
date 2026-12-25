@@ -1,3 +1,11 @@
+## 2026-12-25 review fix 27 the glyph rows are packed at the size they are drawn
+His card on build 80: the old hieroglyph block was three rows, one word per row, the cartouches ending well short of where the text rows ended, and the glyphs visibly small. The cause is a size mismatch inside one render.
+When a card does not fit its height, the last fit step scales the whole layout down: it multiplies every section's glyph size and measured word widths by the same factor. It did not re-pack the rows, so the row breaks stayed those of the larger size while the glyphs were drawn smaller - the block wrapped at about 35 and was drawn at 26, which both explains one word per row and leaves the empty space beside it.
+Fix: after that scale-down, each hieroglyph block re-packs its rows from the scaled word widths against the real column width. Rows can only merge, never split, so the block can only get shorter and the fix cannot push anything off the card.
+Verified on his exact card (Auto, beside labels, cartouche, both hieroglyph sets, saved sizes 16.7 / 35 / 30 / 30 / 45, a 160-character message, QR on): old block one row (168, 161, 113 against a 669 column), modern block one row, message three lines clear of the QR. Before the fix the same card broke the old block into three rows.
+Still open and his call: at Auto the general fit still draws the glyphs at 26 rather than the 35 he set, because the card is fitting its height. That is a different mechanism from the one fixed here, and changing it changes every Auto card.
+Commit: this one ("Pack the glyph rows at the size they are drawn").
+
 ## 2026-12-25 review fix 26 the glyph size comes from his setting, and the name wraps instead
 His rule, stated before he tested fix 25: legibility first. The glyph size comes from the hieroglyph size he set and must not shrink so the name fits in fewer rows. If a row does not fit, the name goes to another row.
 Fix 25 computed the block's one glyph scale as the smallest scale any glyph in the block needed, which could land below his configured size and would have broken exactly that rule. Corrected: the scale is 1 - the size he set - for every glyph, and it is reduced only when a single glyph on its own is wider than the column, which is the one case where nothing else can be done. Rows then wrap as needed.
