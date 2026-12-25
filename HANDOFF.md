@@ -1,3 +1,10 @@
+## 2026-12-25 review fix 23 a label sits on its block's first line
+Reported from his card: when the hieroglyph row runs to three lines the label sits against the middle line, so there is a row above it, a row level with it and a row below, and the label reads as if it belongs to the middle row.
+Root cause: with the labels in the left column the label was placed at the block's vertical centre (`y + s.h/2`), which is right for a one-line block and wrong for every longer one. This was already recorded as open at the end of fix 17.
+Fix: one rule for every section - hieroglyph, Coptic, English, Arabic. For a block with more than one line the label's centre is the first line's centre, computed from the same line spacing the body uses (1.62 for hieroglyphs, 1.92 or 1.55 with a cartouche, 1.55 for text). Single-line blocks are untouched, and the label-above-block layout used on the two-column card is untouched.
+Verified: a wide render with three hieroglyph rows, three Coptic rows and two Arabic rows - each label sits level with the first row of its block. No suite assertion covers label placement yet; that is the obvious next one to add (a label whose centre is more than half a line from its block's first line should fail).
+Commit: this one ("Put every label on its block's first line").
+
 ## 2026-12-25 review fix 22 the message box keeps clear of the QR on every size
 Reported from his own card: a message with no spaces ran across the card and the QR sat on top of it. On the square the chunker does split such a token (four lines, 701, 708, 702 and 94 px inside a 714 px box, the widest ending 22 px before the QR at 803), so his screen is one of the wide sizes: at 1440 wide the message was drawn from 97 to 1043 with the QR's left edge at 1072.
 Root cause: the message box subtracted a fixed 1.8% of the short side from the QR's left edge, and nothing reserved the QR's own margin, so on a wide card the text ended inside the QR's breathing room - 29 px of clearance against a margin of 30 - and the suite's text-beside-QR assertion flagged it.
