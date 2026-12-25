@@ -2,7 +2,9 @@ import subprocess,time,sys,json,collections,os
 from playwright.sync_api import sync_playwright
 
 _src=open(os.path.join(os.path.dirname(__file__),'..','index.html'),encoding='utf-8').read()
-for _n in ["ws.length<=4",'lines=[ws.map',"isBold(g)?800:",'700 40px Cinzel','2026-12-24-75','_labW','sec.labLines','_hmode=\'each\'','var Hn=Hl||Math.round(P+ph+res.tot']: assert _n in _src,_n; assert 'lines.reverse' not in _src
+import re as _re
+for _n in ["ws.length<=4",'lines=[ws.map',"isBold(g)?800:",'700 40px Cinzel','_labW','sec.labLines','_hmode=\'each\'','var Hn=Hl||Math.round(P+ph+res.tot']: assert _n in _src,_n; assert 'lines.reverse' not in _src
+assert _re.search(r"window\.BUILD='\d{4}-\d{2}-\d{2}-\d+'",_src), 'BUILD constant missing or malformed'
 JS=r'''
 async (cfgs)=>{
 const P=CanvasRenderingContext2D.prototype;window.__rec=[];

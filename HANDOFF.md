@@ -1,3 +1,9 @@
+## 2026-12-25 review fix 24 the suite no longer pins the build number, so CI stops failing on a build bump
+The `matrix` workflow has been failing on every push since the build number moved past 75, and it took the deploy's queue slot with it. Root cause: `tests/matrix.py` asserts a list of source markers at import to catch a rewrite that would invalidate the measurements, and one of those markers was the literal build string `'2026-12-24-75'`. Every commit that bumps the build therefore fails the suite before it measures anything - the run dies at import, not on a layout assertion.
+Fix: that one marker is now a pattern - `window.BUILD='YYYY-MM-DD-N'` - so the check still proves the constant exists and is well formed without pinning a particular build. The other markers are unchanged.
+Verified: `python tests/matrix.py` imports and runs after the change (group Y, 8 configurations, 0 bad, selftest passed); `node --check` on the extracted script passes.
+Commit: this one ("Stop the suite pinning the build number").
+
 ## 2026-12-25 review fix 23 a label sits on its block's first line
 Reported from his card: when the hieroglyph row runs to three lines the label sits against the middle line, so there is a row above it, a row level with it and a row below, and the label reads as if it belongs to the middle row.
 Root cause: with the labels in the left column the label was placed at the block's vertical centre (`y + s.h/2`), which is right for a one-line block and wrong for every longer one. This was already recorded as open at the end of fix 17.
