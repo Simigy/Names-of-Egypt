@@ -1,3 +1,10 @@
+## 2026-12-25 review fix 22 the message box keeps clear of the QR on every size
+Reported from his own card: a message with no spaces ran across the card and the QR sat on top of it. On the square the chunker does split such a token (four lines, 701, 708, 702 and 94 px inside a 714 px box, the widest ending 22 px before the QR at 803), so his screen is one of the wide sizes: at 1440 wide the message was drawn from 97 to 1043 with the QR's left edge at 1072.
+Root cause: the message box subtracted a fixed 1.8% of the short side from the QR's left edge, and nothing reserved the QR's own margin, so on a wide card the text ended inside the QR's breathing room - 29 px of clearance against a margin of 30 - and the suite's text-beside-QR assertion flagged it.
+Fix: the box now reserves the QR's margin from qrGeom (`qmg`) plus the same 1.8% visible gap, on every size that draws a QR. The box is computed once and used for both the fit and the drawing, so what is measured is what is drawn.
+Verified: a 160-character single token with the QR on, across all 16 sizes - the message is no longer flagged beside the QR on any of them, and the wide-size render shows four wrapped lines stopping with a visible gap before the code. The remaining beside-QR flags in that run are name rows and one label, which are the older known defects, not the message.
+Commit: this one ("Reserve the QR margin inside the message box").
+
 ## 2026-12-25 review fix 21 the Coptic pair can no longer share a label, and the message trim reserves its ellipsis
 Two things, both in the label and message text paths.
 
