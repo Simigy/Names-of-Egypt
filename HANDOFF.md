@@ -1,3 +1,11 @@
+## 2026-12-25 review fix 29 the short-name branch splits against the full column
+His card on build 82 still broke the old hieroglyph block into one word per row. The size was no longer the problem; the row breaks were.
+Root cause: for a block of four words or fewer, an earlier branch decides the rows, and it only allowed two words to share a row when their combined width was within 45% of the column (`Mw*.45`). On his card the column is 669 and his first two glyph words measure 226 + 217, so under that rule no two words could ever share a row and the block was forced to one word per row whatever the size. The new width fill never ran for a three-word name because that branch comes first.
+Fix: the short-name branch splits against the full column width, not 45% of it. Two words share a row whenever they fit at the size he set, which is the rule he gave.
+Verified: his card (Auto, beside labels, cartouche, both hieroglyph sets, saved 16.7 / 35 / 30 / 30 / 45, message, QR) - old block one row, cartouches ending further right than the English row, which is the correct relationship. With the hieroglyph raised to 48 so the block cannot fit one row, it packs 2 + 1 (305 + 295 in a 669 column) instead of 1 + 1 + 1.
+New suite assertion `hiero_rows`: a configuration can declare the most glyph rows it may produce, and a three-word name on Auto with his sizes must stay at four or fewer across both blocks (measured: three).
+Commit: this one ("Split a short hieroglyph block against the full column").
+
 ## 2026-12-25 review fix 28 his size is the size: nothing shrinks type to make a row fit
 His decision, in his words: hold the hieroglyph size he set, let an Auto card grow taller instead, and pack the rows at that same size - nothing may put two words on two lines when they fit on one line at the same size, and nothing may enlarge or shrink to avoid a wrap.
 Root cause of what he was seeing: the per-section fit loop reduced the glyph size until the block fitted the column, so on Auto his 35 became 26 - and the earlier height-fit re-pack then packed rows at a size the card never drew.

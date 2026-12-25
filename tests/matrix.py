@@ -37,7 +37,7 @@ for(let i=0;i<texts.length;i++)for(let j=i+1;j<texts.length;j++){let a=texts[i],
 var foot2=texts.filter(r=>/names-of-egypt|simigy|http/.test(r.t.toLowerCase()));let body=texts.concat(imgs).filter(r=>!foot.includes(r));if(body.length&&S.sz!='auto'){let top=Math.min(...body.map(r=>r.y0)),bot=Math.max(...body.map(r=>r.y1));
 let ftop=foot.length?Math.min(...foot.map(r=>r.y0)):H;if(ftop-bot>H*0.16)fail.push(['large_empty_below',Math.round(bot),Math.round(ftop),H]);
 if(top>H*0.16&&(ftop-bot)<top*0.5&&(!S.pst||S.pst=='n'))fail.push(['large_empty_top',Math.round(top),H])}
-{let _cl=texts.map(r=>String(r.t).trim()).filter(t=>/^coptic/i.test(t));if(_cl.length>1){let _u=[...new Set(_cl)];if(_u.length<_cl.length)fail.push(['coptic_label_dup',_u])}}out.push({id:cfg.id,W:W,H:H,inset:Math.round(inset),fail:fail})}
+{if(cfg.hrows){let _g=texts.filter(r=>[...String(r.t)].some(c=>c.codePointAt(0)>0x13000));let _ys=[...new Set(_g.map(r=>Math.round(r.y0/(Math.min(W,H)*0.02))))];if(_ys.length>cfg.hrows)fail.push(['hiero_rows',_ys.length,cfg.hrows])}}{let _cl=texts.map(r=>String(r.t).trim()).filter(t=>/^coptic/i.test(t));if(_cl.length>1){let _u=[...new Set(_cl)];if(_u.length<_cl.length)fail.push(['coptic_label_dup',_u])}}out.push({id:cfg.id,W:W,H:H,inset:Math.round(inset),fail:fail})}
 return out}
 '''
 SIZES='auto sq st ig wq pxv pxh a4 cu c57 a5 a4c bc pl plh fold bn'.split()
@@ -60,6 +60,7 @@ def configs():
   for sz in SIZES:
    for bd in ['x','eg']:
     c.append({'id':f'D {nm} {sz} {bd}','s':{'sz':sz,'bd':bd,'oneL':0},'n1':nm})
+ c.append({'id':'Z hiero pack auto','s':{'sz':'auto','lay':'beside','cart':1,'fsz':{'lab':{'v':16.7},'h':{'v':35},'c':{'v':30},'e':{'v':30},'a':{'v':45}}},'n1':'Sherif Ibrahim Mourice','hrows':4})
  for px,exp in [(20,2),(50,2),(70,2),(80,2),(120,4)]:c.append({'id':f'R beside hiero{px}','s':{'lay':'beside','lab':1,'qr':1},'n1':'Sherif Ibrahim Mourice','hpx':px,'exp':exp})
  LONGAR='\u0645\u062d\u0645\u062f \u0639\u0628\u062f \u0627\u0644\u0631\u062d\u0645\u0646 \u0627\u0644\u0634\u0627\u0630\u0644\u064a \u0627\u0628\u0631\u0627\u0647\u064a\u0645'
  LONGEN='Abdelrahman Muhammad Alashadhali Ibrahim'
