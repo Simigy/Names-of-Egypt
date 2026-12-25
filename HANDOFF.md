@@ -13,7 +13,7 @@ Hieroglyphs, wrapping. Rows were formed by chunking the words three at a time, n
 Text rows with a side label. The fill rule for these rows capped itself at 55% of the column (`Mw*.55`), so a word was dropped onto a new line long before the line was full - the one-word-per-line Arabic name he reported. It now fills against the column width itself. Arabic 45 saved, three words: one row where it used to be three.
 
 Verified: square card, his settings (labels 16.7, hieroglyphs 35, Coptic 30, English 30, Arabic 45, beside labels, cartouche, both hieroglyph sets) - glyph sizes identical across rows, old block on one row, modern block on two, Arabic on one row, labels still on each block's first line. Suite group C 34 of 120 (was 35, no new failures), group Y 0 of 8, selftest passes.
-Open question, not decided here: the cartouche is drawn once per word, so a three-word name in one row reads as three cartouches side by side. Whether it should be one outline around the whole name or one per row is the owner's call and is with him.
+Settled by the owner: the cartouche stays per word - "we always make each name in its own cartouche - Sherif in a cartouche, Ibrahim in a cartouche, Mourice in a cartouche; that is the design we have had from the start". A wrapped name therefore shows one outline per word, by design, not as a defect.
 Commit: this one ("Give every glyph row the same size and fill rows to the real width").
 
 ## 2026-12-25 review fix 24 the suite no longer pins the build number, so CI stops failing on a build bump
