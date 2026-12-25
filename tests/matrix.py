@@ -35,7 +35,7 @@ for(let i=0;i<texts.length;i++)for(let j=i+1;j<texts.length;j++){let a=texts[i],
 var foot2=texts.filter(r=>/names-of-egypt|simigy|http/.test(r.t.toLowerCase()));let body=texts.concat(imgs).filter(r=>!foot.includes(r));if(body.length&&S.sz!='auto'){let top=Math.min(...body.map(r=>r.y0)),bot=Math.max(...body.map(r=>r.y1));
 let ftop=foot.length?Math.min(...foot.map(r=>r.y0)):H;if(ftop-bot>H*0.16)fail.push(['large_empty_below',Math.round(bot),Math.round(ftop),H]);
 if(top>H*0.16&&(ftop-bot)<top*0.5&&(!S.pst||S.pst=='n'))fail.push(['large_empty_top',Math.round(top),H])}
-out.push({id:cfg.id,W:W,H:H,inset:Math.round(inset),fail:fail})}
+{let _cl=texts.map(r=>String(r.t).trim()).filter(t=>/^coptic/i.test(t));if(_cl.length>1){let _u=[...new Set(_cl)];if(_u.length<_cl.length)fail.push(['coptic_label_dup',_u])}}out.push({id:cfg.id,W:W,H:H,inset:Math.round(inset),fail:fail})}
 return out}
 '''
 SIZES='auto sq st ig wq pxv pxh a4 cu c57 a5 a4c bc pl plh fold bn'.split()
