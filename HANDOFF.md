@@ -1,3 +1,11 @@
+## 2026-12-25 review fix 31 the label column stops taking width it does not use
+He measured his own PNG again at the larger sizes: name column starts at 405, the widest text row ends at 1121, so the column is 716; the labels end at 313, so 92 px sit between the label and the content; and two old glyph words need 768 in that 716 - short by 52.
+Two fixed shares were producing that gap and that label column: the label-to-content gap was 5% of the card's short side (2.5% before the label, 2.5% after), and the label column was measured as the longest label plus 4.5% of the short side. On his card those add up to the 92 px he measured.
+Fix: the gap is 1% of the short side in total (0.5% each side) and the label column's padding is 2% instead of 4.5%. On his card's proportions that gives the name column about 68 more layout units - roughly 79 px of his 1249 - where he needed 52.
+Verified: suite group C 32 of 120 (33 before this change, 35 before fix 25), no out_of_card left in that group at all now; group Y 0 of 8. Measured in my preview at his sizes (labels 20, hieroglyphs 40, Coptic 45, English 45, Arabic 55): column 707, old words 256 / 247 / 174, packed 2 + 1, modern 300 / 340 / 262 packed 2 + 1.
+Not verified on his card: at size 40 my packer already produces two rows with a 707 column, so if his card still shows three rows at 40 then his column there is under about 546 layout units and the difference is in something I cannot see from a screenshot - that is the next measurement to take.
+Commit: this one ("Stop the label column taking width it does not use").
+
 ## 2026-12-25 review fix 30 the label column gives back the width it was taking
 He measured his own downloaded PNG in pixels and the numbers settle it: card 1421 wide, the label column ends at 449 and the name starts at 552, so labels plus the gap take 30% of the card and the name column gets 583. Two of his old glyph words need 295 + 284 + a 58 gap = 637 against those 583 - short by 54 - so one word per row was arithmetically correct at that column width. The packing was no longer the bug; the column was too narrow.
 Root cause: the label column is capped at a fixed share of the card - 30% (26% on the fold) - and with "MODERN HIEROGLYPHS" as the longest label his column sat on that cap. The cap was the binding constraint, not the label text itself.
