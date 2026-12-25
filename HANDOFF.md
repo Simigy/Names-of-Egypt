@@ -1,3 +1,10 @@
+## 2026-12-25 review fix 39 the QR assertion was measuring a box half its size, up and to the left
+text_beside_qr divided the QR's recorded box by the canvas scale a second time. The box the app records is already in layout units; the assertion divided by ks again, so it tested a rectangle at half the QR's width and height, shifted up and to the left. Every failure it reported for the last several builds was against that phantom box, and the real QR was never overlapped.
+Corrected: the box is used as recorded. Group C text_beside_qr 7 -> 0, group F 12 -> 1, group E 7 -> 0. Nothing in the layout changed for this - only the assertion.
+What that means for the reports already sent: the business card, the plaque and the banner were never running rows under the QR. I said they were, based on this assertion and on a contact sheet read at thumbnail size. The business card render at full size shows six clean rows - label and name for each - with the portrait bottom-left and the QR bottom-right.
+Also open after this pass: one group F configuration where a hieroglyph sits inside the QR's margin zone (the pendant with a portrait and a QR), and seven large_empty_top in group E, where a long name on a tall card leaves too much space above the content.
+Verified: A 408 of 408, B 102 of 102, C 0 of 120, E 7 of 68, F 1 of 72.
+Commit: this one ("Measure the QR box as it is recorded, not scaled twice").
 ## 2026-12-25 review fix 38 nothing is drawn across the portrait, and a glyph's advance is the ink it draws
 He caught what the suite did not: on the square and Instagram renders the date and the footer ran straight across the portrait ring. The footer band was still computed as if the portrait were not there, and with the QR moved up into the portrait band the footer took its baseline from the QR, which put it at the top of the card on Instagram.
 Fix: the footer and the date now keep clear of the portrait. The portrait's drawn box is recorded, and when its bottom reaches into the footer band the footer starts to the right of it; the footer baseline is the bottom of the card again when the QR is not there.
