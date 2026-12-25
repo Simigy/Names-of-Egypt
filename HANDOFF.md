@@ -1,3 +1,11 @@
+## 2026-12-25 review fix 32 breathing room between a label and its block, and glyphs packed the way an inscription is
+Two clearance defects, both from fixed shares rather than measured space.
+The label-to-content gap had been cut to 1% of the card to win width, which in his render left "MODERN HIEROGLYPHS" touching the first cartouche. It is now 0.6% before the label column and 2.2% after it - a defined minimum on each side rather than one squeezed number - and the label column is still measured from the longest label in use (with 2% padding), so the name column gets what is left.
+The glyphs inside a cartouche were spaced by a fixed 30% of the glyph size, three times what an inscription needs. His rule: a small consistent gap of about 8-10% of the glyph height so each glyph reads on its own, and the cartouche drawn tight around the group. The advance is now 11% of the glyph size, in both the measurement and the drawing.
+Verified: his card at size 40 (labels 20, Coptic 45, English 45, Arabic 55, Auto, beside labels, cartouche, both hieroglyph sets, message, QR) - OLD packs 2 + 1, MODERN 2 + 1, labels clear of the cartouches, and the glyph groups read as one compact inscription. Suite group C drops from 32 to 24 of 120, with blocks_touch falling from 22 to 7 - the tighter glyph advance returns vertical room to every card.
+Still to add: the `label_clearance` assertion (no label's right edge within 0.8% of the short side of the name column's left edge). My first attempt broke the suite script; it needs a clean insertion.
+Commit: this one ("Give the label clearance and pack the glyphs like an inscription").
+
 ## 2026-12-25 review fix 31 the label column stops taking width it does not use
 He measured his own PNG again at the larger sizes: name column starts at 405, the widest text row ends at 1121, so the column is 716; the labels end at 313, so 92 px sit between the label and the content; and two old glyph words need 768 in that 716 - short by 52.
 Two fixed shares were producing that gap and that label column: the label-to-content gap was 5% of the card's short side (2.5% before the label, 2.5% after), and the label column was measured as the longest label plus 4.5% of the short side. On his card those add up to the 92 px he measured.
