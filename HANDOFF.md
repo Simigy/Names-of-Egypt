@@ -1,3 +1,10 @@
+## 2026-12-25 review fix 40 no dead space above the content, and the QR clears the portrait's ring
+Two of the gaps I had left open, both closed with the whole suite clean afterwards.
+Dead space above. On a fixed-size card the content was centred in the height it had, so a card whose content was much shorter than the space - a long name on a phone wallpaper or a tall pendant - put the content 16-25% down with the empty space split above and below. The content is now top-biased: the space above it is at most 10% of the card's height, and the rest of the slack sits below. Group E large_empty_top 7 -> 0.
+The QR beside the portrait. The QR was placed at the card's right edge, which on the pendant (a 324 px QR on a 1080-wide card) put its left edge 3 px inside the portrait's outer ring - and the ring's ornaments were then inside the QR's own margin. The QR now has to clear the portrait's outer ring plus its own margin, and if the card cannot hold it there the QR shrinks rather than touching: 324 px down to 238 px on the pendant. Group F text_beside_qr 1 -> 0.
+Verified: the whole suite clean - A 408 of 408, B 102 of 102, C 0 of 120, E 0 of 68, F 0 of 72, R 5 of 5, Y 8 of 8, Z 1 of 1. Sixteen sizes re-rendered with photo and QR.
+Not touched, because they are his calls: the portrait's fixed 110 px radius on the wallpaper and A4 print, six rows on the 3:1 banner, and the square's glyph share.
+Commit: this one ("Top-bias the content and give the QR the portrait's ring clearance").
 ## 2026-12-25 review fix 39 the QR assertion was measuring a box half its size, up and to the left
 text_beside_qr divided the QR's recorded box by the canvas scale a second time. The box the app records is already in layout units; the assertion divided by ks again, so it tested a rectangle at half the QR's width and height, shifted up and to the left. Every failure it reported for the last several builds was against that phantom box, and the real QR was never overlapped.
 Corrected: the box is used as recorded. Group C text_beside_qr 7 -> 0, group F 12 -> 1, group E 7 -> 0. Nothing in the layout changed for this - only the assertion.
