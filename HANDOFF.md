@@ -1,3 +1,14 @@
+## 2026-12-25 review fix 25 one glyph size per block, rows filled to the full width, and text rows filled to the real column
+Three defects with one cause between them: rows were being packed by a rule that did not match the width they were drawn in.
+
+Hieroglyphs, size. Each glyph was scaled on its own to fill the row's box (up to 1.6x), so a row of two wide glyphs came out visibly larger than a row of five, and the block looked like it was playing. The scale is now computed once per hieroglyph block, as the smallest scale any glyph in that block needs, and that one number is used both to measure the rows and to draw them. Glyph size is now identical across every row of a block, and a row ends where its glyphs end.
+Hieroglyphs, wrapping. Rows were formed by chunking the words three at a time, never by width, so a three-word name became three rows whatever the space. Rows are now filled against the block's real column width, taking as few rows as fit - the old block packs into one row where it used to take three, the modern block takes two where the modern transliteration is longer.
+Text rows with a side label. The fill rule for these rows capped itself at 55% of the column (`Mw*.55`), so a word was dropped onto a new line long before the line was full - the one-word-per-line Arabic name he reported. It now fills against the column width itself. Arabic 45 saved, three words: one row where it used to be three.
+
+Verified: square card, his settings (labels 16.7, hieroglyphs 35, Coptic 30, English 30, Arabic 45, beside labels, cartouche, both hieroglyph sets) - glyph sizes identical across rows, old block on one row, modern block on two, Arabic on one row, labels still on each block's first line. Suite group C 34 of 120 (was 35, no new failures), group Y 0 of 8, selftest passes.
+Open question, not decided here: the cartouche is drawn once per word, so a three-word name in one row reads as three cartouches side by side. Whether it should be one outline around the whole name or one per row is the owner's call and is with him.
+Commit: this one ("Give every glyph row the same size and fill rows to the real width").
+
 ## 2026-12-25 review fix 24 the suite no longer pins the build number, so CI stops failing on a build bump
 The `matrix` workflow has been failing on every push since the build number moved past 75, and it took the deploy's queue slot with it. Root cause: `tests/matrix.py` asserts a list of source markers at import to catch a rewrite that would invalidate the measurements, and one of those markers was the literal build string `'2026-12-24-75'`. Every commit that bumps the build therefore fails the suite before it measures anything - the run dies at import, not on a layout assertion.
 Fix: that one marker is now a pattern - `window.BUILD='YYYY-MM-DD-N'` - so the check still proves the constant exists and is well formed without pinning a particular build. The other markers are unchanged.
