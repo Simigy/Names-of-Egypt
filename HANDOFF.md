@@ -1,3 +1,10 @@
+## 2026-12-25 review fix 28 his size is the size: nothing shrinks type to make a row fit
+His decision, in his words: hold the hieroglyph size he set, let an Auto card grow taller instead, and pack the rows at that same size - nothing may put two words on two lines when they fit on one line at the same size, and nothing may enlarge or shrink to avoid a wrap.
+Root cause of what he was seeing: the per-section fit loop reduced the glyph size until the block fitted the column, so on Auto his 35 became 26 - and the earlier height-fit re-pack then packed rows at a size the card never drew.
+Fix: a row whose group has a saved size is never reduced to make it fit. The size stays exactly what he set, and the block wraps into more rows instead. Auto now takes its height from the content rather than fitting a preset ratio, so the card grows rather than shrinking his type.
+Verified on his exact card (Auto, beside labels, cartouche, both hieroglyph sets, saved 16.7 / 35 / 30 / 30 / 45, 160-character message, QR on): glyphs draw at 35, old block one row (226, 217, 152 in a 669 column), modern block two rows, Coptic, English and Arabic one row each, message three lines clear of the QR, card 1153 -> 1279 tall. Suite group C 33 of 120 (unchanged), group Y 0 of 8.
+Commit: this one ("Never shrink a saved size to make a row fit - wrap instead").
+
 ## 2026-12-25 review fix 27 the glyph rows are packed at the size they are drawn
 His card on build 80: the old hieroglyph block was three rows, one word per row, the cartouches ending well short of where the text rows ended, and the glyphs visibly small. The cause is a size mismatch inside one render.
 When a card does not fit its height, the last fit step scales the whole layout down: it multiplies every section's glyph size and measured word widths by the same factor. It did not re-pack the rows, so the row breaks stayed those of the larger size while the glyphs were drawn smaller - the block wrapped at about 35 and was drawn at 26, which both explains one word per row and leaves the empty space beside it.
