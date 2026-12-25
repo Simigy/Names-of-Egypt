@@ -1,3 +1,11 @@
+## 2026-12-25 review fix 30 the label column gives back the width it was taking
+He measured his own downloaded PNG in pixels and the numbers settle it: card 1421 wide, the label column ends at 449 and the name starts at 552, so labels plus the gap take 30% of the card and the name column gets 583. Two of his old glyph words need 295 + 284 + a 58 gap = 637 against those 583 - short by 54 - so one word per row was arithmetically correct at that column width. The packing was no longer the bug; the column was too narrow.
+Root cause: the label column is capped at a fixed share of the card - 30% (26% on the fold) - and with "MODERN HIEROGLYPHS" as the longest label his column sat on that cap. The cap was the binding constraint, not the label text itself.
+Fix: the cap is 24% (22% on the fold), so a long label wraps instead of eating a third of the card. On his proportions that returns about 6% of the card width - roughly 85 px of the 1421 - to the name column, which is more than the 54 px the old block needed to become two rows.
+Verified: suite group C 33 of 120 and group B 8 of 102, both unchanged - the change takes nothing away from any configuration the suite covers. Not verified on his exact card: my preview's label column is not at the cap, so the number he gave me is the one that matters, and he will see it on the next build.
+Open: the photo corner defect on the short sizes, and his hieroglyph size itself - 35 against a design size of 78.8 is 44%, the smallest of his five rows relative to design.
+Commit: this one ("Give the name column the width the label cap was taking").
+
 ## 2026-12-25 review fix 29 the short-name branch splits against the full column
 His card on build 82 still broke the old hieroglyph block into one word per row. The size was no longer the problem; the row breaks were.
 Root cause: for a block of four words or fewer, an earlier branch decides the rows, and it only allowed two words to share a row when their combined width was within 45% of the column (`Mw*.45`). On his card the column is 669 and his first two glyph words measure 226 + 217, so under that rule no two words could ever share a row and the block was forced to one word per row whatever the size. The new width fill never ran for a three-word name because that branch comes first.
