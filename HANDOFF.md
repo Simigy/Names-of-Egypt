@@ -1,3 +1,10 @@
+## 2026-12-24 review fix 20 the build check runs again when the tab comes back
+He was testing build 35 for hours while main was at 74. The reason is now known and it is not a server problem: the version check itself was added in d2747b1 (build 63), so a cached page older than that has no code that could ever notice a newer build. It cannot rescue itself, and `?v=2026-12-24-35` does not pin anything on the server - verified in a real browser, that exact URL returns build 74.
+Fix: the check is now a named function that runs on load, again on `visibilitychange` when the tab becomes visible, and again on `focus`. A tab left open overnight now picks up a new build the next time he looks at it, instead of only on a fresh load.
+What he has to do once: a hard reload (Ctrl+Shift+R, or open the site in a private window) so the old cached page is replaced by one that carries the check. After that it maintains itself.
+Verified: live site serves build 2026-12-24-74 (Pages deploy run for 14973fa completed; window.BUILD read from the live page in a real browser is 2026-12-24-74), `?test=1` passes after the change.
+Commit: this one ("Re-check the build when the tab comes back into view").
+
 ## 2026-12-24 review fix 19 a saved hieroglyph size wraps instead of running off the card
 The owner set the hieroglyph to 20 by hand and the row collapsed to a line that ran into the margin. Same root as the general width problem: a saved size is now absolute (fix 18), so the fit loop can no longer shrink the row to make it fit, and nothing wrapped it either. The wrap pass only handled text sections and only when a saved size existed, so the hieroglyph row escaped.
 Fix: the wrap pass now covers the hieroglyph too, with its own gap (0.62 x glyph size) and row height (1.62 x), so a saved size that is too wide takes another row instead of leaving the column.
