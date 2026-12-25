@@ -1,3 +1,10 @@
+## 2026-12-25 review fix 26 the glyph size comes from his setting, and the name wraps instead
+His rule, stated before he tested fix 25: legibility first. The glyph size comes from the hieroglyph size he set and must not shrink so the name fits in fewer rows. If a row does not fit, the name goes to another row.
+Fix 25 computed the block's one glyph scale as the smallest scale any glyph in the block needed, which could land below his configured size and would have broken exactly that rule. Corrected: the scale is 1 - the size he set - for every glyph, and it is reduced only when a single glyph on its own is wider than the column, which is the one case where nothing else can be done. Rows then wrap as needed.
+Measured on his card (labels 16.7, hieroglyphs 35, Coptic 30, English 30, Arabic 45, beside labels, cartouche, both hieroglyph sets): all glyphs draw at the configured 35, the old block is one row, the modern block two, the Arabic row one, labels on each block's first line.
+Verified: suite group C 33 of 120 (34 before this change, 35 before fix 25 - no new failure categories), selftest passes.
+Commit: this one ("Hold the configured glyph size and wrap instead of shrinking").
+
 ## 2026-12-25 review fix 25 one glyph size per block, rows filled to the full width, and text rows filled to the real column
 Three defects with one cause between them: rows were being packed by a rule that did not match the width they were drawn in.
 
