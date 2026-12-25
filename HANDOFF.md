@@ -1,3 +1,9 @@
+## 2026-12-25 review fix 36 blocks keep a real gap, and the label band is the gap
+Two blocks closer than 2% of the short side is a touch, which he ruled out, so the suite's 2% rule stands.
+On an Auto card in under-label layout the gap between blocks was being reduced by a fixed 2.5% of the short side, spread over the blocks, to keep the card compact - a rule written when the label band was a fixed 5.2% of the short side and carried most of the separation. Now that the band follows its row it is smaller, and on the longest names and messages the remaining gap fell to 0.9-1.2% of the short side. The subtraction is gone: the gap is the label band plus a floor of 2.2% of the short side between blocks, never less.
+Verified: group E blocks_touch 9 -> 0, group E 44 -> 38 of 68. Group C blocks_touch 1 -> 0, C 16 of 120 unchanged. Group A 408 of 408 clean, B 102 of 102 clean, R 5 of 5, Y 8 of 8, Z 1 of 1.
+Still open in group E: text_overlap 36 of 68 on the longest names and messages, which is where that group was before this pass (35), and large_empty_top 5, which the harmony pass introduced - the content shrinks and is then centred too low on five of those configurations.
+Commit: this one ("Give the blocks a real gap").
 ## 2026-12-25 review fix 35 the label belongs to its row, and the text rows never outgrow the glyphs
 Two harmony defects, both visible on the renders for every size.
 The label was sized from the card (2.8% of the short side, with a band never below 5.2% of it) rather than from the row it names. On a 1080 square with six rows the labels took 437 of 1080 px and the type was squeezed to 17-24 px - the labels were larger than the names they labelled. The label now follows its row: 46% of that row's type size, with the band at 1.34x the label size, so six rows cost about 300 px instead of 437 and the square's type goes from 24 to 50 px.
