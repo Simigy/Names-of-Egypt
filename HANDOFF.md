@@ -1,3 +1,16 @@
+## 2026-12-25 review fix 33 the default layout is chosen from the name, and a label may not crowd its column
+His rule, relayed while he slept: the default is that the name he typed sits on one line. One line beside the label is fine, one line under it is fine - so the default cannot be a fixed mode.
+The default was `each`, which forces every section onto one row by shrinking the type. It is now `auto`: beside first, and if any section with more than one word would wrap there at his size, the layout switches to under, where the name starts at the left edge of the card and has the full width. Nothing is shrunk to make it fit; if under cannot hold one line either, it wraps. Beside, under and each all remain as manual choices, and the small print presets no longer fall back to `each` on their own.
+Measured on his card at his sizes (labels 20, hieroglyphs 40, Coptic 45, English 45, Arabic 55, both Coptic rows, cartouche, message, QR): beside gives MODERN three rows and switches to under, where all six rows are one line each - 233+216+151, 262+286+216, and the four text rows - in an 883 column. Card grows to 1759 rather than shrinking anything.
+Three defects came out of the work and are fixed with it.
+A single hieroglyph word wider than the column threw in the two-line balance and, once guarded, drew outside the card: a one-word block has nothing to balance, so it now takes the one-line path and is scaled to the column. Suite group A out_of_card 96 and out_of_frame 80 -> 0.
+A label was measured for fitting at letter spacing 0 and then drawn with spacing, so a long label could overrun its column by 40 px. The measure and the draw now share one font-and-spacing setter. This is the bug the new assertion found.
+The suite recorded each block's position before the two-column layout moved it, so `blocks_touch` compared boxes that were never drawn. Recorded after.
+New suite assertion `label_clearance`: in beside layout, a label's right edge must stay at least 2% of the short side clear of the name column's left edge (mirrored for Arabic). Every config in group A passes it; it is what caught the letter-spacing overrun.
+Verified: group A 408 configs, 4 failures (all the pre-existing fold half-overlap at 2160x1527, unchanged), group C 18 of 120 (24 before: blocks_touch 7 -> 1, text_beside_qr 10 unchanged, text_overlap 8), group B 8 of 102 unchanged (the photo corner defect on the short sizes), group R 5 of 5 pass after the row expectations were corrected to what the build-87 glyph advance actually produces, group Y 0 of 8, Z 0 of 1. Selftest passes.
+Still open: the photo corner defect on the short sizes, and per-size default sizes.
+Commit: this one ("Choose the default layout from the name").
+
 ## 2026-12-25 review fix 32 breathing room between a label and its block, and glyphs packed the way an inscription is
 Two clearance defects, both from fixed shares rather than measured space.
 The label-to-content gap had been cut to 1% of the card to win width, which in his render left "MODERN HIEROGLYPHS" touching the first cartouche. It is now 0.6% before the label column and 2.2% after it - a defined minimum on each side rather than one squeezed number - and the label column is still measured from the longest label in use (with 2% padding), so the name column gets what is left.
