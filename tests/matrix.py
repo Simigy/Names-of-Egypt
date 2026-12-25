@@ -2,7 +2,7 @@ import subprocess,time,sys,json,collections,os
 from playwright.sync_api import sync_playwright
 
 _src=open(os.path.join(os.path.dirname(__file__),'..','index.html'),encoding='utf-8').read()
-for _n in ["ws.length<=4",'lines=[ws.map',"isBold(g)?800:",'700 40px Cinzel','2026-12-24-72','_labW','sec.labLines','_hmode=\'each\'','var Hn=Hl||Math.round(P+ph+res.tot']: assert _n in _src,_n; assert 'lines.reverse' not in _src
+for _n in ["ws.length<=4",'lines=[ws.map',"isBold(g)?800:",'700 40px Cinzel','2026-12-24-73','_labW','sec.labLines','_hmode=\'each\'','var Hn=Hl||Math.round(P+ph+res.tot']: assert _n in _src,_n; assert 'lines.reverse' not in _src
 JS=r'''
 async (cfgs)=>{
 const P=CanvasRenderingContext2D.prototype;window.__rec=[];
@@ -31,7 +31,7 @@ let rnd=r=>[r.t||r.k,Math.round(r.x0),Math.round(r.y0),Math.round(r.x1),Math.rou
 for(let r of texts.concat(imgs)){if(r.x0<-2||r.y0<-2||r.x1>W+2||r.y1>H+2)fail.push(['out_of_card',rnd(r)])}
 texts=texts.filter(r=>!(inset>0&&[...r.t].length<=2&&r.t.codePointAt(0)>0x13000&&(r.x1<inset||r.y1<inset||r.x0>W-inset||r.y0>H-inset)));if(inset>0)for(let r of texts){if(r.x0<inset-2||r.y0<inset-2||r.x1>W-inset+2||r.y1>H-inset+2)fail.push(['out_of_frame',rnd(r),Math.round(inset)])}
 if(inset>0)for(let r of texts){if(r.x0<inset-2||r.y0<inset-2||r.x1>W-inset+2||r.y1>H-inset+2)fail.push(['out_of_frame',rnd(r),Math.round(inset)])}for(let i=0;i<texts.length;i++)for(let j=i+1;j<texts.length;j++){let a=texts[i],b=texts[j],o=ov(a,b),m=Math.min((a.x1-a.x0)*(a.y1-a.y0),(b.x1-b.x0)*(b.y1-b.y0));if(m>0&&o/m>0.2)fail.push(['text_overlap',rnd(a),rnd(b),Math.round(o/m*100)])}
-for(let i=0;i<texts.length;i++)for(let j=i+1;j<texts.length;j++){let a=texts[i],b=texts[j],o=ov(a,b),m=Math.min((a.x1-a.x0)*(a.y1-a.y0),(b.x1-b.x0)*(b.y1-b.y0));if(m>0&&o/m>0.2)fail.push(['text_overlap',rnd(a),rnd(b),Math.round(o/m*100)])}let fb=window.__fb;if(fb&&fb.qr){let dd=Math.abs(fb.qrBottom-fb.brandY)/(fb.ks||ks||1);if(dd>1)fail.push(['footer_baseline',Math.round(fb.qrBottom/(fb.ks||ks||1)),Math.round(fb.brandY/(fb.ks||ks||1)),Math.round(dd)])}let bl=window.__blocks||[];if(bl.length>1){let cols={};for(let b of bl){(cols[b.col]=cols[b.col]||[]).push(b)}for(let ck in cols){let arr=cols[ck].slice().sort((a,b)=>a.top-b.top);for(let i2=1;i2<arr.length;i2++){let g=arr[i2].top-arr[i2-1].bot;if(g<Math.round(Math.min(W,H)*0.02))fail.push(['blocks_touch',arr[i2-1].k,arr[i2].k,Math.round(g)])}}}let fb2=window.__fb;if(fb2&&fb2.qr){let K=fb2.ks||ks||1,L=fb2.qrL/K,R=fb2.qrR/K,T=fb2.qrT/K,B=fb2.qrB/K,G=fb2.qrGap/K;for(let r of texts){if(/names-of-egypt|simigy|\d{4}|http/.test(r.t.toLowerCase()))continue;if(r.y1>T+1&&r.y0<B-1&&r.x1>L-G+1&&r.x0<R+G-1)fail.push(['text_beside_qr',rnd(r),Math.round(L),Math.round(T)])}}let foot=texts.filter(r=>/names-of-egypt|simigy|\d{4}|http/.test(r.t.toLowerCase()));
+for(let i=0;i<texts.length;i++)for(let j=i+1;j<texts.length;j++){let a=texts[i],b=texts[j],o=ov(a,b),m=Math.min((a.x1-a.x0)*(a.y1-a.y0),(b.x1-b.x0)*(b.y1-b.y0));if(m>0&&o/m>0.2)fail.push(['text_overlap',rnd(a),rnd(b),Math.round(o/m*100)])}let fb=window.__fb;if(fb&&fb.qr){let dd=Math.abs(fb.qrBottom-fb.brandY)/(fb.ks||ks||1);if(dd>1)fail.push(['footer_baseline',Math.round(fb.qrBottom/(fb.ks||ks||1)),Math.round(fb.brandY/(fb.ks||ks||1)),Math.round(dd)])}if(cfg.s&&cfg.s.fsz){let pv=window.__pxv||{},sS=((window.__fb||{}).Sshort)||720;for(let g in cfg.s.fsz){let vv=cfg.s.fsz[g].v;if(!(vv>0))continue;let exp=Math.max(8,Math.round(vv*Math.max(.25,Math.min(3.5,sS/720))));let got=pv[g==='h'?'ho':g];if(got!==undefined&&Math.abs(got-exp)>1)fail.push(['saved_size_ignored',g,got,exp])}}let bl=window.__blocks||[];if(bl.length>1){let cols={};for(let b of bl){(cols[b.col]=cols[b.col]||[]).push(b)}for(let ck in cols){let arr=cols[ck].slice().sort((a,b)=>a.top-b.top);for(let i2=1;i2<arr.length;i2++){let g=arr[i2].top-arr[i2-1].bot;if(g<Math.round(Math.min(W,H)*0.02))fail.push(['blocks_touch',arr[i2-1].k,arr[i2].k,Math.round(g)])}}}let fb2=window.__fb;if(fb2&&fb2.qr){let K=fb2.ks||ks||1,L=fb2.qrL/K,R=fb2.qrR/K,T=fb2.qrT/K,B=fb2.qrB/K,G=fb2.qrGap/K;for(let r of texts){if(/names-of-egypt|simigy|\d{4}|http/.test(r.t.toLowerCase()))continue;if(r.y1>T+1&&r.y0<B-1&&r.x1>L-G+1&&r.x0<R+G-1)fail.push(['text_beside_qr',rnd(r),Math.round(L),Math.round(T)])}}let foot=texts.filter(r=>/names-of-egypt|simigy|\d{4}|http/.test(r.t.toLowerCase()));
 var foot2=texts.filter(r=>/names-of-egypt|simigy|http/.test(r.t.toLowerCase()));let body=texts.concat(imgs).filter(r=>!foot.includes(r));if(body.length&&S.sz!='auto'){let top=Math.min(...body.map(r=>r.y0)),bot=Math.max(...body.map(r=>r.y1));
 let ftop=foot.length?Math.min(...foot.map(r=>r.y0)):H;if(ftop-bot>H*0.16)fail.push(['large_empty_below',Math.round(bot),Math.round(ftop),H]);
 if(top>H*0.16&&(ftop-bot)<top*0.5&&(!S.pst||S.pst=='n'))fail.push(['large_empty_top',Math.round(top),H])}
@@ -62,6 +62,9 @@ def configs():
  LONGAR='\u0645\u062d\u0645\u062f \u0639\u0628\u062f \u0627\u0644\u0631\u062d\u0645\u0646 \u0627\u0644\u0634\u0627\u0630\u0644\u064a \u0627\u0628\u0631\u0627\u0647\u064a\u0645'
  LONGEN='Abdelrahman Muhammad Alashadhali Ibrahim'
  LONGMSG='\u0643\u0644 \u0633\u0646\u0629 \u0648\u0627\u0646\u062a \u0637\u064a\u0628 \u064a\u0627 \u062d\u0628\u064a\u0628\u064a \u0648\u0639\u0642\u0628\u0627\u0644 \u0633\u0646\u064a\u0646 \u0643\u062a\u064a\u0631 \u0645\u0646 \u063a\u064a\u0631 \u062a\u0639\u0628 \u0648\u0644\u0627 \u0632\u0639\u0644 \u0648\u0631\u0628\u0646\u0627 \u064a\u062e\u0644\u064a\u0643 \u0644\u064a\u0627'
+ for sz in ['sq','a5','pxh','bc']:
+  c.append({'id':f'Y saved-ar {sz}','s':{'sz':sz,'fsz':{'a':{'v':40,'b':67.5}}},'n1':'Sherif Ibrahim Mourice'})
+  c.append({'id':f'Y saved-hiero {sz}','s':{'sz':sz,'fsz':{'h':{'v':50,'b':78.8}}},'n1':'Sherif Ibrahim Mourice'})
  for sz in SIZES:
   c.append({'id':f'E longest-ar {sz}','s':{'sz':sz},'n1':LONGAR})
   c.append({'id':f'E longest-en {sz}','s':{'sz':sz},'n1':LONGEN})
@@ -73,7 +76,10 @@ def main():
  s=open('index.html').read();hook="window.__N={get S(){return S},set S(v){S=v},get port(){return port},set port(v){port=v},DF:DF,render:render,build:build,frameInnerInset:frameInnerInset};"
  i=s.rfind('})();');open('tests/site/index.html','w').write(s[:i]+hook+s[i:])
  srv=subprocess.Popen([sys.executable,'-m','http.server','8766','-d','tests/site'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
- cfgs=configs();print('configs',len(cfgs),flush=True);res=[]
+ cfgs=configs()
+ _only=os.environ.get('NOE_MATRIX_ONLY')
+ if _only: cfgs=[c for c in cfgs if c['id'].startswith(_only)]
+ print('configs',len(cfgs),flush=True);res=[]
  with sync_playwright() as p:
   b=p.chromium.launch(**({'channel':os.environ['NOE_BROWSER_CHANNEL']} if os.environ.get('NOE_BROWSER_CHANNEL') else {}));pg=b.new_page(viewport={'width':1400,'height':1000});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
   pg.goto('http://localhost:8766/?test=1');pg.wait_for_timeout(2500)
